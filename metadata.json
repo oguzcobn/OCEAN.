@@ -1,0 +1,6 @@
+{
+  "name": "OCEAN.",
+  "description": "Next-generation photorealistic 3D ocean simulation and maritime physics engine powered by multi-cascade GPU FFT spectral waves, physically based water and atmospheric optics, underwater caustics, and Archimedes buoyancy.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
