@@ -141,6 +141,7 @@ export function* buildChunkVegetation(
       const z = (gz + r2) * SPACING;
       if (x < x0 || x >= x0 + CHUNK_SIZE || z < z0 || z >= z0 + CHUNK_SIZE) continue;
 
+      if (field.isCleared(x, z)) continue;
       field.sample(x, z, s);
       const h = s.height;
       if (h < -2.5 || h > 420) continue;

@@ -100,3 +100,30 @@ export interface TerrainSample {
   /** 0..1 bitki örtüsü yoğunluk eğilimi. */
   vegetation: number;
 }
+
+/**
+ * Yapı zemini: döndürülmüş dikdörtgen bölgede araziyi hedef yüksekliğe yumuşakça çeker
+ * (pozitif = dolgu/düzleştirme, negatif = tarama). Marina rıhtımı, fener tabanı vb.
+ */
+export interface TerrainPad {
+  x: number;
+  z: number;
+  cosA: number;
+  sinA: number;
+  /** Yerel x (uzunluk) ve z (genişlik) yarı boyutları. */
+  halfL: number;
+  halfW: number;
+  height: number;
+  falloff: number;
+  minX: number;
+  maxX: number;
+  minZ: number;
+  maxZ: number;
+}
+
+/** Bitki örtüsü/kaya yerleştirilmeyen dairesel alan (yapı alanları). */
+export interface Clearing {
+  x: number;
+  z: number;
+  r: number;
+}

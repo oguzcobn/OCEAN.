@@ -168,7 +168,7 @@ export default function App() {
       });
       engineRef.current = engine;
       engine.addSystem(gameModeManager);
-      const world = new WorldManager(engine.getRenderContext(), () => engine.getSeaState());
+      const world = new WorldManager(engine.getRenderContext(), () => engine.getSeaState(), engine);
       worldRef.current = world;
       engine.addSystem(world);
       syncWorld(gameModeManager.getScreen());

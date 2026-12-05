@@ -40,5 +40,6 @@
 ## Oyun katmanı (Adım 1-2a)
 - `src/game/`: `GameModeManager` (ekran/mod/aktif kayıt), `SaveManager` (localStorage `ocean.save.v1`, sürümlü şema, global `worldSeed`).
 - `src/game/world/`: `WorldManager` → `WorldLayout` (seed → adalar, koylar, POI) → `TerrainField` (analitik yükseklik) → `WorldStreamer` (500 m parça, 4 LOD, zaman bütçeli) → `TerrainChunkBuilder` + `Vegetation` (instancing). Malzemelere `hazeMaterial` ile mesafe pusu.
+- `src/game/world/structures/`: `StructurePlanner` (POI → marina/fener/iskele/şamandıra planı + arazi dolgu/tarama + bitki yasak alanları) → `StructureManager` (`StructureMeshes` birleştirilmiş geometri, `BuoySystem` dalgaya senkron instanced şamandıralar, `NavLights` tek draw call ışık parlamaları, `LighthouseLight` dönen ışınlar). Sıra: düzen → arazi alanı → yapı planı → `field.pads/clearings` → streaming.
 - Motor kancaları (motor mantığı değişmeden): `addSystem/removeSystem` (tick sonunda `update(dt)`), `getRenderContext()` (sahne, kamera, `horizonColor`, `sunDirection`, `sunColor`).
 - Hata ayıklama: `window.__OCEAN_ENGINE__`, `window.__OCEAN_WORLD__`.

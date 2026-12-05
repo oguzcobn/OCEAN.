@@ -65,6 +65,37 @@ Adım 2 ikiye bölündü: 2a arazi (bu), 2b marina + deniz feneri + işlevsel ş
 - Bitki örtüsü >1,5 km'de yok (uzakta arazi rengi taşıyor); rüzgârda sallanma yok.
 - Gizli koyun iç duvarlarında dik eğimden kaynaklanan hafif dikey şeritlenme var.
 
-## Sıradaki: Adım 2b — Dünya: yapılar
-- Marina (iskeleler, dalgakıran, binalar) `marina` POI'sinde; deniz feneri `lighthouse` POI'sinde (gece ışığı); işlevsel seyir şamandıraları (kanal/tehlike işaretleri adalar ve koy girişlerinde); ikmal adasında küçük iskele.
+## Adım 2b — Dünya: yapılar ve seyir işaretleri ✅ (2026-12-05)
+`src/game/world/structures/` (tamamen oyun katmanı; motora yeni dokunuş yok — su sorguları mevcut public `getWaterHeight/getWaterNormal` ile):
+1. `StructurePlanner.ts` — POI'lerden deterministik saf veri planı:
+   - **Marina:** 90-150 m beton rıhtım (kıyı çizgisinde düşey duvar, babalar, lambalar), 3-4 kazıklı ahşap iskele, iskelelerin iki yanında 32-36 bağlama yeri (`Berth`: konum + baş yönü), rıhtım merkezli ~125°'lik kavisli taş dalgakıran (instanced moloz taşlar + taç duvarı), mendirek ucunda fener kulesi, liman ofisi + bayrak, yamaçta ~20-40 beyaz/krem Ege evi (düz çatı veya kiremit kırma çatı, mavi panjurlar).
+   - **Zemin düzenlemeleri:** `TerrainField`'e `pads` (döndürülmüş dikdörtgen dolgu/tarama) ve `clearings` (bitki yasak alanı) eklendi. Marina havuzu −4,5 m'ye taranır, rıhtım arkası +1,45 m'ye doldurulur; fener tabanı düzleştirilir; ikmal iskelesi önü −3,2 m. Arazi bu düzenlemelerle üretilir → yapı ve arazi tutarlı.
+   - **Deniz feneri:** burunda 17 m beyaz kule, galeri, fener odası, kırmızı kubbe, bekçi evi.
+   - **İkmal iskelesi:** 40 m ahşap iskele, uç ışığı, depo kulübesi, sandıklar, 1 bağlama yeri.
+   - **IALA A seyir işaretleri (13):** 7 kardinal (adacıkların güvenli tarafına göre K/D/G/B — doğru renk bantları ve tepe işaretleri), marina girişinde yanal (mendirek ucunun karşıt rengi; limana girerken sancak yeşil / iskele kırmızı geometriden hesaplanır), güvenli su yaklaşma şamandırası, mendirek feneri, iskele feneri, deniz feneri.
+   - **Işık karakterleri:** Q W · Q(3) W 10s · Q(6)+LFl W 15s · Q(9) W 15s · Fl R/G 4s · LFl W 10s · Fl G/R 5s · Fl G 3s · Fl(2) W 10s.
+2. `BuoySystem.ts` — tür başına tek `InstancedMesh`; her şamandıra okyanus yüzeyine senkron (yükseklik + dalga eğimine göre yatma, yumuşatılmış); <2,5 km her kare, <8 km 4 karede bir, ötesi 12 karede bir güncellenir.
+3. `NavLights.ts` — tüm seyir/sokak/ev ışığı parlamaları tek `THREE.Points` + tek draw call (gerçek `PointLight` yok). Uzakta sabit piksel boyutu, yakında fiziksel boyut.
+4. `LighthouseLight.ts` — 54° aralıklı iki dönen hacimsel ışın, 10 s'de tam tur → gözlemciye Fl(2) W 10s olarak görünür (çakma, ışın hizasından hesaplanıyor); fener odası gece yanar.
+5. `StructureMeshes.ts` — yapı primitifleri 600 m kümelerde birleştirilir (küme başına 1 draw call).
+6. Gece faktörü güneş yüksekliğinden: ışıklar güneş ~7°'nin altına inince yanmaya başlar.
+7. `WorldManager`: `getNavMarks()`, `getBerths()`, `getStructurePlan()`, `getNightFactor()` — Adım 4 (yanaşma), 6 (harita/görev) için hazır.
+
+### Doğrulama (2b)
+- `tsc` 0 hata, build başarılı (1,271 MB / gzip 357 KB; 2a'ya göre +25 KB).
+- `npx tsx scripts/world-check.ts` (5 seed): plan deterministik; marina her seed'de kuruldu; tüm marina bağlama yerleri ≥ 4,5 m derinlikte; ikmal bağlama yeri yeterince derin; tüm yüzen şamandıralar ≥ 3 m derin suda; fener zemini r=6 m'de 0,00 m sapma. Tümü geçti.
+- Tarayıcı (seed 42, swiftshader): 10 görünümde konsol hatası yok. Gece görünümünde fener ışını dönüyor, mendirek (yeşil/kırmızı) ve kardinal çakarları görünüyor. Kardinal şamandıra dalgaya oturuyor ve yatıyor.
+- Regresyon: Okyanus Laboratuvarı ekranı Adım 0 referansıyla aynı (dünya yok); menüye dönünce dünya ve yapılar serbest bırakılıyor.
+- FPS (yazılım GL, GERÇEK DEĞİL): menü 2,2 / dünya 2,1.
+- Referans görüntüler: `docs/baseline/world-seed42-{spawn,marina,marina-close,marina-aerial,marina-night,hidden-bay,cove,lighthouse,lighthouse-night,cardinal,overview}-2026-12-05.jpg` (2a görüntüleri 2b zemin düzenlemeleriyle güncellendi).
+
+### Bilinen sınırlamalar (2b)
+- Tekne yapıların, şamandıraların ve adaların içinden geçebilir — çarpışma Adım 4.
+- Işık parlamalarına pus uygulanmıyor (geceleri uzak ışıklar belki fazla net).
+- Işık boyutu için ekran yüksekliği `window.innerHeight × DPR` ile yaklaşık hesaplanıyor (dinamik çözünürlük ölçeği hesaba katılmıyor).
+- Evlerin duvarları eğimli zemine gömülerek oturuyor (arazide ev başına düzleştirme yok); dik yamaçlarda ev yerleştirilmiyor.
+- Bayrak, ağaçlar, şamandıralar dışında hareketli öğe yok (rüzgârda sallanma yok).
+
+## Sıradaki: Adım 3 — Kıyı suyu
+- Sığ su dalga davranışı, kıyı köpüğü, ıslak kum. `WorldManager.heightAt(x,z)` (batimetri) hazır. FFT shader'ına dokunmadan önce/sonra ekran görüntüleriyle karşılaştırılmalı; shader değişikliği gerekirse önce sorulacak.
 - Kayıt sistemi tek slot; ana menü "Ayarlar" yalnızca kalite + ses.

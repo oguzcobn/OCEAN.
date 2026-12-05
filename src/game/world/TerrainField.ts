@@ -1,6 +1,6 @@
 import { Noise2D } from './noise';
 import { deriveSeed } from './rng';
-import { BaySpec, IslandSpec, TerrainSample } from './types';
+import { BaySpec, Clearing, IslandSpec, TerrainPad, TerrainSample } from './types';
 
 export const SEAFLOOR_DEPTH = -70;
 
@@ -47,7 +47,9 @@ export class TerrainField {
   constructor(
     seed: number,
     public readonly islands: IslandSpec[],
-    public bays: BaySpec[] = []
+    public bays: BaySpec[] = [],
+    public pads: TerrainPad[] = [],
+    public clearings: Clearing[] = []
   ) {
     this.warp = new Noise2D(deriveSeed(seed, 101));
     this.cliffNoise = new Noise2D(deriveSeed(seed, 102));
@@ -130,11 +132,41 @@ export class TerrainField {
     if (includeBays && this.bays.length > 0) {
       h = this.applyBays(x, z, h);
     }
+    if (includeBays && this.pads.length > 0) {
+      h = this.applyPads(x, z, h);
+    }
 
     out.height = h;
     out.cliff = cliffOut;
     out.vegetation = clamp01(0.55 + this.veg.fbm(x / 260, z / 260, 3) * 1.3);
     return out;
+  }
+
+  /** Yapı alanı mı (bitki/kaya yerleştirme yasak)? */
+  isCleared(x: number, z: number): boolean {
+    for (let i = 0; i < this.clearings.length; i++) {
+      const c = this.clearings[i];
+      const dx = x - c.x;
+      const dz = z - c.z;
+      if (dx * dx + dz * dz < c.r * c.r) return true;
+    }
+    return false;
+  }
+
+  private applyPads(x: number, z: number, hIn: number): number {
+    let h = hIn;
+    for (let i = 0; i < this.pads.length; i++) {
+      const p = this.pads[i];
+      if (x < p.minX || x > p.maxX || z < p.minZ || z > p.maxZ) continue;
+      const dx = x - p.x;
+      const dz = z - p.z;
+      const lx = Math.abs(dx * p.cosA + dz * p.sinA) - p.halfL;
+      const lz = Math.abs(-dx * p.sinA + dz * p.cosA) - p.halfW;
+      const d = Math.max(lx, lz, 0);
+      if (d >= p.falloff) continue;
+      h = mix(h, p.height, 1 - smoothstep(0, p.falloff, d));
+    }
+    return h;
   }
 
   private applyBays(x: number, z: number, hIn: number): number {

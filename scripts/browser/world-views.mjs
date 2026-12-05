@@ -1,5 +1,5 @@
 // Playwright gerektirir (repo bağımlılığı değil). Önce: npm run build && npx vite preview --port 4173
-// Kullanım: node world-views.mjs <seed> <çıktı-öneki> [görünüm] [saat]
+// Kullanım: node world-views.mjs <seed> <çıktı-öneki> [görünüm1,görünüm2] [saat]
 import { chromium } from 'playwright';
 
 const url = 'http://localhost:4173/';
@@ -41,15 +41,26 @@ const views = await page.evaluate(() => {
   if (c) v.push({ name: 'cove', cx: c.x + Math.cos(c.facing) * 330, cz: c.z + Math.sin(c.facing) * 330, cy: 16, tx: c.x - Math.cos(c.facing) * 150, tz: c.z - Math.sin(c.facing) * 150, ty: 10 });
   const lh = P('lighthouse');
   if (lh) v.push({ name: 'lighthouse', cx: lh.x + Math.cos(lh.facing) * 500, cz: lh.z + Math.sin(lh.facing) * 500, cy: 30, tx: lh.x, tz: lh.z, ty: 20 });
-  v.push({ name: 'overview', cx: main.x * 0.15, cz: main.z * 0.15, cy: 1900, tx: main.x, tz: main.z, ty: 0 });
+  if (m) {
+    const ang = m.facing + 0.6;
+    v.push({ name: 'marina-close', cx: m.x + Math.cos(ang) * 330, cz: m.z + Math.sin(ang) * 330, cy: 22, tx: m.x - Math.cos(m.facing) * 120, tz: m.z - Math.sin(m.facing) * 120, ty: 2 });
+    v.push({ name: 'marina-aerial', cx: m.x + Math.cos(m.facing) * 380, cz: m.z + Math.sin(m.facing) * 380, cy: 230, tx: m.x - Math.cos(m.facing) * 60, tz: m.z - Math.sin(m.facing) * 60, ty: 0 });
+    v.push({ name: 'marina-night', hours: 23.25, cx: m.x + Math.cos(m.facing) * 900, cz: m.z + Math.sin(m.facing) * 900, cy: 30, tx: m.x, tz: m.z, ty: 5 });
+  }
+  const marks = window.__OCEAN_WORLD__.getNavMarks();
+  const card = marks.find((k) => k.kind.startsWith('cardinal'));
+  if (card) v.push({ name: 'cardinal', hours: 13, cx: card.x + 28, cz: card.z + 18, cy: 5, tx: card.x, tz: card.z, ty: 2.5 });
+  if (lh) v.push({ name: 'lighthouse-night', hours: 23.3, cx: lh.x + Math.cos(lh.facing) * 600, cz: lh.z + Math.sin(lh.facing) * 600, cy: 25, tx: lh.x, tz: lh.z, ty: 30 });
+  v.push({ name: 'overview', hours: 13, cx: main.x * 0.15, cz: main.z * 0.15, cy: 1900, tx: main.x, tz: main.z, ty: 0 });
   return v;
 });
 
 const results = [];
 for (const v of views) {
-  if (only && v.name !== only) continue;
+  if (only && !only.split(',').includes(v.name)) continue;
   await page.evaluate((v) => {
     const e = window.__OCEAN_ENGINE__;
+    if (v.hours !== undefined) e.setManualTimeOfDay(v.hours, true);
     const cc = e.cameraController;
     const dx = v.tx - v.cx, dy = v.ty - v.cy, dz = v.tz - v.cz;
     const yaw = Math.atan2(-dx, -dz);
