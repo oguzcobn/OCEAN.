@@ -31,6 +31,7 @@ import {
   CameraSettings,
   DiagnosticsSnapshot,
   EngineGameSystem,
+  EngineRenderContext,
   QualityLevel,
   SeaConditionSample,
   SeaStateParameters,
@@ -1229,6 +1230,17 @@ export class OceanEngine {
 
   public removeSystem(system: EngineGameSystem): void {
     this.gameSystems.delete(system);
+  }
+
+  /** Adım 2: salt-okunur render bağlamı (sahne, kamera, atmosfer renkleri). Motor durumunu değiştirmez. */
+  public getRenderContext(): EngineRenderContext {
+    return {
+      scene: this.scene,
+      camera: this.camera,
+      horizonColor: this.atmosphere.horizonColor,
+      sunDirection: this.atmosphere.sunDirection,
+      sunColor: this.atmosphere.sunColor,
+    };
   }
 
   public dispose(): void {

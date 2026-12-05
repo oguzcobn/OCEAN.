@@ -36,3 +36,9 @@
 ## Kalıcılık / deterministik yapı
 - localStorage yalnızca MarineWildlife ve SeaStatePresets'te kullanılıyor. Genel bir kayıt sistemi yok.
 - Bazı sistemler seed kullanıyor (buoys, wildlife, foam, cascades...). Dünya için tek bir global seed yok.
+
+## Oyun katmanı (Adım 1-2a)
+- `src/game/`: `GameModeManager` (ekran/mod/aktif kayıt), `SaveManager` (localStorage `ocean.save.v1`, sürümlü şema, global `worldSeed`).
+- `src/game/world/`: `WorldManager` → `WorldLayout` (seed → adalar, koylar, POI) → `TerrainField` (analitik yükseklik) → `WorldStreamer` (500 m parça, 4 LOD, zaman bütçeli) → `TerrainChunkBuilder` + `Vegetation` (instancing). Malzemelere `hazeMaterial` ile mesafe pusu.
+- Motor kancaları (motor mantığı değişmeden): `addSystem/removeSystem` (tick sonunda `update(dt)`), `getRenderContext()` (sahne, kamera, `horizonColor`, `sunDirection`, `sunColor`).
+- Hata ayıklama: `window.__OCEAN_ENGINE__`, `window.__OCEAN_WORLD__`.

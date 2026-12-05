@@ -4,6 +4,7 @@ import { MainMenu } from './components/MainMenu';
 import { UserInterface } from './components/UserInterface';
 import { OceanEngine } from './engine/OceanEngine';
 import { GameModeManager } from './game/GameModeManager';
+import { WorldManager } from './game/world/WorldManager';
 import { AppScreen, GameMode } from './game/types';
 import {
   DEFAULT_SEA_STATE,
@@ -41,12 +42,25 @@ export default function App() {
     gameModeManager.hasContinuableSave()
   );
 
+  // Adım 2a: dünya yalnızca oyun modlarında (ZEN / Kariyer) aktif kaydın seed'iyle kurulur;
+  // menü ve Okyanus Laboratuvarı saf okyanus olarak kalır.
+  const worldRef = useRef<WorldManager | null>(null);
+  const syncWorld = useCallback(
+    (next: AppScreen) => {
+      const save = gameModeManager.getActiveSave();
+      const inGame = next === 'zen' || next === 'career';
+      worldRef.current?.setSeed(inGame && save ? save.worldSeed : null);
+    },
+    [gameModeManager]
+  );
+
   useEffect(() => {
     return gameModeManager.subscribe((next) => {
+      syncWorld(next);
       setScreen(next);
       setHasContinuableSave(gameModeManager.hasContinuableSave());
     });
-  }, [gameModeManager]);
+  }, [gameModeManager, syncWorld]);
 
   const handleContinueVoyage = useCallback(() => gameModeManager.continueVoyage(), [gameModeManager]);
   const handleNewVoyage = useCallback(() => gameModeManager.newVoyage('zen'), [gameModeManager]);
@@ -154,6 +168,11 @@ export default function App() {
       });
       engineRef.current = engine;
       engine.addSystem(gameModeManager);
+      const world = new WorldManager(engine.getRenderContext(), () => engine.getSeaState());
+      worldRef.current = world;
+      engine.addSystem(world);
+      syncWorld(gameModeManager.getScreen());
+      (window as unknown as { __OCEAN_WORLD__?: WorldManager }).__OCEAN_WORLD__ = world;
       setQualityLevel(engine.getQualityLevel());
       setCameraSettings(engine.getCameraSettings());
       setVesselControls(engine.getVesselControls());
@@ -167,6 +186,10 @@ export default function App() {
       (window as unknown as { __OCEAN_ENGINE__?: OceanEngine }).__OCEAN_ENGINE__ = engine;
 
       return () => {
+        engine.removeSystem(world);
+        world.dispose();
+        worldRef.current = null;
+        delete (window as unknown as { __OCEAN_WORLD__?: WorldManager }).__OCEAN_WORLD__;
         engine.dispose();
         engineRef.current = null;
         delete (window as unknown as { __OCEAN_ENGINE__?: OceanEngine }).__OCEAN_ENGINE__;

@@ -377,3 +377,15 @@ export interface TransomWakeState {
 export interface EngineGameSystem {
   update(realDt: number): void;
 }
+
+/**
+ * Adım 2: oyun katmanının (adalar, yapılar) sahneye kendi nesnelerini eklemesi için
+ * salt-okunur render bağlamı. Renk/vektör nesneleri canlıdır (atmosfer her karede günceller).
+ */
+export interface EngineRenderContext {
+  scene: THREE.Scene;
+  camera: THREE.PerspectiveCamera;
+  horizonColor: THREE.Color;
+  sunDirection: THREE.Vector3;
+  sunColor: THREE.Color;
+}
