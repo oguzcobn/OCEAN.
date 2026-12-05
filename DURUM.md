@@ -22,8 +22,20 @@ Her yeni oturum önce bu dosyayı ve `MIMARI.md`'yi okur.
 - Mobil: "Sea Trends" paneli açılışta ekranın üçte birini kaplıyor.
 - Kullanılmayan bağımlılıklar: `@google/genai`, `express`.
 
-## Sıradaki: Adım 1 — Oyun iskeleti
-1. `src/game/` klasörü: GameModeManager, SaveManager (localStorage, sürümlü şema), engine'e `addSystem` kancası, global seed.
-2. Ana menü: Devam Et, Yeni Yolculuk, ZEN, Kaptan Kariyeri, Okyanus Laboratuvarı (mevcut bütün ayarlar), Ayarlar.
-3. Sade oyun HUD'u. Sea Trends paneli varsayılan olarak kapalı.
-4. `baba./games/ocean` için dağıtım betiği (`npm run deploy:baba`).
+## Adım 1 — Oyun iskeleti ✅ (2026-12-05, `phase-01` dalı)
+1. `src/game/`: `types.ts` (GameMode, AppScreen, sürümlü `SaveGameV1` şeması), `SaveManager` (localStorage, tek slot, `schemaVersion` göçü için hazır), `GameModeManager` (`EngineGameSystem` arayüzünü uygular, ekran durumu + aktif kayıt + global `worldSeed`'i yönetir).
+2. `OceanEngine`'e tek kanca: `addSystem(system)` / `removeSystem(system)` — `stepSimulation` sonunda gerçek (duvar saati) `dt` ile çağrılır. Motorun kendisine (FFT/köpük/buoyancy/shader) dokunulmadı; `types.ts`'e yalnızca `EngineGameSystem` arayüzü eklendi.
+3. Ana menü (`src/components/MainMenu.tsx`): Devam Et (kayıt yoksa pasif), Yeni Yolculuk (ZEN ile taze başlar), ZEN Modu / Kaptan Kariyeri (o moddan kayıt varsa sürdürür, yoksa yeni başlatır), Okyanus Laboratuvarı (mevcut `UserInterface` — tüm ayarlar, değişmedi), Ayarlar (kalite + ses, menü içinde açılır panel). Sahne menünün arkasında render edilmeye devam ediyor (sinematik giriş).
+4. HUD: `diagnosticPanelVisible` varsayılanı `false` yapıldı → Sea Trends paneli artık varsayılan kapalı (mobilde ekranı kaplama sorunu giderildi). Menü dışı ekranlarda sol üstte "Ana Menü" dönüş düğmesi eklendi.
+5. Dağıtım: `scripts/deploy-baba.mjs` + `npm run deploy:baba` (`vite build` sonrası). Hash'li `dist/assets/index-*.js/.css` dosyalarını `game.js`/`game.css` olarak `BABA_REPO_PATH/games/ocean/`'a kopyalar, `public/` kaynaklı ek varlıkları (`assets/aistudio/*`) taşır, mevcut `index.html`'e dokunmaz (yoksa oluşturur). Commit/push betiğin dışında bırakıldı — `oguzcobn/baba.`'ya salt okunur bir checkout ile dosya kopyalama doğrulandı, push yapılmadı/yapılmayacak (push erişimi bu repo için değil).
+
+### Doğrulama
+- `tsc --noEmit`: 0 hata. `vite build`: başarılı, çıktı boyutu Adım 0'daki ile aynı ölçekte (1,21 MB / gzip 338 KB — tek sistem kancası + menü bileşeninin etkisi ölçülemeyecek kadar küçük).
+- Playwright + headless Chrome (software GL, Adım 0'dakiyle aynı yöntem) ile 3 ekran kontrol edildi: ana menü (masaüstü + mobil), ZEN modu, Okyanus Laboratuvarı. Üçünde de konsol hatası/pageerror yok.
+- ZEN modu ve Okyanus Laboratuvarı ekranlarında varsayılan sahne (Zodyak Bot, 18:4x gün batımı, Hs 0,58 m, rüzgâr 5,5 m/s) `docs/baseline/desktop-2026-12-05.jpg` ile birebir eşleşti — tek fark Sea Trends panelinin artık kapalı başlaması (kasıtlı, madde 4). Görsel regresyon yok.
+- Yeni referans görüntüler: `docs/baseline/menu-desktop-2026-12-05.png`, `menu-mobile-2026-12-05.png`, `zen-desktop-2026-12-05.png`, `laboratory-desktop-2026-12-05.png` (orijinal Adım 0 jpg'leri de korunuyor).
+
+## Sıradaki: Adım 2 — Dünya
+- `GameModeManager.getActiveSave()?.worldSeed` henüz hiçbir sistemde kullanılmıyor; dünya üretimi bu seed'e bağlanacak.
+- Kayıt sistemi tek slot — çoklu slot gerekirse `SaveManager` genişletilecek.
+- Ana menüdeki "Ayarlar" şimdilik yalnızca kalite + ses içeriyor; ileride genişletilebilir.

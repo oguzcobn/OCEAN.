@@ -30,6 +30,7 @@ import {
   CameraMode,
   CameraSettings,
   DiagnosticsSnapshot,
+  EngineGameSystem,
   QualityLevel,
   SeaConditionSample,
   SeaStateParameters,
@@ -171,6 +172,9 @@ export class OceanEngine {
   private diagAccum = 0;
   private seaHistory: SeaConditionSample[] = [];
   private lastSeaHistorySampleMs = 0;
+
+  /** Adım 1 kancası: dışarıdan (oyun katmanı) tick döngüsüne sistem eklemek için. */
+  private gameSystems: Set<EngineGameSystem> = new Set();
 
   constructor(
     container: HTMLElement,
@@ -784,6 +788,13 @@ export class OceanEngine {
         this.seaHistory
       );
     }
+
+    // 13. Adım 1 kancası: oyun katmanı sistemleri (GameModeManager, SaveManager vb.)
+    if (this.gameSystems.size > 0) {
+      for (const system of this.gameSystems) {
+        system.update(realDt);
+      }
+    }
   }
 
   /**
@@ -1207,8 +1218,22 @@ export class OceanEngine {
     return this.renderer.domElement.toDataURL('image/png');
   }
 
+  /**
+   * Adım 1 kancası: dış oyun katmanından tick döngüsüne bir sistem ekler.
+   * Her sistem, her karede stepSimulation sonunda gerçek dt ile çağrılır.
+   * Okyanus motorunun (FFT, köpük, buoyancy, shader) kendisine dokunmaz.
+   */
+  public addSystem(system: EngineGameSystem): void {
+    this.gameSystems.add(system);
+  }
+
+  public removeSystem(system: EngineGameSystem): void {
+    this.gameSystems.delete(system);
+  }
+
   public dispose(): void {
     this.disposed = true;
+    this.gameSystems.clear();
     window.cancelAnimationFrame(this.frameHandle);
     window.clearTimeout(this.frameHandle);
     this.resizeObserver.disconnect();

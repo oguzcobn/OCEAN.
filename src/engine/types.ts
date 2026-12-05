@@ -369,3 +369,11 @@ export interface TransomWakeState {
   throttle: number;
   waveHeight: number;
 }
+
+/**
+ * Adım 1 kancası: oyun katmanının (src/game) engine tick döngüsüne eklediği sistem.
+ * `update` her kare, stepSimulation'ın sonunda, gerçek (duvar saati) dt ile çağrılır.
+ */
+export interface EngineGameSystem {
+  update(realDt: number): void;
+}

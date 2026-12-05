@@ -1,6 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { ArrowLeft } from 'lucide-react';
+import { MainMenu } from './components/MainMenu';
 import { UserInterface } from './components/UserInterface';
 import { OceanEngine } from './engine/OceanEngine';
+import { GameModeManager } from './game/GameModeManager';
+import { AppScreen, GameMode } from './game/types';
 import {
   DEFAULT_SEA_STATE,
   deleteCustomPreset,
@@ -29,6 +33,29 @@ export default function App() {
   const canvasMountRef = useRef<HTMLDivElement | null>(null);
   const engineRef = useRef<OceanEngine | null>(null);
   const toastTimerRef = useRef<number | null>(null);
+
+  // Adım 1 iskeleti: oyun modu / kayıt / global dünya seed'i yönetimi.
+  const [gameModeManager] = useState(() => new GameModeManager());
+  const [screen, setScreen] = useState<AppScreen>(() => gameModeManager.getScreen());
+  const [hasContinuableSave, setHasContinuableSave] = useState(() =>
+    gameModeManager.hasContinuableSave()
+  );
+
+  useEffect(() => {
+    return gameModeManager.subscribe((next) => {
+      setScreen(next);
+      setHasContinuableSave(gameModeManager.hasContinuableSave());
+    });
+  }, [gameModeManager]);
+
+  const handleContinueVoyage = useCallback(() => gameModeManager.continueVoyage(), [gameModeManager]);
+  const handleNewVoyage = useCallback(() => gameModeManager.newVoyage('zen'), [gameModeManager]);
+  const handleQuickStart = useCallback(
+    (mode: GameMode) => gameModeManager.quickStart(mode),
+    [gameModeManager]
+  );
+  const handleOpenLaboratory = useCallback(() => gameModeManager.openLaboratory(), [gameModeManager]);
+  const handleBackToMenu = useCallback(() => gameModeManager.goToMenu(), [gameModeManager]);
 
   const [seaState, setSeaState] = useState<SeaStateParameters>(() => ({ ...DEFAULT_SEA_STATE }));
   const [savedPresets, setSavedPresets] = useState<SeaStateParameters[]>(() => loadSavedPresets());
@@ -80,7 +107,7 @@ export default function App() {
 
   const [diagnostics, setDiagnostics] = useState<DiagnosticsSnapshot | null>(null);
   const [seaConditionHistory, setSeaConditionHistory] = useState<SeaConditionSample[]>([]);
-  const [diagnosticPanelVisible, setDiagnosticPanelVisible] = useState(true);
+  const [diagnosticPanelVisible, setDiagnosticPanelVisible] = useState(false);
   const [windFieldConfig, setWindFieldConfig] = useState<WindFieldConfig>(() => ({
     speed: DEFAULT_SEA_STATE.windSpeed,
     directionDeg: DEFAULT_SEA_STATE.windDirection,
@@ -126,6 +153,7 @@ export default function App() {
         setSeaConditionHistory(history.slice());
       });
       engineRef.current = engine;
+      engine.addSystem(gameModeManager);
       setQualityLevel(engine.getQualityLevel());
       setCameraSettings(engine.getCameraSettings());
       setVesselControls(engine.getVesselControls());
@@ -446,7 +474,30 @@ export default function App() {
             <p className="text-xs text-[#9AA8B8] mt-2 leading-relaxed">{initError}</p>
           </div>
         </div>
+      ) : screen === 'menu' ? (
+        <MainMenu
+          hasContinuableSave={hasContinuableSave}
+          qualityLevel={qualityLevel}
+          audioSettings={audioSettings}
+          onContinue={handleContinueVoyage}
+          onNewVoyage={handleNewVoyage}
+          onQuickStart={handleQuickStart}
+          onOpenLaboratory={handleOpenLaboratory}
+          onQualityChange={handleQualityChange}
+          onToggleAudio={handleToggleAudio}
+          onAudioVolume={handleAudioVolume}
+        />
       ) : (
+        <>
+        <button
+          type="button"
+          onClick={handleBackToMenu}
+          title="Ana Menü"
+          className="fixed top-3 left-3 z-30 flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-[11px] font-medium text-[#DCE5EE] bg-[#0A111A]/80 border border-white/12 hover:bg-white/10 transition cursor-pointer"
+        >
+          <ArrowLeft className="w-3.5 h-3.5" />
+          <span className="hidden sm:inline">Ana Menü</span>
+        </button>
         <UserInterface
           seaState={seaState}
           windFieldConfig={windFieldConfig}
@@ -500,6 +551,7 @@ export default function App() {
           onClearSeaHistory={handleClearSeaHistory}
           onRunValidation={handleRunValidation}
         />
+        </>
       )}
     </main>
   );
