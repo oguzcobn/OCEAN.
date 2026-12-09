@@ -1,0 +1,38 @@
+{
+  "version": "2.4.1-rc.1",
+  "input_zip_sha256": "2a5a1bba1d5c53ee3bbd0458cbeaaa4961e2fe51836b4857f07405ac572f8d58",
+  "changed": [
+    "package.json",
+    "src/engine/BuoyancyPhysics.ts"
+  ],
+  "deleted": [],
+  "added": [
+    "STAGE04_GEMINI_NEON_PROMPT.txt",
+    "STAGE04_README_TR.md",
+    "qa-results/stage03-previous-qa-report.md",
+    "qa-results/stage04-shader-regression.json",
+    "scripts/browser/stage04-maritime.mjs",
+    "scripts/stage04-check.ts",
+    "scripts/stage04-integration-check.cjs",
+    "src/engine/MaritimeDynamics.ts",
+    "STAGE04_MANIFEST.json"
+  ],
+  "unchanged": 145,
+  "checks": {
+    "fullLint": "passed (tsc --noEmit, 0 errors)",
+    "stage01_cpu": "8/8 passed",
+    "stage02_cpu": "11/11 passed",
+    "stage04_cpu": "12/12 passed",
+    "stage04_integration": "5/5 passed (via TS 5.8.3 compiler API; project uses TS 7.0.2)",
+    "world_seeds": "5/5 passed",
+    "full_build": "passed (vite 8.4.1, 1721 modules)",
+    "mesa_shaders": "skipped in sandbox (libEGL.so.1 absent; live WebGL2 compiled cleanly)",
+    "browser_maritime_27": "27/27 passed (3 hulls x 30/60/120 Hz x calm/turn/swell, maxNormError=2.22e-16)",
+    "browser_smoke": "passed (desktop 1280x720 & mobile 390x844, 0 pageerrors)",
+    "browser_performance": "passed (4x120 complete windows, 0 errors, drawCalls/textures unchanged, startup < 5s)",
+    "browser_visual": "12/12 scenes captured (0 shader/WebGL/JS errors)",
+    "hardware_fps": "not measured (SwiftShader software WebGL2 only)"
+  },
+  "live_deployment": false,
+  "label": "MARITIME PHYSICS ENGINE — release candidate (awaiting hardware GPU & physical mobile FPS)"
+}

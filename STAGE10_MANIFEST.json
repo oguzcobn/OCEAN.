@@ -1,0 +1,59 @@
+{
+  "version": "2.10.1-rc.1",
+  "base": "OCEAN_2.9.1-rc.1_STAGE09_SOURCE.zip",
+  "baseSha256": "113da1447dfba1e52ad2f553fcb2a3d17ea880de69298807579ab6e94a4d1051",
+  "changed": {
+    "package.json": {
+      "before": "7c12027bbde785c2eb4bec0f1c74ca1c58081f2d5c6ff9c605280b710acf00c1",
+      "after": "3f443a3d2e68dadddb848c17d225a483dfd550433302a1d4b14de212e742a861"
+    },
+    "src/App.tsx": {
+      "before": "82a6d61160218f820e6ed2299cf9c593805519ee46851a5f0ebcaa76ac0228d3",
+      "after": "abc202f1bb39200ef6865589a12a3a949bedeae9e078b468af24f958b53a8bdf"
+    },
+    "src/components/VoyageJournal.tsx": {
+      "before": "1afbb723f9be1102c57ac398362ecddb841c296a2406f35bb6b95f63f27dc899",
+      "after": "e33f41cc16d27646d832bda526c9fe61114a3e3da4ca830682f7c3d3dfb57bde"
+    },
+    "src/game/GameModeManager.ts": {
+      "before": "7d3110c01eade5c91192d1df4375712e4ab947365f2853ebbd3910408454abd2",
+      "after": "cd2bad793ce85be981f1a0839bf98626d7dddd21dffc9b804c38120d32be8271"
+    },
+    "src/game/SaveValidation.ts": {
+      "before": "6df681e9667befbc927b65f66cff03ccd1311fcf19ca739c19620b8c58eb5c9c",
+      "after": "1a0e0127f6aec757fae50906b5a3e3c0f45075cdf995d5a7ab148b94424d6c61"
+    },
+    "src/game/types.ts": {
+      "before": "a3f26d4c07aac57d9f8efc8adb6f63e2775d3a163533e3e936befdcc9184953a",
+      "after": "d93e978050636c33f60648a73b9c2c0f07aef945cbc365f06114921155a3b13c"
+    }
+  },
+  "addedBeforeManifest": {
+    "STAGE10_GEMINI_NEON_PROMPT.txt": "3604cc13ee3fd5dedd92d5b9ddc13d03c7874a87fe9e88b066ddaf050a7e8dc8",
+    "STAGE10_README_TR.md": "9c1150674a949a85bd901782b2a54cab642d4502f7fdbd9e2ce7bcf4deaaf5e1",
+    "scripts/browser/stage10-missions.mjs": "52c59d99f303c85939ea410e82a911216f3cd781ed91f6674c050c391bc9501b",
+    "scripts/stage10-check.ts": "e22ea8e5fea5c8425743414b786a827c984301f94de2be1b112c0af26a8edd34",
+    "src/game/ExpeditionMissions.ts": "58923c1c6e15430e53c8ea39a95f6a6e9f0e919c959c531eba35db85b55c3e25"
+  },
+  "removed": [],
+  "unchanged": 327,
+  "qa": {
+    "qa_core": "passed (tsc 0 errors, stage01 8/8, stage02 11/11, stage04 12/12, stage05 11/11, stage06 9/9+3/3, stage07 11/11, stage08 12/12+6/6, stage09 12/12+3/3, stage10 14/14, world 5/5, vite build 1731 modules)",
+    "qa_stage04_integration": "5/5 passed (TS 5.8.3 via OCEAN_TYPESCRIPT_PATH)",
+    "qa_missions": "passed (desktop career & mobile zen, 5/5 checks each, real PNG & real mooring UI, 0 errors)",
+    "qa_browser": "passed (0 pageerrors)",
+    "qa_traffic": "passed (2 viewports x 5 checks)",
+    "qa_ecosystem": "passed (2 viewports x 5 checks)",
+    "qa_world_browser": "passed (2 viewports x 3 regions)",
+    "qa_vessels": "passed (6/6)",
+    "qa_maritime": "passed (27/27)",
+    "qa_performance": "passed (4x120 complete windows, identical drawCalls/textures vs 2.9.1-rc.1, startup < 5s)",
+    "qa_weather": "8/8 scenarios captured (0 shader/WebGL/JS errors)",
+    "qa_visual": "12/12 scenes captured (0 shader/WebGL/JS errors)",
+    "mesa_shaders": "skipped in sandbox (libEGL.so.1 absent; live WebGL2 compiled cleanly)",
+    "hardwareFpsVerified": false
+  },
+  "published": false,
+  "claudeUsed": false,
+  "label": "EXPLORATION & MISSIONS — release candidate (awaiting hardware GPU & physical mobile FPS)"
+}

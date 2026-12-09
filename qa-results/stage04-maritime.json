@@ -1,0 +1,439 @@
+{
+  "version": "2.13.15-rc.1",
+  "results": [
+    {
+      "id": "zodiac",
+      "hz": 30,
+      "scenario": "calm",
+      "ok": true,
+      "maxSpeed": 0.27395306710388134,
+      "maxHeave": 0.08915590204414775,
+      "maxAngularRate": 0.04999548725746166,
+      "maxNormError": 2.220446049250313e-16,
+      "position": [
+        0,
+        0.053448349190151526,
+        -0.00013560533992612464
+      ],
+      "finalSpeed": 0.0000019443012346626226
+    },
+    {
+      "id": "zodiac",
+      "hz": 30,
+      "scenario": "turn",
+      "ok": true,
+      "maxSpeed": 2.5114009374891384,
+      "maxHeave": 0.08915590204414775,
+      "maxAngularRate": 0.4392826485337959,
+      "maxNormError": 2.220446049250313e-16,
+      "position": [
+        -9.523588512063919,
+        0.053809916858639145,
+        8.795076272146499
+      ],
+      "finalSpeed": 2.479917947415723
+    },
+    {
+      "id": "zodiac",
+      "hz": 30,
+      "scenario": "swell",
+      "ok": true,
+      "maxSpeed": 3.018088979004813,
+      "maxHeave": 0.5476140058048461,
+      "maxAngularRate": 0.5097223610204833,
+      "maxNormError": 2.220446049250313e-16,
+      "position": [
+        0,
+        -0.19311328253913934,
+        20.06849924090015
+      ],
+      "finalSpeed": 3.0151138227962258
+    },
+    {
+      "id": "zodiac",
+      "hz": 60,
+      "scenario": "calm",
+      "ok": true,
+      "maxSpeed": 0.27395306710388134,
+      "maxHeave": 0.08915590204414775,
+      "maxAngularRate": 0.04999548725746166,
+      "maxNormError": 2.220446049250313e-16,
+      "position": [
+        0,
+        0.053448349190151526,
+        -0.00013560533992612464
+      ],
+      "finalSpeed": 0.0000019443012346626226
+    },
+    {
+      "id": "zodiac",
+      "hz": 60,
+      "scenario": "turn",
+      "ok": true,
+      "maxSpeed": 2.5114009374891384,
+      "maxHeave": 0.08915590204414775,
+      "maxAngularRate": 0.4392826485337959,
+      "maxNormError": 2.220446049250313e-16,
+      "position": [
+        -9.523588512063919,
+        0.053809916858639145,
+        8.795076272146499
+      ],
+      "finalSpeed": 2.479917947415723
+    },
+    {
+      "id": "zodiac",
+      "hz": 60,
+      "scenario": "swell",
+      "ok": true,
+      "maxSpeed": 3.018088979004813,
+      "maxHeave": 0.5476140058048461,
+      "maxAngularRate": 0.5097223610204833,
+      "maxNormError": 2.220446049250313e-16,
+      "position": [
+        0,
+        -0.19311328253913934,
+        20.06849924090015
+      ],
+      "finalSpeed": 3.0151138227962258
+    },
+    {
+      "id": "zodiac",
+      "hz": 120,
+      "scenario": "calm",
+      "ok": true,
+      "maxSpeed": 0.27521637689934486,
+      "maxHeave": 0.08978844728981311,
+      "maxAngularRate": 0.05013785797628898,
+      "maxNormError": 2.220446049250313e-16,
+      "position": [
+        0,
+        0.053449790270444685,
+        -0.00012858209211024762
+      ],
+      "finalSpeed": 0.000047945004315399643
+    },
+    {
+      "id": "zodiac",
+      "hz": 120,
+      "scenario": "turn",
+      "ok": true,
+      "maxSpeed": 2.511535082382521,
+      "maxHeave": 0.08978844728981311,
+      "maxAngularRate": 0.4409807117991251,
+      "maxNormError": 2.220446049250313e-16,
+      "position": [
+        -9.508667754149121,
+        0.053811060508693165,
+        8.76745829352865
+      ],
+      "finalSpeed": 2.477884917202443
+    },
+    {
+      "id": "zodiac",
+      "hz": 120,
+      "scenario": "swell",
+      "ok": true,
+      "maxSpeed": 3.0201315213050797,
+      "maxHeave": 0.5479046439011218,
+      "maxAngularRate": 0.5283455400974639,
+      "maxNormError": 2.220446049250313e-16,
+      "position": [
+        0,
+        -0.18811307092671412,
+        20.074108067701
+      ],
+      "finalSpeed": 3.0163723066649415
+    },
+    {
+      "id": "mahogany_launch",
+      "hz": 30,
+      "scenario": "calm",
+      "ok": true,
+      "maxSpeed": 0.28414296104034203,
+      "maxHeave": 0.08914594359758765,
+      "maxAngularRate": 0.010129968387369593,
+      "maxNormError": 2.220446049250313e-16,
+      "position": [
+        0,
+        0.04349316091112357,
+        -0.000008619380013719595
+      ],
+      "finalSpeed": 2.4322225389786673e-7
+    },
+    {
+      "id": "mahogany_launch",
+      "hz": 30,
+      "scenario": "turn",
+      "ok": true,
+      "maxSpeed": 3.6907082175793637,
+      "maxHeave": 0.08914594359758765,
+      "maxAngularRate": 0.34839175054792537,
+      "maxNormError": 2.220446049250313e-16,
+      "position": [
+        -12.823115229659823,
+        0.04476831979617111,
+        15.871376698830797
+      ],
+      "finalSpeed": 3.6907082175793637
+    },
+    {
+      "id": "mahogany_launch",
+      "hz": 30,
+      "scenario": "swell",
+      "ok": true,
+      "maxSpeed": 4.283188687687592,
+      "maxHeave": 0.5334231819138447,
+      "maxAngularRate": 0.4679340690941849,
+      "maxNormError": 2.220446049250313e-16,
+      "position": [
+        0,
+        0.3799346285834023,
+        27.173119479392607
+      ],
+      "finalSpeed": 4.273554648792301
+    },
+    {
+      "id": "mahogany_launch",
+      "hz": 60,
+      "scenario": "calm",
+      "ok": true,
+      "maxSpeed": 0.28414296104034203,
+      "maxHeave": 0.08914594359758765,
+      "maxAngularRate": 0.010129968387369593,
+      "maxNormError": 2.220446049250313e-16,
+      "position": [
+        0,
+        0.04349316091112357,
+        -0.000008619380013719595
+      ],
+      "finalSpeed": 2.4322225389786673e-7
+    },
+    {
+      "id": "mahogany_launch",
+      "hz": 60,
+      "scenario": "turn",
+      "ok": true,
+      "maxSpeed": 3.6907082175793637,
+      "maxHeave": 0.08914594359758765,
+      "maxAngularRate": 0.34839175054792537,
+      "maxNormError": 2.220446049250313e-16,
+      "position": [
+        -12.823115229659823,
+        0.04476831979617111,
+        15.871376698830797
+      ],
+      "finalSpeed": 3.6907082175793637
+    },
+    {
+      "id": "mahogany_launch",
+      "hz": 60,
+      "scenario": "swell",
+      "ok": true,
+      "maxSpeed": 4.283188687687592,
+      "maxHeave": 0.5334231819138447,
+      "maxAngularRate": 0.4679340690941849,
+      "maxNormError": 2.220446049250313e-16,
+      "position": [
+        0,
+        0.3799346285834023,
+        27.173119479392607
+      ],
+      "finalSpeed": 4.273554648792301
+    },
+    {
+      "id": "mahogany_launch",
+      "hz": 120,
+      "scenario": "calm",
+      "ok": true,
+      "maxSpeed": 0.28418248944253455,
+      "maxHeave": 0.08978602278398508,
+      "maxAngularRate": 0.01017967625155789,
+      "maxNormError": 2.220446049250313e-16,
+      "position": [
+        0,
+        0.043492922831346564,
+        -0.000004839890904866928
+      ],
+      "finalSpeed": 0.0000012441948079789465
+    },
+    {
+      "id": "mahogany_launch",
+      "hz": 120,
+      "scenario": "turn",
+      "ok": true,
+      "maxSpeed": 3.6873016183134486,
+      "maxHeave": 0.08978602278398508,
+      "maxAngularRate": 0.3503817057783564,
+      "maxNormError": 2.220446049250313e-16,
+      "position": [
+        -12.826445083262417,
+        0.044766307602813527,
+        15.807136715649847
+      ],
+      "finalSpeed": 3.6873016183134486
+    },
+    {
+      "id": "mahogany_launch",
+      "hz": 120,
+      "scenario": "swell",
+      "ok": true,
+      "maxSpeed": 4.285451893425107,
+      "maxHeave": 0.5335081304561872,
+      "maxAngularRate": 0.4794761602581719,
+      "maxNormError": 2.220446049250313e-16,
+      "position": [
+        0,
+        0.38398867870349945,
+        27.1755295271455
+      ],
+      "finalSpeed": 4.275433195880155
+    },
+    {
+      "id": "cargo_ship",
+      "hz": 30,
+      "scenario": "calm",
+      "ok": true,
+      "maxSpeed": 0.08385404588145183,
+      "maxHeave": 0.08987573335031969,
+      "maxAngularRate": 0.004164390908500833,
+      "maxNormError": 2.220446049250313e-16,
+      "position": [
+        0,
+        0.035304865933479576,
+        0.0008599131898133919
+      ],
+      "finalSpeed": 0.00007164574760568017
+    },
+    {
+      "id": "cargo_ship",
+      "hz": 30,
+      "scenario": "turn",
+      "ok": true,
+      "maxSpeed": 2.807183411123024,
+      "maxHeave": 0.08987573335031969,
+      "maxAngularRate": 0.0931901502052574,
+      "maxNormError": 2.220446049250313e-16,
+      "position": [
+        -1.6283717830530384,
+        0.037185993143518725,
+        13.974908399242812
+      ],
+      "finalSpeed": 2.807183411123024
+    },
+    {
+      "id": "cargo_ship",
+      "hz": 30,
+      "scenario": "swell",
+      "ok": true,
+      "maxSpeed": 2.805808569442626,
+      "maxHeave": 0.1977424173387226,
+      "maxAngularRate": 0.04371067816436539,
+      "maxNormError": 2.220446049250313e-16,
+      "position": [
+        0,
+        0.05074414301986224,
+        13.930645936504604
+      ],
+      "finalSpeed": 2.805808569442626
+    },
+    {
+      "id": "cargo_ship",
+      "hz": 60,
+      "scenario": "calm",
+      "ok": true,
+      "maxSpeed": 0.08385404588145183,
+      "maxHeave": 0.08987573335031969,
+      "maxAngularRate": 0.004164390908500833,
+      "maxNormError": 2.220446049250313e-16,
+      "position": [
+        0,
+        0.035304865933479576,
+        0.0008599131898133919
+      ],
+      "finalSpeed": 0.00007164574760568017
+    },
+    {
+      "id": "cargo_ship",
+      "hz": 60,
+      "scenario": "turn",
+      "ok": true,
+      "maxSpeed": 2.807183411123024,
+      "maxHeave": 0.08987573335031969,
+      "maxAngularRate": 0.0931901502052574,
+      "maxNormError": 2.220446049250313e-16,
+      "position": [
+        -1.6283717830530384,
+        0.037185993143518725,
+        13.974908399242812
+      ],
+      "finalSpeed": 2.807183411123024
+    },
+    {
+      "id": "cargo_ship",
+      "hz": 60,
+      "scenario": "swell",
+      "ok": true,
+      "maxSpeed": 2.805808569442626,
+      "maxHeave": 0.1977424173387226,
+      "maxAngularRate": 0.04371067816436539,
+      "maxNormError": 2.220446049250313e-16,
+      "position": [
+        0,
+        0.05074414301986224,
+        13.930645936504604
+      ],
+      "finalSpeed": 2.805808569442626
+    },
+    {
+      "id": "cargo_ship",
+      "hz": 120,
+      "scenario": "calm",
+      "ok": true,
+      "maxSpeed": 0.08381923382511076,
+      "maxHeave": 0.08996890225537899,
+      "maxAngularRate": 0.004165486861485506,
+      "maxNormError": 2.220446049250313e-16,
+      "position": [
+        0,
+        0.035300843553352994,
+        0.0008604206994776448
+      ],
+      "finalSpeed": 0.00007865417163998454
+    },
+    {
+      "id": "cargo_ship",
+      "hz": 120,
+      "scenario": "turn",
+      "ok": true,
+      "maxSpeed": 2.807705540429348,
+      "maxHeave": 0.08996890225537899,
+      "maxAngularRate": 0.09340639305908241,
+      "maxNormError": 2.220446049250313e-16,
+      "position": [
+        -1.6283529846741027,
+        0.03718436076263945,
+        13.966831223503663
+      ],
+      "finalSpeed": 2.807705540429348
+    },
+    {
+      "id": "cargo_ship",
+      "hz": 120,
+      "scenario": "swell",
+      "ok": true,
+      "maxSpeed": 2.8057159048541416,
+      "maxHeave": 0.1992676837833577,
+      "maxAngularRate": 0.044084371203123356,
+      "maxNormError": 2.220446049250313e-16,
+      "position": [
+        0,
+        0.05214917782758637,
+        13.917902320380097
+      ],
+      "finalSpeed": 2.8057159048541416
+    }
+  ],
+  "errors": [],
+  "scope": "Isolated actual in-browser hull integrator, synthetic water, not measured sea trials or FPS validation"
+}

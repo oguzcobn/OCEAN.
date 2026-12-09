@@ -1,0 +1,38 @@
+{
+  "version": "2.2.1-rc.1",
+  "label": "EXTREME PERFORMANCE ENGINE — release candidate (awaiting hardware GPU & physical mobile FPS)",
+  "baseVersion": "2.1.0",
+  "originalArchiveSha256": "cc965678122e13de3579e09dbc2c6bc5cfd9a68d011d0926d685b0ac7cc3e0cf",
+  "changedOriginalFiles": [
+    "package.json",
+    "scripts/browser/stage01-smoke.mjs",
+    "src/engine/OceanEngine.ts",
+    "src/engine/PerformanceManager.ts"
+  ],
+  "addedFiles": [
+    "STAGE02_GEMINI_NEON_PROMPT.txt",
+    "STAGE02_README_TR.md",
+    "scripts/browser/stage02-performance.mjs",
+    "scripts/stage02-check.ts",
+    "scripts/stage02-loop-check.cjs",
+    "src/engine/FramePerformance.ts"
+  ],
+  "removedFiles": [],
+  "unchangedOriginalFiles": 101,
+  "preservedEngineFiles": 26,
+  "tests": {
+    "fullLint": "passed (tsc --noEmit, 0 errors)",
+    "stage01Cpu": "8/8 passed",
+    "stage02Cpu": "11/11 passed",
+    "worldSeeds": "5/5 passed",
+    "build": "passed (vite 8.4.1, 1719 modules)",
+    "browserSmoke": "passed (desktop 1280x720 & mobile 390x844, 0 pageerrors, SwiftShader WebGL2)",
+    "browserPerformance": "passed (120-frame complete windows fixed & adaptive, visibility pause/resume verified, startup < 5s)",
+    "visualParity21vs22": "passed (seed=42, desktop MAE=1.48/255, mobile MAE=1.87/255)",
+    "framebufferResize": "verified (gl.drawingBufferWidth/Height 960x540 <-> 1088x612)",
+    "hardwareFps": "not measured (SwiftShader software WebGL2 only; physical GPU 60 FPS and mobile 30 FPS not verified)",
+    "gpuTimerMs": "null (not measured)"
+  },
+  "deployment": "not performed",
+  "note": "Stage01 manifest and QA results describe the previous release."
+}

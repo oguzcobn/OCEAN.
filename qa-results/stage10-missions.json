@@ -1,0 +1,69 @@
+{
+  "version": "2.13.15-rc.1",
+  "scope": "Local browser UI and storage; debug reposition, no hardware FPS certification",
+  "results": [
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "mode": "career",
+      "ok": true,
+      "checks": [
+        {
+          "name": "explicit acceptance, partial progress survives menu",
+          "ok": true
+        },
+        {
+          "name": "three coves completed, mode-specific XP",
+          "ok": true
+        },
+        {
+          "name": "real canvas PNG capture and proximity completion",
+          "ok": true
+        },
+        {
+          "name": "real mooring UI, return delivery and one-time rewards",
+          "ok": true
+        },
+        {
+          "name": "final progress persisted; original mission untouched",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "mode": "zen",
+      "ok": true,
+      "checks": [
+        {
+          "name": "explicit acceptance, partial progress survives menu",
+          "ok": true
+        },
+        {
+          "name": "three coves completed, mode-specific XP",
+          "ok": true
+        },
+        {
+          "name": "real canvas PNG capture and proximity completion",
+          "ok": true
+        },
+        {
+          "name": "real mooring UI, return delivery and one-time rewards",
+          "ok": true
+        },
+        {
+          "name": "final progress persisted; original mission untouched",
+          "ok": true
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "startedAt": "2026-12-09T10:55:15.539Z",
+  "finishedAt": "2026-12-09T10:56:20.464Z"
+}

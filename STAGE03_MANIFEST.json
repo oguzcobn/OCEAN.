@@ -1,0 +1,39 @@
+{
+  "version": "2.3.1-rc.1",
+  "baseVersion": "2.2.1-rc.1",
+  "baseArchiveSha256": "a71f678197010765134aae9a66d92fadc8a425b0424eb34f19635f8061a9070b",
+  "changedOriginalFiles": [
+    "package.json",
+    "scripts/browser/stage01-smoke.mjs",
+    "scripts/browser/stage02-performance.mjs",
+    "src/engine/AtmosphereSystem.ts",
+    "src/engine/WaterMaterial.ts"
+  ],
+  "addedFiles": [
+    "STAGE03_GEMINI_NEON_PROMPT.txt",
+    "STAGE03_README_TR.md",
+    "qa-results/stage02-previous-qa-report.md",
+    "qa-results/stage03-shaders.json",
+    "scripts/browser/stage03-visual.mjs",
+    "scripts/stage03-shader-check.py",
+    "src/engine/WaterOpticsGLSL.ts",
+    "STAGE03_MANIFEST.json"
+  ],
+  "removedFiles": [],
+  "unchangedOriginalFiles": 108,
+  "preservedWaterVertexShader": true,
+  "tests": {
+    "fullLint": "passed (tsc --noEmit, 0 errors)",
+    "stage01Cpu": "8/8 passed",
+    "stage02Cpu": "11/11 passed",
+    "worldSeeds": "5/5 passed",
+    "fullBuild": "passed (vite 8.4.1, 1720 modules)",
+    "mesaGles3Shaders": "skipped in sandbox (libEGL.so.1 absent; all shaders compiled/linked live in Chromium WebGL2 with 0 GLSL errors)",
+    "browserSmoke": "passed (desktop 1280x720 & mobile 390x844, 0 pageerrors)",
+    "visualBenchmark6Scenes": "12/12 captures rendered for 2.3 and 2.2.1-rc.1 baseline (0% black pixels, 0 NaN/shader errors; external Google Fonts console error in sandbox proxy only)",
+    "browserPerformance": "passed (4x120 complete windows, 0 errors, drawCalls/textures unchanged vs 2.2.1-rc.1, startup < 5s)",
+    "hardwareFps": "not verified (SwiftShader software WebGL2 only; physical GPU 60 FPS and mobile 30 FPS not measured)"
+  },
+  "deployment": "not performed",
+  "label": "PHOTOREALISTIC OCEAN ENGINE — release candidate (awaiting hardware GPU & physical mobile FPS)"
+}

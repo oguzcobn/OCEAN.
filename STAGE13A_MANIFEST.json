@@ -1,0 +1,45 @@
+{
+  "version": "2.13.0-rc.1",
+  "stage": "13A Motor Yacht",
+  "base": "2.12.1-rc.1",
+  "baseSha256": "5adccda14be460f4bc3fd14d8e628652959060144c264a616fc007ee30f85893",
+  "changed": [
+    "package.json",
+    "src/App.tsx",
+    "src/components/UserInterface.tsx",
+    "src/engine/AudioDynamics.ts",
+    "src/engine/BuoyancyPhysics.ts",
+    "src/engine/MaritimeDynamics.ts",
+    "src/engine/OceanEngine.ts",
+    "src/engine/WaterMaterial.ts",
+    "src/engine/WindFieldController.ts",
+    "src/engine/types.ts",
+    "src/game/world/HarborNavigation.ts",
+    "src/game/world/TrafficDynamics.ts"
+  ],
+  "added": [
+    "STAGE13A_GEMINI_NEON_PROMPT.txt",
+    "STAGE13A_README_TR.md",
+    "qa-results/stage12-previous-qa-report.md",
+    "qa-results/stage13a-water-shaders.json",
+    "qa-results/stage13a-weather-shaders.json",
+    "scripts/browser/stage13a-yacht.mjs",
+    "scripts/stage13a-check.ts",
+    "scripts/stage13a-mesh-check.ts",
+    "src/engine/MotorYachtProfile.ts",
+    "src/engine/MotorYachtSystem.ts",
+    "STAGE13A_MANIFEST.json"
+  ],
+  "removed": [],
+  "unchanged": 213,
+  "localChecks": {
+    "pureNew": "12/12",
+    "mockNew": "3/3",
+    "previousCpuSeed": "122/122",
+    "previousMock": "33/33",
+    "isolatedGles": "20/20",
+    "fullBuild": false,
+    "realThreeBrowser": false
+  },
+  "scope": "Game design coefficients; no real naval validation; no deploy"
+}

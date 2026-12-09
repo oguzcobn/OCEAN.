@@ -1,0 +1,611 @@
+{
+  "version": "2.7.0-rc.1",
+  "url": "http://127.0.0.1:4173/",
+  "startedAt": "2026-12-08T08:26:30.476Z",
+  "results": [
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "scene": "clear-day",
+      "settings": {
+        "id": "clear-day",
+        "hour": 12,
+        "camera": "water-level",
+        "patch": {
+          "waterType": "mediterranean",
+          "waterDepth": 200,
+          "seabedEnabled": false,
+          "cloudCoverage": 0.15,
+          "rainIntensity": 0,
+          "seaMist": 0.05,
+          "windSpeed": 5,
+          "significantWaveHeight": 0.45
+        }
+      },
+      "metrics": {
+        "samples": 14,
+        "avgFrameTimeMs": 619.4142857142059,
+        "fps": 1.6144283770384238,
+        "p95FrameTimeMs": 1865.7999999988824,
+        "p99FrameTimeMs": 1865.7999999988824,
+        "low1Fps": 0.5359631257372703,
+        "maxFrameTimeMs": 1865.7999999988824,
+        "quality": "low",
+        "softwareGl": true,
+        "renderScale": 0.75,
+        "renderWidth": 960,
+        "renderHeight": 540,
+        "renderedFrames": 15,
+        "firstFrameSubmittedMs": 3064.9000000003725,
+        "lastSimulationCpuMs": 8.200000001117587,
+        "lastRenderSubmitCpuMs": 3.900000000372529,
+        "gpuTimeMs": null,
+        "hidden": false,
+        "contextLost": false,
+        "drawCalls": 290,
+        "triangles": 58194,
+        "geometries": 167,
+        "textures": 53
+      },
+      "file": "1280x720-clear-day.png"
+    },
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "scene": "golden-hour",
+      "settings": {
+        "id": "golden-hour",
+        "hour": 18,
+        "camera": "water-level",
+        "patch": {
+          "waterType": "deep_atlantic",
+          "waterDepth": 500,
+          "seabedEnabled": false,
+          "cloudCoverage": 0.2,
+          "rainIntensity": 0,
+          "seaMist": 0.12,
+          "windSpeed": 7,
+          "significantWaveHeight": 0.7
+        }
+      },
+      "metrics": {
+        "samples": 27,
+        "avgFrameTimeMs": 604.2111111110835,
+        "fps": 1.6550506629398134,
+        "p95FrameTimeMs": 614.6999999992549,
+        "p99FrameTimeMs": 1865.7999999988824,
+        "low1Fps": 0.5359631257372703,
+        "maxFrameTimeMs": 1865.7999999988824,
+        "quality": "low",
+        "softwareGl": true,
+        "renderScale": 0.75,
+        "renderWidth": 960,
+        "renderHeight": 540,
+        "renderedFrames": 28,
+        "firstFrameSubmittedMs": 3064.9000000003725,
+        "lastSimulationCpuMs": 12.099999999627471,
+        "lastRenderSubmitCpuMs": 4.900000000372529,
+        "gpuTimeMs": null,
+        "hidden": false,
+        "contextLost": false,
+        "drawCalls": 276,
+        "triangles": 53786,
+        "geometries": 167,
+        "textures": 53
+      },
+      "file": "1280x720-golden-hour.png"
+    },
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "scene": "shallow-tropical",
+      "settings": {
+        "id": "shallow-tropical",
+        "hour": 11,
+        "camera": "water-level",
+        "patch": {
+          "waterType": "tropical",
+          "waterDepth": 4,
+          "seabedEnabled": true,
+          "waterClarity": 0.95,
+          "turbidity": 0.05,
+          "cloudCoverage": 0.05,
+          "rainIntensity": 0,
+          "seaMist": 0.02,
+          "windSpeed": 3,
+          "significantWaveHeight": 0.22
+        }
+      },
+      "metrics": {
+        "samples": 40,
+        "avgFrameTimeMs": 607.075,
+        "fps": 1.6472429271506814,
+        "p95FrameTimeMs": 625.5,
+        "p99FrameTimeMs": 1865.7999999988824,
+        "low1Fps": 0.5359631257372703,
+        "maxFrameTimeMs": 1865.7999999988824,
+        "quality": "low",
+        "softwareGl": true,
+        "renderScale": 0.75,
+        "renderWidth": 960,
+        "renderHeight": 540,
+        "renderedFrames": 41,
+        "firstFrameSubmittedMs": 3064.9000000003725,
+        "lastSimulationCpuMs": 7.900000000372529,
+        "lastRenderSubmitCpuMs": 3.799999998882413,
+        "gpuTimeMs": null,
+        "hidden": false,
+        "contextLost": false,
+        "drawCalls": 262,
+        "triangles": 60854,
+        "geometries": 168,
+        "textures": 53
+      },
+      "file": "1280x720-shallow-tropical.png"
+    },
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "scene": "storm",
+      "settings": {
+        "id": "storm",
+        "hour": 14,
+        "camera": "water-level",
+        "patch": {
+          "waterType": "deep_atlantic",
+          "waterDepth": 500,
+          "seabedEnabled": false,
+          "cloudCoverage": 0.95,
+          "rainIntensity": 0.8,
+          "seaMist": 0.4,
+          "windSpeed": 20,
+          "significantWaveHeight": 3.5
+        }
+      },
+      "metrics": {
+        "samples": 53,
+        "avgFrameTimeMs": 696.3207547169811,
+        "fps": 1.4361197669692454,
+        "p95FrameTimeMs": 1165.0999999996275,
+        "p99FrameTimeMs": 1865.7999999988824,
+        "low1Fps": 0.5359631257372703,
+        "maxFrameTimeMs": 1865.7999999988824,
+        "quality": "low",
+        "softwareGl": true,
+        "renderScale": 0.75,
+        "renderWidth": 960,
+        "renderHeight": 540,
+        "renderedFrames": 54,
+        "firstFrameSubmittedMs": 3064.9000000003725,
+        "lastSimulationCpuMs": 12.799999998882413,
+        "lastRenderSubmitCpuMs": 3.300000000745058,
+        "gpuTimeMs": null,
+        "hidden": false,
+        "contextLost": false,
+        "drawCalls": 150,
+        "triangles": 40716,
+        "geometries": 174,
+        "textures": 54
+      },
+      "file": "1280x720-storm.png"
+    },
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "scene": "moonlight",
+      "settings": {
+        "id": "moonlight",
+        "hour": 1,
+        "camera": "water-level",
+        "patch": {
+          "waterType": "mediterranean",
+          "waterDepth": 200,
+          "seabedEnabled": false,
+          "cloudCoverage": 0.1,
+          "rainIntensity": 0,
+          "seaMist": 0.1,
+          "windSpeed": 4,
+          "significantWaveHeight": 0.4
+        }
+      },
+      "metrics": {
+        "samples": 66,
+        "avgFrameTimeMs": 662.5227272727273,
+        "fps": 1.5093821824294194,
+        "p95FrameTimeMs": 1040.9000000003725,
+        "p99FrameTimeMs": 1865.7999999988824,
+        "low1Fps": 0.5359631257372703,
+        "maxFrameTimeMs": 1865.7999999988824,
+        "quality": "low",
+        "softwareGl": true,
+        "renderScale": 0.75,
+        "renderWidth": 960,
+        "renderHeight": 540,
+        "renderedFrames": 67,
+        "firstFrameSubmittedMs": 3064.9000000003725,
+        "lastSimulationCpuMs": 10.199999999254942,
+        "lastRenderSubmitCpuMs": 2.100000001490116,
+        "gpuTimeMs": null,
+        "hidden": false,
+        "contextLost": false,
+        "drawCalls": 137,
+        "triangles": 32156,
+        "geometries": 174,
+        "textures": 54
+      },
+      "file": "1280x720-moonlight.png"
+    },
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "scene": "underwater",
+      "settings": {
+        "id": "underwater",
+        "hour": 12,
+        "camera": "underwater",
+        "patch": {
+          "waterType": "tropical",
+          "waterDepth": 8,
+          "seabedEnabled": true,
+          "waterClarity": 0.95,
+          "turbidity": 0.05,
+          "cloudCoverage": 0.05,
+          "rainIntensity": 0,
+          "seaMist": 0.02,
+          "windSpeed": 3,
+          "significantWaveHeight": 0.22
+        }
+      },
+      "metrics": {
+        "samples": 78,
+        "avgFrameTimeMs": 640.6782051282099,
+        "fps": 1.5608459785203463,
+        "p95FrameTimeMs": 1040.9000000003725,
+        "p99FrameTimeMs": 1865.7999999988824,
+        "low1Fps": 0.5359631257372703,
+        "maxFrameTimeMs": 1865.7999999988824,
+        "quality": "low",
+        "softwareGl": true,
+        "renderScale": 0.75,
+        "renderWidth": 960,
+        "renderHeight": 540,
+        "renderedFrames": 79,
+        "firstFrameSubmittedMs": 3064.9000000003725,
+        "lastSimulationCpuMs": 8.199999999254942,
+        "lastRenderSubmitCpuMs": 1.300000000745058,
+        "gpuTimeMs": null,
+        "hidden": false,
+        "contextLost": false,
+        "drawCalls": 150,
+        "triangles": 48374,
+        "geometries": 174,
+        "textures": 54
+      },
+      "file": "1280x720-underwater.png"
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scene": "clear-day",
+      "settings": {
+        "id": "clear-day",
+        "hour": 12,
+        "camera": "water-level",
+        "patch": {
+          "waterType": "mediterranean",
+          "waterDepth": 200,
+          "seabedEnabled": false,
+          "cloudCoverage": 0.15,
+          "rainIntensity": 0,
+          "seaMist": 0.05,
+          "windSpeed": 5,
+          "significantWaveHeight": 0.45
+        }
+      },
+      "metrics": {
+        "samples": 12,
+        "avgFrameTimeMs": 402.50833333345753,
+        "fps": 2.4844206124089143,
+        "p95FrameTimeMs": 1398.6000000014901,
+        "p99FrameTimeMs": 1398.6000000014901,
+        "low1Fps": 0.7150007149999532,
+        "maxFrameTimeMs": 1398.6000000014901,
+        "quality": "low",
+        "softwareGl": true,
+        "renderScale": 0.75,
+        "renderWidth": 292,
+        "renderHeight": 633,
+        "renderedFrames": 13,
+        "firstFrameSubmittedMs": 2706,
+        "lastSimulationCpuMs": 6.599999999627471,
+        "lastRenderSubmitCpuMs": 1.699999999254942,
+        "gpuTimeMs": null,
+        "hidden": false,
+        "contextLost": false,
+        "drawCalls": 237,
+        "triangles": 48562,
+        "geometries": 163,
+        "textures": 49
+      },
+      "file": "390x844-clear-day.png"
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scene": "golden-hour",
+      "settings": {
+        "id": "golden-hour",
+        "hour": 18,
+        "camera": "water-level",
+        "patch": {
+          "waterType": "deep_atlantic",
+          "waterDepth": 500,
+          "seabedEnabled": false,
+          "cloudCoverage": 0.2,
+          "rainIntensity": 0,
+          "seaMist": 0.12,
+          "windSpeed": 7,
+          "significantWaveHeight": 0.7
+        }
+      },
+      "metrics": {
+        "samples": 25,
+        "avgFrameTimeMs": 376.7960000000149,
+        "fps": 2.65395598679381,
+        "p95FrameTimeMs": 395,
+        "p99FrameTimeMs": 1398.6000000014901,
+        "low1Fps": 0.7150007149999532,
+        "maxFrameTimeMs": 1398.6000000014901,
+        "quality": "low",
+        "softwareGl": true,
+        "renderScale": 0.75,
+        "renderWidth": 292,
+        "renderHeight": 633,
+        "renderedFrames": 26,
+        "firstFrameSubmittedMs": 2706,
+        "lastSimulationCpuMs": 11.700000001117587,
+        "lastRenderSubmitCpuMs": 3.5,
+        "gpuTimeMs": null,
+        "hidden": false,
+        "contextLost": false,
+        "drawCalls": 220,
+        "triangles": 44590,
+        "geometries": 163,
+        "textures": 49
+      },
+      "file": "390x844-golden-hour.png"
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scene": "shallow-tropical",
+      "settings": {
+        "id": "shallow-tropical",
+        "hour": 11,
+        "camera": "water-level",
+        "patch": {
+          "waterType": "tropical",
+          "waterDepth": 4,
+          "seabedEnabled": true,
+          "waterClarity": 0.95,
+          "turbidity": 0.05,
+          "cloudCoverage": 0.05,
+          "rainIntensity": 0,
+          "seaMist": 0.02,
+          "windSpeed": 3,
+          "significantWaveHeight": 0.22
+        }
+      },
+      "metrics": {
+        "samples": 38,
+        "avgFrameTimeMs": 380.0315789473978,
+        "fps": 2.6313602747692064,
+        "p95FrameTimeMs": 426.2999999988824,
+        "p99FrameTimeMs": 1398.6000000014901,
+        "low1Fps": 0.7150007149999532,
+        "maxFrameTimeMs": 1398.6000000014901,
+        "quality": "low",
+        "softwareGl": true,
+        "renderScale": 0.75,
+        "renderWidth": 292,
+        "renderHeight": 633,
+        "renderedFrames": 39,
+        "firstFrameSubmittedMs": 2706,
+        "lastSimulationCpuMs": 7.5,
+        "lastRenderSubmitCpuMs": 5.099999999627471,
+        "gpuTimeMs": null,
+        "hidden": false,
+        "contextLost": false,
+        "drawCalls": 219,
+        "triangles": 54182,
+        "geometries": 164,
+        "textures": 49
+      },
+      "file": "390x844-shallow-tropical.png"
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scene": "storm",
+      "settings": {
+        "id": "storm",
+        "hour": 14,
+        "camera": "water-level",
+        "patch": {
+          "waterType": "deep_atlantic",
+          "waterDepth": 500,
+          "seabedEnabled": false,
+          "cloudCoverage": 0.95,
+          "rainIntensity": 0.8,
+          "seaMist": 0.4,
+          "windSpeed": 20,
+          "significantWaveHeight": 3.5
+        }
+      },
+      "metrics": {
+        "samples": 50,
+        "avgFrameTimeMs": 406.5420000000298,
+        "fps": 2.4597704542210317,
+        "p95FrameTimeMs": 557.5,
+        "p99FrameTimeMs": 1398.6000000014901,
+        "low1Fps": 0.7150007149999532,
+        "maxFrameTimeMs": 1398.6000000014901,
+        "quality": "low",
+        "softwareGl": true,
+        "renderScale": 0.75,
+        "renderWidth": 292,
+        "renderHeight": 633,
+        "renderedFrames": 51,
+        "firstFrameSubmittedMs": 2706,
+        "lastSimulationCpuMs": 7.199999999254942,
+        "lastRenderSubmitCpuMs": 2.099999999627471,
+        "gpuTimeMs": null,
+        "hidden": false,
+        "contextLost": false,
+        "drawCalls": 123,
+        "triangles": 36408,
+        "geometries": 170,
+        "textures": 50
+      },
+      "file": "390x844-storm.png"
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scene": "moonlight",
+      "settings": {
+        "id": "moonlight",
+        "hour": 1,
+        "camera": "water-level",
+        "patch": {
+          "waterType": "mediterranean",
+          "waterDepth": 200,
+          "seabedEnabled": false,
+          "cloudCoverage": 0.1,
+          "rainIntensity": 0,
+          "seaMist": 0.1,
+          "windSpeed": 4,
+          "significantWaveHeight": 0.4
+        }
+      },
+      "metrics": {
+        "samples": 63,
+        "avgFrameTimeMs": 393.64285714285717,
+        "fps": 2.5403737978588277,
+        "p95FrameTimeMs": 547.2000000011176,
+        "p99FrameTimeMs": 1398.6000000014901,
+        "low1Fps": 0.7150007149999532,
+        "maxFrameTimeMs": 1398.6000000014901,
+        "quality": "low",
+        "softwareGl": true,
+        "renderScale": 0.75,
+        "renderWidth": 292,
+        "renderHeight": 633,
+        "renderedFrames": 64,
+        "firstFrameSubmittedMs": 2706,
+        "lastSimulationCpuMs": 7.300000000745058,
+        "lastRenderSubmitCpuMs": 2.599999999627471,
+        "gpuTimeMs": null,
+        "hidden": false,
+        "contextLost": false,
+        "drawCalls": 98,
+        "triangles": 27036,
+        "geometries": 170,
+        "textures": 50
+      },
+      "file": "390x844-moonlight.png"
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "scene": "underwater",
+      "settings": {
+        "id": "underwater",
+        "hour": 12,
+        "camera": "underwater",
+        "patch": {
+          "waterType": "tropical",
+          "waterDepth": 8,
+          "seabedEnabled": true,
+          "waterClarity": 0.95,
+          "turbidity": 0.05,
+          "cloudCoverage": 0.05,
+          "rainIntensity": 0,
+          "seaMist": 0.02,
+          "windSpeed": 3,
+          "significantWaveHeight": 0.22
+        }
+      },
+      "metrics": {
+        "samples": 76,
+        "avgFrameTimeMs": 382.557894736847,
+        "fps": 2.6139834355996694,
+        "p95FrameTimeMs": 547.2000000011176,
+        "p99FrameTimeMs": 1398.6000000014901,
+        "low1Fps": 0.7150007149999532,
+        "maxFrameTimeMs": 1398.6000000014901,
+        "quality": "low",
+        "softwareGl": true,
+        "renderScale": 0.75,
+        "renderWidth": 292,
+        "renderHeight": 633,
+        "renderedFrames": 77,
+        "firstFrameSubmittedMs": 2706,
+        "lastSimulationCpuMs": 11.400000000372529,
+        "lastRenderSubmitCpuMs": 1.099999999627471,
+        "gpuTimeMs": null,
+        "hidden": false,
+        "contextLost": false,
+        "drawCalls": 110,
+        "triangles": 43516,
+        "geometries": 170,
+        "textures": 52
+      },
+      "file": "390x844-underwater.png"
+    }
+  ],
+  "errors": [
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "error": "Failed to load resource: net::ERR_CERT_AUTHORITY_INVALID"
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "error": "Failed to load resource: net::ERR_CERT_AUTHORITY_INVALID"
+    }
+  ],
+  "visualApproved": false,
+  "fpsVerified": false,
+  "note": "Local software or hardware preview captures; no automatic visual equivalence verdict. Use identical device, quality, viewport and scene for baseline comparison.",
+  "finishedAt": "2026-12-08T08:27:55.645Z"
+}

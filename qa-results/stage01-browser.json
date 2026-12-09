@@ -1,0 +1,117 @@
+{
+  "version": "2.14.0-rc.1",
+  "startedAt": "2026-12-09T12:08:07.239Z",
+  "url": "http://127.0.0.1:4173/baba./games/ocean/",
+  "results": [
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "ok": true,
+      "stats": {
+        "seed": 42,
+        "pois": [
+          "marina",
+          "hidden_bay",
+          "cove",
+          "cove",
+          "supply_landing",
+          "lighthouse",
+          "island",
+          "island",
+          "island",
+          "island",
+          "island",
+          "island",
+          "island",
+          "cove",
+          "island",
+          "cove",
+          "island",
+          "cove"
+        ],
+        "stats": {
+          "chunks": 90,
+          "loaded": 65,
+          "extensionChunks": 25,
+          "extensionLoaded": 0,
+          "lodCounts": [
+            0,
+            6,
+            50,
+            9
+          ],
+          "vegChunks": 0,
+          "vegInstances": 0,
+          "triangles": 108876,
+          "pendingJobs": 0,
+          "initialCoverage": true
+        },
+        "modules": {
+          "coast": true,
+          "boat": true,
+          "navigation": true
+        },
+        "glRenderer": "ANGLE (Mesa, Vulkan 1.4.335 (llvmpipe (LLVM 20.1.2 256 bits) (0x00000000)), llvmpipe)"
+      }
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "ok": true,
+      "stats": {
+        "seed": 42,
+        "pois": [
+          "marina",
+          "hidden_bay",
+          "cove",
+          "cove",
+          "supply_landing",
+          "lighthouse",
+          "island",
+          "island",
+          "island",
+          "island",
+          "island",
+          "island",
+          "island",
+          "cove",
+          "island",
+          "cove",
+          "island",
+          "cove"
+        ],
+        "stats": {
+          "chunks": 90,
+          "loaded": 65,
+          "extensionChunks": 25,
+          "extensionLoaded": 0,
+          "lodCounts": [
+            0,
+            6,
+            50,
+            9
+          ],
+          "vegChunks": 0,
+          "vegInstances": 0,
+          "triangles": 108876,
+          "pendingJobs": 0,
+          "initialCoverage": true
+        },
+        "modules": {
+          "coast": true,
+          "boat": true,
+          "navigation": true
+        },
+        "glRenderer": "ANGLE (Mesa, Vulkan 1.4.335 (llvmpipe (LLVM 20.1.2 256 bits) (0x00000000)), llvmpipe)"
+      }
+    }
+  ],
+  "errors": [],
+  "graphics": "ANGLE (Mesa, Vulkan 1.4.335 (llvmpipe (LLVM 20.1.2 256 bits) (0x00000000)), llvmpipe)",
+  "fpsVerified": false,
+  "finishedAt": "2026-12-09T12:08:17.386Z"
+}

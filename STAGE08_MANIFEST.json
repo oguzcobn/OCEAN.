@@ -1,0 +1,68 @@
+{
+  "version": "2.8.1-rc.1",
+  "input": "OCEAN_2.7.1-rc.1_STAGE07_SOURCE.zip",
+  "inputSha256": "12ee8c3359214afd391208f0415b2898a595decf476ec04bb2b308c43fa4eef1",
+  "originalFiles": 260,
+  "unchangedOriginalFiles": 257,
+  "changedOriginalFiles": {
+    "package.json": {
+      "beforeSha256": "165d4f7ef6ededc1bee6a9c3f261555fdc86acdf66931609db3dae05d7ae91b1",
+      "afterSha256": "44d1565a2a8434935ca5261f915294215336497a6b0646e0049c8fbc4af7ec3b"
+    },
+    "src/App.tsx": {
+      "beforeSha256": "0d322821fd9a04bd119c2c552958591f8c61e0507ecaf3f0ed661cef70257f23",
+      "afterSha256": "82a6d61160218f820e6ed2299cf9c593805519ee46851a5f0ebcaa76ac0228d3"
+    },
+    "src/engine/OceanEngine.ts": {
+      "beforeSha256": "3aa561dd4c78e4fd7b279064476c16f8219685b46d370f1c8fc03f1cad39c7ff",
+      "afterSha256": "2c731dc268351bf56db6d5d6b0f18fbd636ad7f9ed27923e0b2e061bd00c094f"
+    }
+  },
+  "deleted": [],
+  "newFiles": [
+    "STAGE08_GEMINI_NEON_PROMPT.txt",
+    "STAGE08_README_TR.md",
+    "qa-results/stage08-local-cpu.log",
+    "qa-results/stage08-mock-mesh.log",
+    "qa-results/stage08-new-cpu.log",
+    "qa-results/stage08-shader-regression.log",
+    "scripts/browser/stage08-ecosystem.mjs",
+    "scripts/stage08-check.ts",
+    "scripts/stage08-mesh-check.ts",
+    "src/engine/EcosystemDynamics.ts",
+    "src/engine/MarineEcosystem.ts"
+  ],
+  "qa": {
+    "fullLint": "passed (tsc --noEmit, 0 errors)",
+    "stage01_cpu": "8/8 passed",
+    "stage02_cpu": "11/11 passed",
+    "stage04_cpu": "12/12 passed",
+    "stage05_cpu": "11/11 passed (27 seeds)",
+    "stage06_cpu": "9/9 passed",
+    "stage06_mesh": "3/3 passed",
+    "stage07_cpu": "11/11 passed",
+    "stage08_cpu": "12/12 passed",
+    "stage08_real_three_mesh": "6/6 passed",
+    "world_seeds": "5/5 passed",
+    "fullBuild": "passed (vite 8.4.1, 1729 modules)",
+    "browser_ecosystem": "passed (desktop 1280x720 & mobile 390x844, 5/5 checks each, 0 errors)",
+    "browser_smoke": "passed (0 pageerrors)",
+    "browser_vessels": "6/6 passed",
+    "browser_maritime_27": "27/27 passed",
+    "browser_world_stage05": "passed (2 viewports x 3 regions)",
+    "browser_performance": "passed (4x120 complete windows, identical drawCalls/triangles/textures vs 2.7.1-rc.1, startup < 5s)",
+    "browser_weather": "8/8 scenarios captured (0 shader/WebGL/JS errors)",
+    "browser_visual": "12/12 scenes captured (0 shader/WebGL/JS errors)",
+    "mesa_shaders": "skipped in sandbox (libEGL.so.1 absent; live WebGL2 compiled cleanly)",
+    "hardwareFpsVerified": false
+  },
+  "budgets": {
+    "fish": 24,
+    "whales": 1,
+    "instancedBatches": 5,
+    "maxAddedModelTriangles": 1759
+  },
+  "liveDeployment": false,
+  "label": "LIVING MARINE ECOSYSTEM — release candidate (awaiting hardware GPU & physical mobile FPS)",
+  "bugfixApplied": "Moved ecosystem.update() in src/engine/OceanEngine.ts to execute immediately after cameraController.update() and underwater.update() so surface/underwater fish culling never reads 1-frame-stale underwater state."
+}

@@ -1,0 +1,68 @@
+{
+  "version": "2.9.1-rc.1",
+  "stage": 9,
+  "base": "OCEAN_2.8.1-rc.1_STAGE08_SOURCE.zip",
+  "base_sha256": "4733d8b9456b5fa48d1d3d5a0fa5215ff1d5645d97c3077fd435c2341908b5b0",
+  "original_files": 299,
+  "unchanged_files": 295,
+  "removed_files": [],
+  "changed_files": {
+    "package.json": {
+      "before": "1fb8759ce496b8279cfacf8be2b8e497aa527683ca267676352549a3a60c080a",
+      "after": "21d97a3c317a45858010f3df59661083219fe281d75357eeb53fd53c519bad93"
+    },
+    "src/engine/OceanEngine.ts": {
+      "before": "363cbb250ebf5123701c890afdcd59881981a49cedb64af93e98d49c3a060e09",
+      "after": "d2a36268097207d7edb8f8330fa4c4df7c68a8eca01da725e3517419443b74e4"
+    },
+    "src/game/world/BoatTraffic.ts": {
+      "before": "de9ec561bef5638fddf638f3196dd93622198dffecd21dd07364729f9b012fdd",
+      "after": "b4397b8deead34e98d431655747f96b9ab1bb609fbe2302eabd663fe12dd0e84"
+    },
+    "src/game/world/WorldManager.ts": {
+      "before": "ef70d44d947ad7d70713d28b0b466b4e2924e0c373cfa5010d1ca754c2d506ab",
+      "after": "b66f525ef5dd507c581ffaa2bca9e4d84dcda94e0c018fe86ac9cba5c917215c"
+    }
+  },
+  "new_checks": {
+    "traffic_cpu_with_mock_euler": {
+      "passed": 12,
+      "total": 12
+    },
+    "traffic_mesh_mock": {
+      "passed": 3,
+      "total": 3
+    }
+  },
+  "previous_checks": {
+    "cpu": 74,
+    "world_seeds": 5,
+    "mock_engine": 10,
+    "mock_mesh": 9,
+    "isolated_shader": 20
+  },
+  "syntax_files": 83,
+  "full_typecheck": true,
+  "vite_build": true,
+  "real_browser": true,
+  "hardware_fps_verified": false,
+  "deployment": false,
+  "new_dependencies": 0,
+  "seed42_route_count": 5,
+  "max_traffic": 5,
+  "label": "HARBORS & MARITIME TRAFFIC — release candidate (awaiting hardware GPU & physical mobile FPS)",
+  "verified_checks": {
+    "qa_core": "passed (tsc 0 errors, stage01 8/8, stage02 11/11, stage04 12/12, stage05 11/11, stage06 9/9+3/3, stage07 11/11, stage08 12/12+6/6, stage09 12/12+3/3, world 5/5, vite build 1730 modules)",
+    "qa_traffic": "passed (desktop 1280x720 & mobile 390x844, 5/5 checks each, 0 errors)",
+    "harbor_mooring": "passed (5 active NPCs, minNpcBerthDist=492.3m, mooredOk=true, unmooredOk=true)",
+    "qa_browser": "passed (0 pageerrors)",
+    "qa_ecosystem": "passed (5/5 checks x 2 viewports, Stage 08 culling fix preserved)",
+    "qa_world_browser": "passed (2 viewports x 3 regions)",
+    "qa_vessels": "passed (6/6)",
+    "qa_maritime": "passed (27/27)",
+    "qa_performance": "passed (4x120 complete windows, +1 drawCall / +100 tri / +0 textures vs 2.8.1-rc.1, startup < 5s)",
+    "qa_weather": "8/8 scenarios captured (0 shader/WebGL/JS errors)",
+    "qa_visual": "12/12 scenes captured (0 shader/WebGL/JS errors)",
+    "mesa_shaders": "skipped in sandbox (libEGL.so.1 absent; live WebGL2 compiled cleanly)"
+  }
+}

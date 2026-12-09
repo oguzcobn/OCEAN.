@@ -1,0 +1,26 @@
+{
+  "version": "2.1.0",
+  "label": "CORE ENGINE STABLE",
+  "baseCommit": "913d894ce1056e42cd15b8a16d6b7573edb40beb",
+  "originalMainCommit": "9d871bc3b889b928cc74bd89fc196195fc126e2d",
+  "liveCommit": "08349047dcaabb63a61ef9f71e4483eb481480f8",
+  "liveBlobSha1": {
+    "index.html": "740bc908287f6be5d92a5de202f97dfdfbb64e3b",
+    "game.js": "bf3fb636e161a2ab37babdebc63a65f3722c6292",
+    "game.css": "7519fd8b21cc303a5222fc8619b6f9421f57a677",
+    "step-03.patch": "921a1db0db0eed7b6eb7374c134735925e20d431",
+    "step-04.patch": "674fd159f2b0f7ccd6c759f25b268c881c64b11a",
+    "step-05.patch": "1896475991acaeed8aecea6143d80b1334afc1ae",
+    "step-06.patch": "9f3043d96251f0e920544ea6351da9a10d38052d"
+  },
+  "verifiedPatchFileChanges": [
+    5,
+    5,
+    5,
+    7
+  ],
+  "browserTest": "passed (Playwright Chromium 156/159 SwiftShader WebGL2: desktop 1280x720 & mobile 390x844, 0 pageerrors; hardware GPU & real-device mobile FPS not verified)",
+  "buildTest": "passed (tsc --noEmit, 8/8 qa:stage01, 5/5 qa:world, vite build 1718 modules)",
+  "deploy": "not performed",
+  "visualComparison": "passed against pinned local BABA snapshot 08349047 (seed=42, mode=zen; menu MAE=0.00/255, desktop game MAE=3.47/255, mobile game MAE=3.68/255)"
+}

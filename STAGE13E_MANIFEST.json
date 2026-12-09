@@ -1,0 +1,144 @@
+{
+  "version": "2.13.8-rc.1",
+  "baseVersion": "2.13.7-rc.1",
+  "baseSha256": "f0b7d6e38e7cd3f461855a96d0785e63269ba096116c128d0cfcc0bda3558146",
+  "changed": [
+    {
+      "path": "package.json",
+      "sha256": "bce6e5a40f250b18147da7f71c62c34f3d34e803096324e55ef519128c5819cf"
+    },
+    {
+      "path": "scripts/stage13d-check.ts",
+      "sha256": "e0e12bc19d848326d1e00005dcdbff9ef983736110656fcbb100305f587f7ca1"
+    },
+    {
+      "path": "src/App.tsx",
+      "sha256": "0caa287e307a2b0c28af3400bb57db25e58416460fa61d0cccad73815c7585e0"
+    },
+    {
+      "path": "src/components/UserInterface.tsx",
+      "sha256": "b1e3e879f8a4b78455ed36813ac48c39deec1dc16a138b6405dade8452d19761"
+    },
+    {
+      "path": "src/engine/WindFieldController.ts",
+      "sha256": "c59b4c1ea102cc43506a239b20e08d5f8a1ff14e0e3acd24d0862fb33a35326e"
+    },
+    {
+      "path": "src/engine/types.ts",
+      "sha256": "54fb954889c08f2bba14fd9fed71ad613f0b57d33b1e6f165946b68d9c43ff6c"
+    },
+    {
+      "path": "src/engine/BuoyancyPhysics.ts",
+      "sha256": "b671cc0f78f4a5002f8a978fd1bab060488a132c574178c5e4fd52825eafaeb1"
+    },
+    {
+      "path": "src/engine/OceanEngine.ts",
+      "sha256": "2f4cd59a688abd805cec05f51444999a4e8f0d9714e54e02ffc163ce5dde0221"
+    },
+    {
+      "path": "src/engine/WaterMaterial.ts",
+      "sha256": "845560fe18d4b194ae0b2ccbeefa714e5948985bb68131324be2d292e8f2ad53"
+    },
+    {
+      "path": "src/engine/AudioDynamics.ts",
+      "sha256": "cf0d7d3331992cb7cfebd3cb321f6b5bf1f89031e5e3429ec86e91fd2d7d945d"
+    },
+    {
+      "path": "src/engine/MaritimeDynamics.ts",
+      "sha256": "3d2f54817ce3f3538afd65f8aeaa7c669bdcff67edb3a0969a90555764ac7b25"
+    },
+    {
+      "path": "src/game/world/TrafficDynamics.ts",
+      "sha256": "ff00c972f395c5423de51099d2d6e1ce7a5101504efda48103207f6dbe8116db"
+    },
+    {
+      "path": "src/game/world/HarborNavigation.ts",
+      "sha256": "88d7da432f973d2398d8592a83eef3b4da99be8215e4622df8ac27f8a1491ed3"
+    },
+    {
+      "path": "scripts/browser/stage12-audio.mjs",
+      "sha256": "5dbeb72befc011e695e4a1dc5ca0b397d79d857ff8a9d71c9569be5a10086751"
+    }
+  ],
+  "added": [
+    {
+      "path": "STAGE13E_GEMINI_NEON_PROMPT.txt",
+      "sha256": "9c104ca012c0aaa40b773bf50fd2312574387a6ac01cbcc51e669ec373ac1f97"
+    },
+    {
+      "path": "STAGE13E_README_TR.md",
+      "sha256": "8eb1a626e8148a25ae780fcf4bf5eccf8a9a9806c959b323e3e2b8de5411faad"
+    },
+    {
+      "path": "qa-results/stage13e-local-navigation.log",
+      "sha256": "62f5a87dea74dd79a9a38abced9524a58719276f70e6ca250214408e96769494"
+    },
+    {
+      "path": "qa-results/stage13e-local-stage13d-integrator.log",
+      "sha256": "a86f9da6b8533dcd1c04896dd833826843f030427a2a50e087ba28577e2784cc"
+    },
+    {
+      "path": "qa-results/stage13e-local-integrator.json",
+      "sha256": "1ac331e0d66a56b0b40ed8561413566fd840b6cb21aca6d2db0b5b0d8b181cb8"
+    },
+    {
+      "path": "qa-results/stage13e-local-regression.log",
+      "sha256": "6f341c0ac7bec69f946f959f20e9face11110e8636cade64525a91106ce79bf1"
+    },
+    {
+      "path": "qa-results/stage13e-local-shader03.log",
+      "sha256": "c45ed25957398eb791e8124018b8294558e03e7b7cd8370accf58cf64c097646"
+    },
+    {
+      "path": "qa-results/stage13e-local-shader07.log",
+      "sha256": "65c2fe2697dc2e7ac93ee45c0c56ea42d1555af320c9a1815286ab5b6cba31e2"
+    },
+    {
+      "path": "qa-results/stage13e-local-pure.log",
+      "sha256": "26141cfe781b252723f2161105126400c0b648937e8b6c053f64ac3bb4deb789"
+    },
+    {
+      "path": "scripts/stage13e-mesh-check.ts",
+      "sha256": "b283f9d49108a5a6c9ec4336c0ed70019544643e63cdd2bf0d8cc8a6eeca28aa"
+    },
+    {
+      "path": "scripts/stage13e-check.ts",
+      "sha256": "913438dc03ffa885e083b5aa88646d335bdf697ce7d8862d0f90abeb492b22cc"
+    },
+    {
+      "path": "scripts/stage13e-navigation-check.ts",
+      "sha256": "9dd73fa14e02839f0156d690dd4e1b98150c290264c8947c24b5b3a2129133a5"
+    },
+    {
+      "path": "scripts/stage13e-integrator-check.cjs",
+      "sha256": "9014dd42cbd574e11761f14506f19077003e1aa9ecd67416feb0e50707757ec3"
+    },
+    {
+      "path": "src/engine/SuperYachtProfile.ts",
+      "sha256": "695915b44cea7a63aad9957c70a36f42c5e29265bd8f0ff1cfa54639dffe49fa"
+    },
+    {
+      "path": "src/engine/SuperYachtSystem.ts",
+      "sha256": "6063353fc97afb56bef412d4beab2ba69f8a90c62c2abb54f99784079a251a50"
+    },
+    {
+      "path": "scripts/browser/stage13e-superyacht.mjs",
+      "sha256": "7d5075fb09a0899331ff3b3aa81038562d2831d6afd0b4f2b694816fd2caeaff"
+    }
+  ],
+  "removed": [],
+  "unchanged": 278,
+  "qa": {
+    "pure": "11/11",
+    "navigation": "5/5 Euler mock",
+    "integrator": "25/25 math mock",
+    "previousTugIntegrator": "25/25 math mock",
+    "shader": "20/20 isolated GLES",
+    "syntax": "115 files",
+    "fullBuild": "not run, missing vite/client",
+    "realThreeMesh": "not run",
+    "browser": "not run",
+    "hardwareFPS": "not verified"
+  },
+  "manifestExcludesSelf": true
+}

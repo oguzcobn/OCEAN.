@@ -1,0 +1,115 @@
+{
+  "version": "2.13.15-rc.1",
+  "scope": "Real local browser; debug positioning and time, visual review still required, not hardware FPS certification",
+  "startedAt": "2026-12-09T10:56:38.779Z",
+  "results": [
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "ok": true,
+      "checks": [
+        {
+          "name": "underwater schools",
+          "stats": {
+            "seed": 42,
+            "schools": 2,
+            "fish": 24,
+            "whales": 0,
+            "batches": 2,
+            "disposed": false,
+            "revision": 5
+          }
+        },
+        {
+          "name": "visibility off",
+          "stats": {
+            "seed": 42,
+            "schools": 0,
+            "fish": 0,
+            "whales": 0,
+            "batches": 0,
+            "disposed": false,
+            "revision": 5
+          }
+        },
+        {
+          "name": "paused wildlife pose",
+          "ok": true
+        },
+        {
+          "name": "offshore surfacing whale",
+          "stats": {
+            "seed": 42,
+            "schools": 0,
+            "fish": 0,
+            "whales": 1,
+            "batches": 3,
+            "disposed": false,
+            "revision": 9
+          }
+        },
+        {
+          "name": "menu cleanup and save retained",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "ok": true,
+      "checks": [
+        {
+          "name": "underwater schools",
+          "stats": {
+            "seed": 42,
+            "schools": 2,
+            "fish": 24,
+            "whales": 0,
+            "batches": 2,
+            "disposed": false,
+            "revision": 6
+          }
+        },
+        {
+          "name": "visibility off",
+          "stats": {
+            "seed": 42,
+            "schools": 0,
+            "fish": 0,
+            "whales": 0,
+            "batches": 0,
+            "disposed": false,
+            "revision": 6
+          }
+        },
+        {
+          "name": "paused wildlife pose",
+          "ok": true
+        },
+        {
+          "name": "offshore surfacing whale",
+          "stats": {
+            "seed": 42,
+            "schools": 0,
+            "fish": 0,
+            "whales": 1,
+            "batches": 3,
+            "disposed": false,
+            "revision": 10
+          }
+        },
+        {
+          "name": "menu cleanup and save retained",
+          "ok": true
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "finishedAt": "2026-12-09T10:57:00.316Z"
+}

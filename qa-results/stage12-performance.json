@@ -1,0 +1,361 @@
+{
+  "version": "2.12.1-rc.1",
+  "startedAt": "2026-12-08T12:13:10.573Z",
+  "url": "http://127.0.0.1:4173/",
+  "results": [
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "measurements": [
+        {
+          "adaptive": false,
+          "elapsedMs": 74641,
+          "framesRendered": 121,
+          "completeWindow": true,
+          "metrics": {
+            "samples": 120,
+            "avgFrameTimeMs": 616.6341666666635,
+            "fps": 1.6217070899682633,
+            "p95FrameTimeMs": 655,
+            "p99FrameTimeMs": 807.2000000001863,
+            "low1Fps": 1.1988251513514745,
+            "maxFrameTimeMs": 861.1000000000931,
+            "quality": "low",
+            "softwareGl": true,
+            "renderScale": 0.75,
+            "renderWidth": 960,
+            "renderHeight": 540,
+            "renderedFrames": 127,
+            "firstFrameSubmittedMs": 3171.399999999907,
+            "lastSimulationCpuMs": 6.600000000093132,
+            "lastRenderSubmitCpuMs": 4.5,
+            "gpuTimeMs": null,
+            "hidden": false,
+            "contextLost": false,
+            "drawCalls": 273,
+            "triangles": 105248,
+            "geometries": 194,
+            "textures": 54
+          },
+          "world": {
+            "chunks": 90,
+            "loaded": 65,
+            "extensionChunks": 25,
+            "extensionLoaded": 0,
+            "lodCounts": [
+              0,
+              6,
+              50,
+              9
+            ],
+            "vegChunks": 1,
+            "vegInstances": 113,
+            "triangles": 108876,
+            "pendingJobs": 0,
+            "initialCoverage": true
+          }
+        },
+        {
+          "adaptive": true,
+          "elapsedMs": 75152,
+          "framesRendered": 121,
+          "completeWindow": true,
+          "metrics": {
+            "samples": 120,
+            "avgFrameTimeMs": 621.4724999999977,
+            "fps": 1.6090816568713882,
+            "p95FrameTimeMs": 664.3999999999069,
+            "p99FrameTimeMs": 702.3999999999069,
+            "low1Fps": 1.2351015871056814,
+            "maxFrameTimeMs": 916.8999999999069,
+            "quality": "low",
+            "softwareGl": true,
+            "renderScale": 0.75,
+            "renderWidth": 960,
+            "renderHeight": 540,
+            "renderedFrames": 248,
+            "firstFrameSubmittedMs": 3171.399999999907,
+            "lastSimulationCpuMs": 6.5,
+            "lastRenderSubmitCpuMs": 2.3000000002793968,
+            "gpuTimeMs": null,
+            "hidden": false,
+            "contextLost": false,
+            "drawCalls": 316,
+            "triangles": 117094,
+            "geometries": 197,
+            "textures": 54
+          },
+          "world": {
+            "chunks": 90,
+            "loaded": 65,
+            "extensionChunks": 25,
+            "extensionLoaded": 0,
+            "lodCounts": [
+              0,
+              6,
+              50,
+              9
+            ],
+            "vegChunks": 1,
+            "vegInstances": 113,
+            "triangles": 108876,
+            "pendingJobs": 0,
+            "initialCoverage": true
+          }
+        }
+      ],
+      "errors": [],
+      "navigationToFirstFrameObservedMs": 3361,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "visibility": {
+        "synthetic": true,
+        "paused": true,
+        "resumed": true
+      }
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "measurements": [
+        {
+          "adaptive": false,
+          "elapsedMs": 42424,
+          "framesRendered": 122,
+          "completeWindow": true,
+          "metrics": {
+            "samples": 120,
+            "avgFrameTimeMs": 347.97750000000235,
+            "fps": 2.8737490211292203,
+            "p95FrameTimeMs": 386.20000000018626,
+            "p99FrameTimeMs": 387.3000000002794,
+            "low1Fps": 2.5816445075506893,
+            "maxFrameTimeMs": 387.39999999990687,
+            "quality": "low",
+            "softwareGl": true,
+            "renderScale": 0.75,
+            "renderWidth": 292,
+            "renderHeight": 633,
+            "renderedFrames": 128,
+            "firstFrameSubmittedMs": 2760.3000000002794,
+            "lastSimulationCpuMs": 6.7999999998137355,
+            "lastRenderSubmitCpuMs": 1.8000000002793968,
+            "gpuTimeMs": null,
+            "hidden": false,
+            "contextLost": false,
+            "drawCalls": 203,
+            "triangles": 55704,
+            "geometries": 174,
+            "textures": 50
+          },
+          "world": {
+            "chunks": 90,
+            "loaded": 65,
+            "extensionChunks": 25,
+            "extensionLoaded": 0,
+            "lodCounts": [
+              0,
+              6,
+              50,
+              9
+            ],
+            "vegChunks": 1,
+            "vegInstances": 113,
+            "triangles": 108876,
+            "pendingJobs": 0,
+            "initialCoverage": true
+          }
+        },
+        {
+          "adaptive": true,
+          "elapsedMs": 45072,
+          "framesRendered": 121,
+          "completeWindow": true,
+          "metrics": {
+            "samples": 120,
+            "avgFrameTimeMs": 372.31666666666666,
+            "fps": 2.685885670799946,
+            "p95FrameTimeMs": 397.59999999962747,
+            "p99FrameTimeMs": 511.39999999990687,
+            "low1Fps": 1.9398642095053347,
+            "maxFrameTimeMs": 519.6000000000931,
+            "quality": "low",
+            "softwareGl": true,
+            "renderScale": 0.75,
+            "renderWidth": 292,
+            "renderHeight": 633,
+            "renderedFrames": 249,
+            "firstFrameSubmittedMs": 2760.3000000002794,
+            "lastSimulationCpuMs": 7.7999999998137355,
+            "lastRenderSubmitCpuMs": 4.5,
+            "gpuTimeMs": null,
+            "hidden": false,
+            "contextLost": false,
+            "drawCalls": 211,
+            "triangles": 55976,
+            "geometries": 178,
+            "textures": 52
+          },
+          "world": {
+            "chunks": 90,
+            "loaded": 65,
+            "extensionChunks": 25,
+            "extensionLoaded": 0,
+            "lodCounts": [
+              0,
+              6,
+              50,
+              9
+            ],
+            "vegChunks": 1,
+            "vegInstances": 113,
+            "triangles": 108876,
+            "pendingJobs": 0,
+            "initialCoverage": true
+          }
+        }
+      ],
+      "errors": [],
+      "navigationToFirstFrameObservedMs": 2925,
+      "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+      "visibility": {
+        "synthetic": true,
+        "paused": true,
+        "resumed": true
+      }
+    }
+  ],
+  "errors": [],
+  "fpsVerified": false,
+  "note": "120 most recent completed frame intervals; software/unknown renderer is not hardware validation; not a physical mobile-device test.",
+  "finishedAt": "2026-12-08T12:17:24.090Z",
+  "stage12AudioOnBenchmark": [
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "audioEnabled": true,
+      "adaptive": false,
+      "elapsedMs": 76726,
+      "framesRendered": 121,
+      "completeWindow": true,
+      "metrics": {
+        "samples": 120,
+        "avgFrameTimeMs": 634.2691666666651,
+        "fps": 1.576617708307334,
+        "p95FrameTimeMs": 690,
+        "p99FrameTimeMs": 855.3999999999069,
+        "low1Fps": 1.15667110057249,
+        "maxFrameTimeMs": 873.7000000001863,
+        "quality": "low",
+        "softwareGl": true,
+        "renderScale": 0.75,
+        "renderWidth": 960,
+        "renderHeight": 540,
+        "renderedFrames": 128,
+        "firstFrameSubmittedMs": 2773.7000000001863,
+        "lastSimulationCpuMs": 14.600000000093132,
+        "lastRenderSubmitCpuMs": 4.2000000001862645,
+        "gpuTimeMs": null,
+        "hidden": false,
+        "contextLost": false,
+        "drawCalls": 273,
+        "triangles": 105248,
+        "geometries": 194,
+        "textures": 54
+      },
+      "audioStats": {
+        "contextState": "running",
+        "loops": 6,
+        "oscillators": 2,
+        "voices": 0,
+        "masterTarget": 0.6
+      },
+      "memory": {
+        "usedJSHeapSizeMB": 28.04,
+        "totalJSHeapSizeMB": 29.75
+      },
+      "cleanupOk": true
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "audioEnabled": true,
+      "adaptive": false,
+      "elapsedMs": 43695,
+      "framesRendered": 122,
+      "completeWindow": true,
+      "metrics": {
+        "samples": 120,
+        "avgFrameTimeMs": 358.675,
+        "fps": 2.78803931135429,
+        "p95FrameTimeMs": 382.40000000037253,
+        "p99FrameTimeMs": 387.3000000002794,
+        "low1Fps": 2.5763235862415046,
+        "maxFrameTimeMs": 389,
+        "quality": "low",
+        "softwareGl": true,
+        "renderScale": 0.75,
+        "renderWidth": 292,
+        "renderHeight": 633,
+        "renderedFrames": 128,
+        "firstFrameSubmittedMs": 2741.8000000002794,
+        "lastSimulationCpuMs": 7.300000000279397,
+        "lastRenderSubmitCpuMs": 2.1999999997206032,
+        "gpuTimeMs": null,
+        "hidden": false,
+        "contextLost": false,
+        "drawCalls": 203,
+        "triangles": 55704,
+        "geometries": 174,
+        "textures": 50
+      },
+      "audioStats": {
+        "contextState": "running",
+        "loops": 6,
+        "oscillators": 2,
+        "voices": 0,
+        "masterTarget": 0.6
+      },
+      "memory": {
+        "usedJSHeapSizeMB": 28.04,
+        "totalJSHeapSizeMB": 31.57
+      },
+      "cleanupOk": true
+    }
+  ],
+  "stage12AudioLifecycleChecks": {
+    "volumeScaling": {
+      "targetLow": 0.2,
+      "targetHigh": 0.9,
+      "rmsLow": 0.006977321242857085,
+      "rmsHigh": 0.030388387398282143,
+      "ok": true
+    },
+    "throttleAndDistance": {
+      "idleHz": 46,
+      "fullThrottleHz": 92.80000000000001,
+      "closeGain": 0.0558,
+      "farGain": 0.007971428571428572,
+      "leftPan": -0.5,
+      "rightPan": 0.5,
+      "ok": true
+    },
+    "tabVisibility": {
+      "hiddenMuted": true,
+      "visibleRestored": true,
+      "ok": true
+    },
+    "webglContextLoss": {
+      "lostMuted": true,
+      "restoredOk": true,
+      "ok": true
+    }
+  }
+}

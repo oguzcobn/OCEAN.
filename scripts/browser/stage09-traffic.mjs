@@ -1,0 +1,28 @@
+/** Local browser QA only: debug placement is not gameplay. */
+import {chromium} from 'playwright';
+import assert from 'node:assert/strict';
+import {mkdir,readFile,writeFile} from 'node:fs/promises';
+const url=new URL(process.env.OCEAN_QA_URL||'http://127.0.0.1:4173/');assert.ok(['localhost','127.0.0.1','[::1]'].includes(url.hostname));
+const report={version:JSON.parse(await readFile(new URL('../../package.json',import.meta.url),'utf8')).version,scope:'Local browser traffic and lifecycle, debug positions; not hardware FPS or real navigation validation',results:[],errors:[],startedAt:new Date().toISOString()};
+const out='qa-results/stage09-traffic',timeout=180000;await mkdir(out,{recursive:true});const browser=await chromium.launch({headless:process.env.OCEAN_HEADLESS!=='0'});
+try {for(const viewport of [{width:1280,height:720},{width:390,height:844}]){
+ const page=await browser.newPage({viewport}),checks=[];
+ try {
+  page.on('pageerror',e=>report.errors.push({viewport,error:String(e)}));page.on('console',m=>{if(m.type()==='error'&&/shader|WebGL|GL_INVALID/i.test(m.text()))report.errors.push({viewport,error:m.text()});});
+  await page.addInitScript(()=>{if(!localStorage.getItem('ocean.save.v1'))localStorage.setItem('ocean.save.v1',JSON.stringify({schemaVersion:2,worldSeed:42,mode:'career',createdAt:0,updatedAt:0,career:{xp:250,level:2},journal:{discoveries:['marina'],mission:'pickup'}}));});
+  await page.goto(url.href,{waitUntil:'domcontentloaded'});await page.waitForFunction(()=>!!window.__OCEAN_ENGINE__&&!!window.__OCEAN_WORLD__,undefined,{timeout});await page.getByText('Devam Et',{exact:true}).click({timeout});await page.waitForFunction(()=>window.__OCEAN_WORLD__?.getStats()?.initialCoverage,undefined,{timeout});
+  const stats=()=>page.evaluate(()=>window.__OCEAN_WORLD__.getTrafficStats());const init=await stats();assert.equal(init.count,5);assert.equal(init.geometryCount,3);assert.equal(new Set(init.vessels.map(v=>v.id)).size,5);checks.push({name:'five planned circuits, shared geometry',stats:init});
+  await page.evaluate(()=>window.__OCEAN_ENGINE__.setSeaState({simulationSpeed:0},false));
+  await page.waitForFunction(()=>window.__OCEAN_ENGINE__.getSimulationSpeed()===0,undefined,{timeout});const pause=await stats();
+  // Verify across actual rendered frames; fallback to requestAnimationFrame when diagnostics API differs.
+  await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+  assert.deepEqual((await stats()).vessels,pause.vessels);checks.push({name:'paused traffic positions and speed',ok:true});
+  // Exercise actual traffic integration in the game world with a stationary debug-positioned player.
+  const avoidance=await page.evaluate(()=>{const w=window.__OCEAN_WORLD__,e=window.__OCEAN_ENGINE__,t=w.traffic;e.selectVessel('cargo_ship');e.updateVesselControls({throttle:0,rudder:0,cruiseEnabled:false});const v=t.vessels.find(v=>v.route.id==='primary-0');const place=(x,z)=>{const b=e.buoyancy;b.placeZodiac(b.zodiac.position.clone().set(x,0,z),0,e.getWaterHeight(x,z));};const x=v.mesh.position.x,z=v.mesh.position.z,yaw=v.mesh.rotation.y;place(x+Math.sin(yaw)*30,z+Math.cos(yaw)*30);for(let i=0;i<600;i++)t.update(1/60);const stopped=v.speed;const gap=Math.hypot(v.mesh.position.x-e.getActiveBoatPosition().x,v.mesh.position.z-e.getActiveBoatPosition().z);place(30000,30000);for(let i=0;i<600;i++)t.update(1/60);const recovered=v.speed;return {stopped,gap,recovered,cruise:v.route.speed};});assert.ok(avoidance.stopped<.02);assert.ok(avoidance.gap>=24.75-1e-5);assert.ok(avoidance.recovered>avoidance.cruise*.95);checks.push({name:'cargo yielding and recovery, debug stepping',...avoidance});
+  // Camera looks at an actual auxiliary NPC, not a synthetic screenshot.
+  await page.evaluate(()=>{const e=window.__OCEAN_ENGINE__,w=window.__OCEAN_WORLD__;const v=w.getTrafficStats().vessels.find(v=>v.id==='aux-1');e.selectVessel('zodiac');e.updateVesselControls({throttle:0,rudder:0,cruiseEnabled:false,chaseCamera:false,drivingVessel:false});e.setCameraMode('drone');e.setCameraHeight(12);e.setSubtleCameraMotion(false);const c=e.cameraController;c.camera.position.set(v.x+18,12,v.z+18);c.targetPos.set(v.x+18,12,v.z+18);c.yaw=c.targetYaw=Math.PI/4;c.pitch=c.targetPitch=Math.atan2(-12,Math.hypot(18,18));});await page.screenshot({path:`${out}/${viewport.width}-auxiliary.png`});
+  await page.getByTitle('Ana Menü').click({timeout});await page.waitForFunction(()=>window.__OCEAN_WORLD__.getTrafficStats()===null&&window.__OCEAN_WORLD__.getSeed()===null,undefined,{timeout});const save=await page.evaluate(()=>JSON.parse(localStorage.getItem('ocean.save.v1')));assert.equal(save.worldSeed,42);assert.equal(save.journal.mission,'pickup');assert.deepEqual(save.career,{xp:250,level:2});assert.ok(save.journal.discoveries.includes('marina'));checks.push({name:'menu cleanup and career retained',ok:true});
+  await page.getByText('Devam Et',{exact:true}).click({timeout});await page.waitForFunction(()=>window.__OCEAN_WORLD__.getTrafficStats()?.count===5,undefined,{timeout});assert.equal((await stats()).geometryCount,3);checks.push({name:'re-entry traffic recreated',ok:true});report.results.push({viewport,ok:true,checks});
+ }catch(e){report.results.push({viewport,ok:false,checks,error:String(e)});}finally{await page.close();}
+}}finally{await browser.close();report.finishedAt=new Date().toISOString();await writeFile('qa-results/stage09-traffic.json',JSON.stringify(report,null,2)+'\n');}
+console.log(JSON.stringify(report,null,2));if(report.errors.length||report.results.length!==2||report.results.some(r=>!r.ok))process.exitCode=1;

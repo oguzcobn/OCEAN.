@@ -1,0 +1,48 @@
+{
+  "version": "2.5.1-rc.1",
+  "input_zip_sha256": "c3d86f20540264a9041a09cbe77e243f16aca0d7bb3d2de6e1b931eef3786c44",
+  "changed": [
+    "package.json",
+    "src/components/VoyageJournal.tsx",
+    "src/game/world/TerrainChunkBuilder.ts",
+    "src/game/world/TerrainField.ts",
+    "src/game/world/WorldLayout.ts",
+    "src/game/world/WorldStreamer.ts",
+    "src/game/world/types.ts"
+  ],
+  "added": [
+    "STAGE05_GEMINI_NEON_PROMPT.txt",
+    "STAGE05_README_TR.md",
+    "qa-results/stage04-previous-qa-report.md",
+    "qa-results/stage05-local-cpu.log",
+    "qa-results/stage05-shader-regression.json",
+    "scripts/browser/stage05-world.mjs",
+    "scripts/stage05-check.ts",
+    "src/game/world/ChunkIndex.ts",
+    "src/game/world/RegionAppearance.ts",
+    "src/game/world/WorldRegions.ts",
+    "STAGE05_MANIFEST.json"
+  ],
+  "deleted": [],
+  "unchanged": 163,
+  "checks": {
+    "fullLint": "passed (tsc --noEmit, 0 errors)",
+    "stage01_cpu": "8/8 passed",
+    "stage02_cpu": "11/11 passed",
+    "stage04_cpu": "12/12 passed",
+    "stage04_integration": "5/5 passed (via TS 5.8.3 compiler API; project uses TS 7.0.2)",
+    "stage05_cpu": "11/11 passed (27 seeds, 24300 legacy map samples)",
+    "world_seeds": "5/5 passed",
+    "full_build": "passed (vite 8.4.1, 1724 modules)",
+    "mesa_shaders": "skipped in sandbox (libEGL.so.1 absent; live WebGL2 compiled cleanly)",
+    "browser_maritime_27": "27/27 passed",
+    "browser_smoke": "passed (desktop 1280x720 & mobile 390x844, 0 pageerrors)",
+    "browser_world_stage05": "passed (3 new regions x 2 viewports, streaming load/unload, discovery & save persistence, menu cleanup)",
+    "browser_performance": "passed (4x120 complete windows, 0 errors, startup < 5s)",
+    "browser_visual": "12/12 scenes captured (2.4 vs 2.5 legacy MAE=0.00/255, 0 shader/WebGL/JS errors)",
+    "hardware_fps": "not verified (SwiftShader software WebGL2 only)"
+  },
+  "live_deployment": false,
+  "new_dependencies": 0,
+  "label": "PROCEDURAL OPEN WORLD — release candidate (awaiting hardware GPU & physical mobile FPS)"
+}

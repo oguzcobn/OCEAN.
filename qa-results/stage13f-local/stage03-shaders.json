@@ -1,0 +1,83 @@
+{
+  "version": "2.3.0-rc.1",
+  "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+  "glVersion": "OpenGL ES 3.2 Mesa 25.0.7-2",
+  "scope": "isolated ES3 shader compile/link; Three output chunks omitted; shader numerical readback; not scene/GPU benchmark",
+  "results": [
+    {
+      "test": "water ES3 compile/link",
+      "ok": true
+    },
+    {
+      "test": "sky ES3 compile/link",
+      "ok": true
+    },
+    {
+      "test": "Fresnel normal incidence",
+      "ok": true
+    },
+    {
+      "test": "Fresnel grazing incidence",
+      "ok": true
+    },
+    {
+      "test": "Fresnel monotonic angle",
+      "ok": true
+    },
+    {
+      "test": "Fresnel input clamp",
+      "ok": true
+    },
+    {
+      "test": "underwater total internal reflection",
+      "ok": true
+    },
+    {
+      "test": "underwater transmission window",
+      "ok": true
+    },
+    {
+      "test": "GGX peak finite",
+      "ok": true
+    },
+    {
+      "test": "GGX blocked light",
+      "ok": true
+    },
+    {
+      "test": "GGX backside view",
+      "ok": true
+    },
+    {
+      "test": "GGX reciprocal mirrored angles",
+      "ok": true
+    },
+    {
+      "test": "GGX specular peak vs off-angle",
+      "ok": true
+    },
+    {
+      "test": "night sky finite",
+      "ok": true
+    },
+    {
+      "test": "sunset sky finite",
+      "ok": true
+    },
+    {
+      "test": "overcast sky finite",
+      "ok": true
+    },
+    {
+      "test": "zenith sky finite",
+      "ok": true
+    },
+    {
+      "test": "horizon sky finite",
+      "ok": true
+    }
+  ],
+  "passed": 18,
+  "total": 18,
+  "fpsVerified": false
+}

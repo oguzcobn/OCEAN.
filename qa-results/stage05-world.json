@@ -1,0 +1,231 @@
+{
+  "version": "2.13.15-rc.1",
+  "startedAt": "2026-12-09T10:57:00.743Z",
+  "scope": "Local browser world streaming and discovery, debug reposition; no hardware FPS certification",
+  "results": [
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "ok": true,
+      "initial": {
+        "chunks": 90,
+        "loaded": 65,
+        "extensionChunks": 25,
+        "extensionLoaded": 0,
+        "lodCounts": [
+          0,
+          6,
+          50,
+          9
+        ],
+        "vegChunks": 0,
+        "vegInstances": 0,
+        "triangles": 108876,
+        "pendingJobs": 0,
+        "initialCoverage": true
+      },
+      "snapshots": [
+        {
+          "id": "cove_region_cedar",
+          "stats": {
+            "chunks": 90,
+            "loaded": 84,
+            "extensionChunks": 25,
+            "extensionLoaded": 19,
+            "lodCounts": [
+              8,
+              2,
+              10,
+              64
+            ],
+            "vegChunks": 8,
+            "vegInstances": 2813,
+            "triangles": 216948,
+            "pendingJobs": 0,
+            "initialCoverage": true
+          },
+          "depth": -8,
+          "boatDistance": 0.09004351687017066
+        },
+        {
+          "id": "cove_region_red_cliffs",
+          "stats": {
+            "chunks": 90,
+            "loaded": 71,
+            "extensionChunks": 25,
+            "extensionLoaded": 6,
+            "lodCounts": [
+              6,
+              0,
+              3,
+              62
+            ],
+            "vegChunks": 6,
+            "vegInstances": 254,
+            "triangles": 153526,
+            "pendingJobs": 0,
+            "initialCoverage": true
+          },
+          "depth": -9,
+          "boatDistance": 0.029950846003114217
+        },
+        {
+          "id": "cove_region_pearl",
+          "stats": {
+            "chunks": 90,
+            "loaded": 84,
+            "extensionChunks": 25,
+            "extensionLoaded": 19,
+            "lodCounts": [
+              8,
+              1,
+              13,
+              62
+            ],
+            "vegChunks": 5,
+            "vegInstances": 1756,
+            "triangles": 215130,
+            "pendingJobs": 0,
+            "initialCoverage": true
+          },
+          "depth": -7,
+          "boatDistance": 0.049640750293918914
+        }
+      ],
+      "afterUnload": {
+        "chunks": 90,
+        "loaded": 2,
+        "extensionChunks": 25,
+        "extensionLoaded": 0,
+        "lodCounts": [
+          0,
+          0,
+          0,
+          2
+        ],
+        "vegChunks": 0,
+        "vegInstances": 0,
+        "triangles": 784,
+        "pendingJobs": 0,
+        "initialCoverage": true
+      },
+      "savePreserved": true,
+      "menuDisposed": true
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "ok": true,
+      "initial": {
+        "chunks": 90,
+        "loaded": 65,
+        "extensionChunks": 25,
+        "extensionLoaded": 0,
+        "lodCounts": [
+          0,
+          6,
+          50,
+          9
+        ],
+        "vegChunks": 1,
+        "vegInstances": 113,
+        "triangles": 108876,
+        "pendingJobs": 0,
+        "initialCoverage": true
+      },
+      "snapshots": [
+        {
+          "id": "cove_region_cedar",
+          "stats": {
+            "chunks": 90,
+            "loaded": 84,
+            "extensionChunks": 25,
+            "extensionLoaded": 19,
+            "lodCounts": [
+              8,
+              2,
+              10,
+              64
+            ],
+            "vegChunks": 8,
+            "vegInstances": 2813,
+            "triangles": 216948,
+            "pendingJobs": 0,
+            "initialCoverage": true
+          },
+          "depth": -8,
+          "boatDistance": 0.08308042567336206
+        },
+        {
+          "id": "cove_region_red_cliffs",
+          "stats": {
+            "chunks": 90,
+            "loaded": 71,
+            "extensionChunks": 25,
+            "extensionLoaded": 6,
+            "lodCounts": [
+              6,
+              0,
+              3,
+              62
+            ],
+            "vegChunks": 6,
+            "vegInstances": 254,
+            "triangles": 153526,
+            "pendingJobs": 0,
+            "initialCoverage": true
+          },
+          "depth": -9,
+          "boatDistance": 0.02791266626205078
+        },
+        {
+          "id": "cove_region_pearl",
+          "stats": {
+            "chunks": 90,
+            "loaded": 84,
+            "extensionChunks": 25,
+            "extensionLoaded": 19,
+            "lodCounts": [
+              8,
+              1,
+              13,
+              62
+            ],
+            "vegChunks": 5,
+            "vegInstances": 1756,
+            "triangles": 215130,
+            "pendingJobs": 0,
+            "initialCoverage": true
+          },
+          "depth": -7,
+          "boatDistance": 0.052818204107857265
+        }
+      ],
+      "afterUnload": {
+        "chunks": 90,
+        "loaded": 2,
+        "extensionChunks": 25,
+        "extensionLoaded": 0,
+        "lodCounts": [
+          0,
+          0,
+          0,
+          2
+        ],
+        "vegChunks": 0,
+        "vegInstances": 0,
+        "triangles": 784,
+        "pendingJobs": 0,
+        "initialCoverage": true
+      },
+      "savePreserved": true,
+      "menuDisposed": true
+    }
+  ],
+  "errors": [],
+  "finishedAt": "2026-12-09T10:58:44.694Z"
+}

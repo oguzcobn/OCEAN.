@@ -1,0 +1,19 @@
+const fs=require('fs'),ts=require(process.env.OCEAN_TYPESCRIPT_PATH || 'typescript'),assert=require('node:assert/strict');
+const source=fs.readFileSync('src/engine/OceanEngine.ts','utf8');
+const ast=ts.createSourceFile('OceanEngine.ts',source,ts.ScriptTarget.Latest,true);
+const cls=ast.statements.find(x=>ts.isClassDeclaration(x)&&x.name.text==='OceanEngine');
+const names=['handleContextLost','handleContextRestored','resetFrameClock','handleVisibilityChange','handleResize','canRender','releaseFrameSync','cancelScheduledFrame','afterDraw','scheduleNextFrame','tick'];
+const methods=names.map(n=>{const m=cls.members.find(x=>x.name?.getText(ast)===n);assert.ok(m,n);return m.getText(ast)}).join('\n');
+const js=ts.transpileModule('class Loop { '+methods+' }',{compilerOptions:{target:ts.ScriptTarget.ES2022}}).outputText;
+const doc={hidden:false},queue=new Map();let seq=0,now=1000,deleted=0,draws=0,resizes=0,sim=0,resets=0,scale=1,changes=false;
+const w={innerWidth:800,innerHeight:600,devicePixelRatio:1,requestAnimationFrame:f=>{queue.set(++seq,f);return seq;},setTimeout:f=>{queue.set(++seq,f);return seq;},clearTimeout:id=>queue.delete(id),cancelAnimationFrame:id=>queue.delete(id)};
+const perf={now:()=>now};
+const Loop=new Function('document','window','performance','QUALITY_PROFILES',js+'\nreturn Loop;')(doc,w,perf,{high:{renderScale:1}});
+const gl={SYNC_GPU_COMMANDS_COMPLETE:1,SYNC_STATUS:2,SIGNALED:3,UNSIGNALED:4,fenceSync:()=>({}),flush(){},deleteSync(){deleted++},getSyncParameter(){return 3}};
+function make(software=false){const l=new Loop();Object.assign(l,{disposed:false,contextLost:false,frameHandle:null,frameSync:null,lastPerfNow:0,appliedWidth:800,appliedHeight:600,appliedPixelRatio:1,qualityLevel:'high',container:{clientWidth:800,clientHeight:600},camera:{aspect:800/600,updateProjectionMatrix(){}},renderer:{getContext:()=>gl,setDrawingBufferSize(x,y,r){resizes++;assert.ok(r>0);},render(){draws++}},scene:{},performanceManager:{isSoftwareGl:software,getEffectiveRenderScale:()=>scale,recordFrame:()=>changes,resetFrameHistory(){resets++}},cascades:{updateSpectrumIfNeeded(){}},currentSeaState:{},stepSimulation(){sim++},renderedFrames:0,firstFrameSubmittedMs:null,startupAt:0});return l;}
+let l=make();l.handleResize();assert.equal(resizes,0);scale=.9;l.handleResize();assert.equal(resizes,1);l.handleResize();assert.equal(resizes,1);console.log('PASS one actual buffer resize, unchanged dimensions skipped');
+l.scheduleNextFrame();l.scheduleNextFrame();assert.equal(queue.size,1);doc.hidden=true;l.handleVisibilityChange();assert.equal(queue.size,0);doc.hidden=false;l.handleVisibilityChange();assert.equal(queue.size,1);assert.equal(l.lastPerfNow,0);assert.ok(resets>=2);console.log('PASS single RAF; visibility cancels/resumes, stale clock reset');
+let [id,fn]=[...queue][0];queue.delete(id);now+=16;fn();assert.equal(draws,1);assert.equal(sim,1);assert.equal(queue.size,1);changes=true;scale=.8;[id,fn]=[...queue][0];queue.delete(id);now+=16;fn();assert.equal(l.appliedPixelRatio,.8);assert.equal(resizes,2);console.log('PASS adaptive scale applied by actual tick');
+l.handleContextLost({preventDefault(){}});assert.equal(queue.size,0);assert.equal(l.contextLost,true);l.handleContextRestored();assert.equal(queue.size,1);l.cancelScheduledFrame();console.log('PASS context loss cancels and restoration schedules exactly one frame');
+scale=1;l=make(true);l.scheduleNextFrame();assert.ok(l.frameSync);assert.equal(queue.size,1);doc.hidden=true;l.handleVisibilityChange();assert.equal(l.frameSync,null);assert.equal(deleted,1);assert.equal(queue.size,0);doc.hidden=false;l.handleVisibilityChange();assert.equal(queue.size,1);l.cancelScheduledFrame();assert.equal(deleted,2);assert.equal(queue.size,0);console.log('PASS software WebGL fence released on pause/cancel');
+console.log('5/5 mocked actual-method integration checks passed');

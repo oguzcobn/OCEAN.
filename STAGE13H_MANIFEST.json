@@ -1,0 +1,26 @@
+{
+  "version": "2.13.14-rc.1",
+  "stage": "13H",
+  "baseSha256": "da49d846280fcfe7adcd8bc846d947d3aa84d5f0ab074e4f4a2000d0c891ce1d",
+  "scope": "local mock and isolated shaders; full browser QA pending",
+  "newVessel": "container_feeder",
+  "catalogCount": 11,
+  "NPCCount": 5,
+  "newDependencies": 0,
+  "localChecks": {
+    "pure": 11,
+    "navigation": 5,
+    "integratorMock": 26,
+    "meshMock": 3,
+    "isolatedShaders": 20,
+    "priorIntegratorMock": 101,
+    "priorNavigation": 20
+  },
+  "pending": [
+    "full tsc/vite build",
+    "actual Three.js mesh and integrator",
+    "browser 42 scenarios",
+    "hardware FPS/mobile/audio/long voyage"
+  ],
+  "livePublished": false
+}

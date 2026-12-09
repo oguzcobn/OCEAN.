@@ -1,0 +1,40 @@
+{
+  "version": "2.13.10-rc.1",
+  "scope": "CPU and explicit math/scene mocks, isolated Mesa GLES shader checks, no browser/GPU/hardware audio certification",
+  "inputSha256": "8c9c0725d4a2ff1107318095e5a2b4577678d5ceab72af639ac123f28151cba8",
+  "pure": {
+    "passed": 11,
+    "total": 11
+  },
+  "navigation": {
+    "passed": 5,
+    "total": 5,
+    "scope": "actual world/terrain/obstacle data; minimal Euler mock"
+  },
+  "integrator": {
+    "passed": 25,
+    "total": 25,
+    "scope": "production methods with explicit math-only mock; synthetic water"
+  },
+  "mesh": {
+    "passed": 3,
+    "total": 3,
+    "scope": "mock Three.js scene graph, 194 mesh objects; approximate triangle count only"
+  },
+  "regression": {
+    "previousCPUAndNavigation": 195,
+    "previousIntegratorMathMock": 50,
+    "worldCheck": "pass",
+    "shaderChecks": 20
+  },
+  "syntax": {
+    "files": 120,
+    "errors": 0
+  },
+  "fullLint": {
+    "status": "blocked",
+    "reason": "TS2688: vite/client absent"
+  },
+  "browser": "not run",
+  "hardware": "not run"
+}

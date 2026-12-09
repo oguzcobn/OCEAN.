@@ -1,0 +1,18 @@
+import * as assert from 'node:assert/strict';
+import {hash01,habitatAt,nearbyHabitats,fishPose,whalePose,hasWaterClearance,MAX_FISH,MAX_SCHOOLS,FISH_PER_SCHOOL,MAX_WHALES,type Habitat,type AnimalPose} from '../src/engine/EcosystemDynamics';
+let count=0;const check=(name:string,fn:()=>void)=>{fn();console.log('PASS',name);count++};
+const pose=():AnimalPose=>({x:0,y:0,z:0,yaw:0,pitch:0,tail:0,size:1});
+const h:Habitat={id:'fixture',x:100,z:-100,phase:1.23};
+check('stable uint32 hash across negative coordinates',()=>{for(let i=-100;i<=100;i++){const n=hash01(42,i,-i,5);assert.ok(n>=0&&n<1);assert.equal(n,hash01(42,i,-i,5));}});
+check('different seeds change habitats',()=>{let changed=0;for(let i=-20;i<20;i++)if(JSON.stringify(habitatAt(42,i,-i,'school'))!==JSON.stringify(habitatAt(43,i,-i,'school')))changed++;assert.ok(changed>30);});
+check('stable world cells and unique ids',()=>{const a:Habitat[]=[],b:Habitat[]=[];for(const kind of ['school','whale'] as const){nearbyHabitats(42,-1234,1200,kind,a);nearbyHabitats(42,-1234,1200,kind,b);assert.deepEqual(a,b);assert.equal(new Set(a.map(v=>v.id)).size,a.length);}});
+check('habitats sorted by distance and bounded',()=>{const a:Habitat[]=[];for(const kind of ['school','whale'] as const)for(let i=-10;i<10;i++){nearbyHabitats(42,i*97,i*-48,kind,a);const ds=a.map(p=>Math.hypot(p.x-i*97,p.z+i*48));assert.ok(ds.every((d,j)=>d<=(kind==='school'?68:175)&&(!j||d>=ds[j-1]-1e-9)));}});
+check('invalid and extreme coordinates clear result',()=>{const a=[h];for(const x of [NaN,Infinity,1e100]){nearbyHabitats(42,x,0,'school',a);assert.equal(a.length,0);}});
+check('whales excluded from initial 220 m area',()=>{for(let seed=0;seed<100;seed++)for(let x=-2;x<=2;x++)for(let z=-2;z<=2;z++){const v=habitatAt(seed,x,z,'whale');if(v)assert.ok(Math.hypot(v.x,v.z)>=220);}});
+check('fish formation bounded and finite for 1000 simulated seconds',()=>{for(let t=0;t<1000;t+=.5)for(let i=0;i<FISH_PER_SCHOOL;i++){const p=fishPose(h,i,t,pose());assert.ok(Object.values(p).every(Number.isFinite));assert.ok(Math.hypot(p.x-h.x,p.z-h.z)<11);assert.ok(p.y<=-3&&p.y>=-6);assert.ok(p.size>=.68&&p.size<=1.04);}});
+check('same simulation time gives same pose independent of frame frequency',()=>{for(const fn of [fishPose,((h:Habitat,_i:number,t:number,o:AnimalPose)=>whalePose(h,t,o))]){const a=[30,60,120].map(hz=>{const p=pose();for(let i=0;i<=hz*2;i++)fn(h,1,i/hz,p);return p;});assert.deepEqual(a[0],a[1]);assert.deepEqual(a[1],a[2]);}});
+check('fish tail and whale fluke animate without moving habitat',()=>{const a=fishPose(h,0,0,pose()),b=fishPose(h,0,.1,pose());assert.notEqual(a.tail,b.tail);assert.ok(Math.hypot(a.x-b.x,a.z-b.z)<.3);assert.notEqual(whalePose(h,0,pose()).tail,whalePose(h,.1,pose()).tail);});
+check('whale offshore path and breathing cycle bounded',()=>{let low=0,high=-10;for(let t=0;t<=128;t+=.05){const p=whalePose(h,t,pose());assert.ok(Object.values(p).every(Number.isFinite));assert.ok(Math.hypot(p.x-h.x,p.z-h.z)<=31.000001);low=Math.min(low,p.y);high=Math.max(high,p.y);}assert.ok(low<=-6.49&&high>-.26&&high<=-.25);});
+check('shallow, dry, invalid and exposed fish positions rejected',()=>{assert.ok(hasWaterClearance(-4,-10,0,.25,.25));for(const vals of [[-4,-4,0],[-4,1,0],[-.1,-10,0],[NaN,-10,0],[-4,-Infinity,0]])assert.equal(hasWaterClearance(vals[0],vals[1],vals[2],.25,.25),false);});
+check('hard animal budgets',()=>{assert.equal(MAX_FISH,24);assert.equal(MAX_SCHOOLS,2);assert.equal(MAX_WHALES,1);});
+console.log(`${count}/12 Stage 08 CPU tests passed`);

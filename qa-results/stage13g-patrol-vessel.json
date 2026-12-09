@@ -1,0 +1,650 @@
+{
+  "version": "2.13.15-rc.1",
+  "scope": "Actual local Three.js and browser; isolated synthetic water integrator, debug positioning; not naval engineering or hardware FPS certification",
+  "results": [
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "model": {
+        "id": "patrol_vessel",
+        "mass": 320000,
+        "points": 20,
+        "stats": {
+          "meshes": 102,
+          "triangles": 7362,
+          "materials": 19,
+          "textures": 2,
+          "disposed": false,
+          "propellers": 3,
+          "rudders": 3,
+          "gauges": 2
+        },
+        "active": [
+          false,
+          false,
+          false,
+          true
+        ]
+      },
+      "trials": [
+        {
+          "hz": 30,
+          "scenario": "calm",
+          "maxSpeed": 3.098884814871321e-16,
+          "maxNorm": 0,
+          "maxY": 0.09,
+          "position": [
+            0,
+            0.09,
+            2.4540422552044548e-17
+          ],
+          "ok": true
+        },
+        {
+          "hz": 30,
+          "scenario": "forward",
+          "maxSpeed": 12.575907720056637,
+          "maxNorm": 2.220446049250313e-16,
+          "maxY": 0.5251938407250676,
+          "position": [
+            0,
+            0.5176227577922312,
+            530.6230451896807
+          ],
+          "ok": true
+        },
+        {
+          "hz": 30,
+          "scenario": "turn",
+          "maxSpeed": 11.072552892724286,
+          "maxNorm": 2.220446049250313e-16,
+          "maxY": 0.5337604584085757,
+          "position": [
+            -249.69045644004547,
+            0.5321393115641746,
+            -38.74362101456906
+          ],
+          "ok": true
+        },
+        {
+          "hz": 30,
+          "scenario": "reverse",
+          "maxSpeed": 4.2535851616423646,
+          "maxNorm": 0,
+          "maxY": 0.0900009017659334,
+          "position": [
+            0,
+            0.08998638897813956,
+            -176.71419207002685
+          ],
+          "ok": true
+        },
+        {
+          "hz": 30,
+          "scenario": "swell",
+          "maxSpeed": 12.377586633981702,
+          "maxNorm": 2.220446049250313e-16,
+          "maxY": 0.9175380344382359,
+          "position": [
+            0,
+            0.6366386950949834,
+            520.3968058907993
+          ],
+          "ok": true
+        },
+        {
+          "hz": 30,
+          "scenario": "storm",
+          "maxSpeed": 11.797596055054884,
+          "maxNorm": 2.220446049250313e-16,
+          "maxY": 1.4782870533490886,
+          "position": [
+            0,
+            0.8811419824865832,
+            494.9775431527264
+          ],
+          "ok": true
+        },
+        {
+          "hz": 30,
+          "scenario": "coast",
+          "maxSpeed": 12.38852828496998,
+          "maxNorm": 2.220446049250313e-16,
+          "maxY": 0.5251938407250676,
+          "position": [
+            0,
+            0.09208515953605528,
+            314.37382272750335
+          ],
+          "ok": true
+        },
+        {
+          "hz": 60,
+          "scenario": "calm",
+          "maxSpeed": 3.098884814871321e-16,
+          "maxNorm": 0,
+          "maxY": 0.09,
+          "position": [
+            0,
+            0.09,
+            2.4540422552044548e-17
+          ],
+          "ok": true
+        },
+        {
+          "hz": 60,
+          "scenario": "forward",
+          "maxSpeed": 12.575907720056637,
+          "maxNorm": 2.220446049250313e-16,
+          "maxY": 0.5251938407250676,
+          "position": [
+            0,
+            0.5176227577922312,
+            530.6230451896807
+          ],
+          "ok": true
+        },
+        {
+          "hz": 60,
+          "scenario": "turn",
+          "maxSpeed": 11.072552892724286,
+          "maxNorm": 2.220446049250313e-16,
+          "maxY": 0.5337604584085757,
+          "position": [
+            -249.69045644004547,
+            0.5321393115641746,
+            -38.74362101456906
+          ],
+          "ok": true
+        },
+        {
+          "hz": 60,
+          "scenario": "reverse",
+          "maxSpeed": 4.2535851616423646,
+          "maxNorm": 0,
+          "maxY": 0.0900009017659334,
+          "position": [
+            0,
+            0.08998638897813956,
+            -176.71419207002685
+          ],
+          "ok": true
+        },
+        {
+          "hz": 60,
+          "scenario": "swell",
+          "maxSpeed": 12.377586633981702,
+          "maxNorm": 2.220446049250313e-16,
+          "maxY": 0.9175380344382359,
+          "position": [
+            0,
+            0.6366386950949834,
+            520.3968058907993
+          ],
+          "ok": true
+        },
+        {
+          "hz": 60,
+          "scenario": "storm",
+          "maxSpeed": 11.797596055054884,
+          "maxNorm": 2.220446049250313e-16,
+          "maxY": 1.4782870533490886,
+          "position": [
+            0,
+            0.8811419824865832,
+            494.9775431527264
+          ],
+          "ok": true
+        },
+        {
+          "hz": 60,
+          "scenario": "coast",
+          "maxSpeed": 12.38852828496998,
+          "maxNorm": 2.220446049250313e-16,
+          "maxY": 0.5251938407250676,
+          "position": [
+            0,
+            0.09208515953605528,
+            314.37382272750335
+          ],
+          "ok": true
+        },
+        {
+          "hz": 120,
+          "scenario": "calm",
+          "maxSpeed": 3.0988975970252754e-16,
+          "maxNorm": 0,
+          "maxY": 0.09,
+          "position": [
+            0,
+            0.09,
+            2.4564310271788043e-17
+          ],
+          "ok": true
+        },
+        {
+          "hz": 120,
+          "scenario": "forward",
+          "maxSpeed": 12.577589392691873,
+          "maxNorm": 2.220446049250313e-16,
+          "maxY": 0.5254741397894477,
+          "position": [
+            0,
+            0.5176297842074659,
+            530.6311737422786
+          ],
+          "ok": true
+        },
+        {
+          "hz": 120,
+          "scenario": "turn",
+          "maxSpeed": 11.071113543699788,
+          "maxNorm": 2.220446049250313e-16,
+          "maxY": 0.533793867358586,
+          "position": [
+            -248.53266418926648,
+            0.5321213452162417,
+            -39.616262117383336
+          ],
+          "ok": true
+        },
+        {
+          "hz": 120,
+          "scenario": "reverse",
+          "maxSpeed": 4.254175768602377,
+          "maxNorm": 2.220446049250313e-16,
+          "maxY": 0.09000090261696175,
+          "position": [
+            0,
+            0.08998677794484682,
+            -176.7190356718903
+          ],
+          "ok": true
+        },
+        {
+          "hz": 120,
+          "scenario": "swell",
+          "maxSpeed": 12.37798006739582,
+          "maxNorm": 2.220446049250313e-16,
+          "maxY": 0.9191065207227597,
+          "position": [
+            0,
+            0.6364726107393883,
+            520.3697156708181
+          ],
+          "ok": true
+        },
+        {
+          "hz": 120,
+          "scenario": "storm",
+          "maxSpeed": 11.799116352015679,
+          "maxNorm": 2.220446049250313e-16,
+          "maxY": 1.4834632838217081,
+          "position": [
+            0,
+            0.8824455539515162,
+            494.9798073957054
+          ],
+          "ok": true
+        },
+        {
+          "hz": 120,
+          "scenario": "coast",
+          "maxSpeed": 12.390031884128312,
+          "maxNorm": 2.220446049250313e-16,
+          "maxY": 0.5254741397894477,
+          "position": [
+            0,
+            0.09206612441231332,
+            314.4174726173506
+          ],
+          "ok": true
+        }
+      ],
+      "switchCheck": {
+        "old": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "rejected": true,
+        "manualBefore": true,
+        "manualCleared": true
+      },
+      "pause": true,
+      "savePreserved": true,
+      "ok": true
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "model": {
+        "id": "patrol_vessel",
+        "mass": 320000,
+        "points": 20,
+        "stats": {
+          "meshes": 102,
+          "triangles": 7362,
+          "materials": 19,
+          "textures": 2,
+          "disposed": false,
+          "propellers": 3,
+          "rudders": 3,
+          "gauges": 2
+        },
+        "active": [
+          false,
+          false,
+          false,
+          true
+        ]
+      },
+      "trials": [
+        {
+          "hz": 30,
+          "scenario": "calm",
+          "maxSpeed": 3.098884814871321e-16,
+          "maxNorm": 0,
+          "maxY": 0.09,
+          "position": [
+            0,
+            0.09,
+            2.4540422552044548e-17
+          ],
+          "ok": true
+        },
+        {
+          "hz": 30,
+          "scenario": "forward",
+          "maxSpeed": 12.575907720056637,
+          "maxNorm": 2.220446049250313e-16,
+          "maxY": 0.5251938407250676,
+          "position": [
+            0,
+            0.5176227577922312,
+            530.6230451896807
+          ],
+          "ok": true
+        },
+        {
+          "hz": 30,
+          "scenario": "turn",
+          "maxSpeed": 11.072552892724286,
+          "maxNorm": 2.220446049250313e-16,
+          "maxY": 0.5337604584085757,
+          "position": [
+            -249.69045644004547,
+            0.5321393115641746,
+            -38.74362101456906
+          ],
+          "ok": true
+        },
+        {
+          "hz": 30,
+          "scenario": "reverse",
+          "maxSpeed": 4.2535851616423646,
+          "maxNorm": 0,
+          "maxY": 0.0900009017659334,
+          "position": [
+            0,
+            0.08998638897813956,
+            -176.71419207002685
+          ],
+          "ok": true
+        },
+        {
+          "hz": 30,
+          "scenario": "swell",
+          "maxSpeed": 12.377586633981702,
+          "maxNorm": 2.220446049250313e-16,
+          "maxY": 0.9175380344382359,
+          "position": [
+            0,
+            0.6366386950949834,
+            520.3968058907993
+          ],
+          "ok": true
+        },
+        {
+          "hz": 30,
+          "scenario": "storm",
+          "maxSpeed": 11.797596055054884,
+          "maxNorm": 2.220446049250313e-16,
+          "maxY": 1.4782870533490886,
+          "position": [
+            0,
+            0.8811419824865832,
+            494.9775431527264
+          ],
+          "ok": true
+        },
+        {
+          "hz": 30,
+          "scenario": "coast",
+          "maxSpeed": 12.38852828496998,
+          "maxNorm": 2.220446049250313e-16,
+          "maxY": 0.5251938407250676,
+          "position": [
+            0,
+            0.09208515953605528,
+            314.37382272750335
+          ],
+          "ok": true
+        },
+        {
+          "hz": 60,
+          "scenario": "calm",
+          "maxSpeed": 3.098884814871321e-16,
+          "maxNorm": 0,
+          "maxY": 0.09,
+          "position": [
+            0,
+            0.09,
+            2.4540422552044548e-17
+          ],
+          "ok": true
+        },
+        {
+          "hz": 60,
+          "scenario": "forward",
+          "maxSpeed": 12.575907720056637,
+          "maxNorm": 2.220446049250313e-16,
+          "maxY": 0.5251938407250676,
+          "position": [
+            0,
+            0.5176227577922312,
+            530.6230451896807
+          ],
+          "ok": true
+        },
+        {
+          "hz": 60,
+          "scenario": "turn",
+          "maxSpeed": 11.072552892724286,
+          "maxNorm": 2.220446049250313e-16,
+          "maxY": 0.5337604584085757,
+          "position": [
+            -249.69045644004547,
+            0.5321393115641746,
+            -38.74362101456906
+          ],
+          "ok": true
+        },
+        {
+          "hz": 60,
+          "scenario": "reverse",
+          "maxSpeed": 4.2535851616423646,
+          "maxNorm": 0,
+          "maxY": 0.0900009017659334,
+          "position": [
+            0,
+            0.08998638897813956,
+            -176.71419207002685
+          ],
+          "ok": true
+        },
+        {
+          "hz": 60,
+          "scenario": "swell",
+          "maxSpeed": 12.377586633981702,
+          "maxNorm": 2.220446049250313e-16,
+          "maxY": 0.9175380344382359,
+          "position": [
+            0,
+            0.6366386950949834,
+            520.3968058907993
+          ],
+          "ok": true
+        },
+        {
+          "hz": 60,
+          "scenario": "storm",
+          "maxSpeed": 11.797596055054884,
+          "maxNorm": 2.220446049250313e-16,
+          "maxY": 1.4782870533490886,
+          "position": [
+            0,
+            0.8811419824865832,
+            494.9775431527264
+          ],
+          "ok": true
+        },
+        {
+          "hz": 60,
+          "scenario": "coast",
+          "maxSpeed": 12.38852828496998,
+          "maxNorm": 2.220446049250313e-16,
+          "maxY": 0.5251938407250676,
+          "position": [
+            0,
+            0.09208515953605528,
+            314.37382272750335
+          ],
+          "ok": true
+        },
+        {
+          "hz": 120,
+          "scenario": "calm",
+          "maxSpeed": 3.0988975970252754e-16,
+          "maxNorm": 0,
+          "maxY": 0.09,
+          "position": [
+            0,
+            0.09,
+            2.4564310271788043e-17
+          ],
+          "ok": true
+        },
+        {
+          "hz": 120,
+          "scenario": "forward",
+          "maxSpeed": 12.577589392691873,
+          "maxNorm": 2.220446049250313e-16,
+          "maxY": 0.5254741397894477,
+          "position": [
+            0,
+            0.5176297842074659,
+            530.6311737422786
+          ],
+          "ok": true
+        },
+        {
+          "hz": 120,
+          "scenario": "turn",
+          "maxSpeed": 11.071113543699788,
+          "maxNorm": 2.220446049250313e-16,
+          "maxY": 0.533793867358586,
+          "position": [
+            -248.53266418926648,
+            0.5321213452162417,
+            -39.616262117383336
+          ],
+          "ok": true
+        },
+        {
+          "hz": 120,
+          "scenario": "reverse",
+          "maxSpeed": 4.254175768602377,
+          "maxNorm": 2.220446049250313e-16,
+          "maxY": 0.09000090261696175,
+          "position": [
+            0,
+            0.08998677794484682,
+            -176.7190356718903
+          ],
+          "ok": true
+        },
+        {
+          "hz": 120,
+          "scenario": "swell",
+          "maxSpeed": 12.37798006739582,
+          "maxNorm": 2.220446049250313e-16,
+          "maxY": 0.9191065207227597,
+          "position": [
+            0,
+            0.6364726107393883,
+            520.3697156708181
+          ],
+          "ok": true
+        },
+        {
+          "hz": 120,
+          "scenario": "storm",
+          "maxSpeed": 11.799116352015679,
+          "maxNorm": 2.220446049250313e-16,
+          "maxY": 1.4834632838217081,
+          "position": [
+            0,
+            0.8824455539515162,
+            494.9798073957054
+          ],
+          "ok": true
+        },
+        {
+          "hz": 120,
+          "scenario": "coast",
+          "maxSpeed": 12.390031884128312,
+          "maxNorm": 2.220446049250313e-16,
+          "maxY": 0.5254741397894477,
+          "position": [
+            0,
+            0.09206612441231332,
+            314.4174726173506
+          ],
+          "ok": true
+        }
+      ],
+      "switchCheck": {
+        "old": [
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true,
+          true
+        ],
+        "rejected": true,
+        "manualBefore": true,
+        "manualCleared": true
+      },
+      "pause": true,
+      "savePreserved": true,
+      "ok": true
+    }
+  ],
+  "errors": [],
+  "finishedAt": "2026-12-09T10:47:13.087Z"
+}

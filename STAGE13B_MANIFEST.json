@@ -1,0 +1,90 @@
+{
+  "version": "2.13.2-rc.1",
+  "stage": "13B",
+  "base_version": "2.13.1-rc.1",
+  "base_sha256": "d2377155ab029a0a095cda1dc601c1ad747be8a29d958d16afdede17f5223310",
+  "original_files": 238,
+  "original_unchanged": 225,
+  "changed": {
+    "package.json": {
+      "before": "713a5dbe5b03b0e4efe4b838118183d188d237b2924182d48a40035d015f78c9",
+      "after": "24a0901ee5cb54fe43e747e70d80b76785d64cb07fdd311c1494e34c1b7de39b"
+    },
+    "scripts/stage13a-check.ts": {
+      "before": "5ef51813f83ff41fb13a3400febc6ae4d669cb3e9324b5f95e2d1b5c8cd1b762",
+      "after": "c2fd8df938056cef63f57546f1ba3fa88229bfbd54a179691eb6375506d68f8d"
+    },
+    "src/App.tsx": {
+      "before": "b5ae6a2498d63fc31ce0b87b419020b274dd09583f4fb96fa9f53b17b4653051",
+      "after": "296c88e8872828d332631c2abe57d3d279b38174298cebc1adac44003b114f06"
+    },
+    "src/components/UserInterface.tsx": {
+      "before": "f928214c56485d53cd69c62fe8246458357200c1950fbddb1cd1cd4720c0ac09",
+      "after": "c2d43a16ad55336c3cc96778256ff0fb3e9ee3b95a3db8402ffec13bc78ca9b4"
+    },
+    "src/engine/AudioDynamics.ts": {
+      "before": "c70343c603fdfe6fba22cc10c0cf8f4f42a8d555c16f1c79dc975ad6afd07a81",
+      "after": "479b5d68e544ed71687e6238db3fb55a56baa37bfb123270c6e37a302e0a953d"
+    },
+    "src/engine/BuoyancyPhysics.ts": {
+      "before": "b7d65f12c8733fde7d92f6c33ff4a98dfdea864075bd2fe6c1cd6bfc8475bcc0",
+      "after": "a0c01f2ef7584dc6db78ee132decf82feee1cd7b20e91c7e1e4ea02b737ed2ea"
+    },
+    "src/engine/MaritimeDynamics.ts": {
+      "before": "76635bba8ea908436d2b5d12889aa1766b4262b0d9fc8a7b60f5f687e7f25757",
+      "after": "5bdb9cf9c2d3e9754d14cbc4c538b1468c0e58bff8f010a3bf8aea4c6c32a69f"
+    },
+    "src/engine/OceanEngine.ts": {
+      "before": "6a0daadaf969e5a520207421b023e5e2d29bc344f16855ef1d4885413820f317",
+      "after": "1dc4b1686dc736a67df2eff5fd7fc8135fb03117647791a7fd720b3415000204"
+    },
+    "src/engine/WaterMaterial.ts": {
+      "before": "ba52f47ba07ff17dac6182a5d7c21278242948dffee0850bd58b08bc65c18623",
+      "after": "07aec0a7a7d28ef2200ac51b8ff57ac66810988520f58fd6485180c8684cf526"
+    },
+    "src/engine/WindFieldController.ts": {
+      "before": "8120f3efdaad1ce6700da1ed737678a4e569a7fc151b81c0713b359c23729a44",
+      "after": "961c2213575455218947d251809565621ad1e57dd15dd2ad01aa393f1e048d6e"
+    },
+    "src/engine/types.ts": {
+      "before": "393380b497f4fbb36d1061255bc8b6bb02dbc910fd47cccbf03a6da81b4f7ee8",
+      "after": "10ef202804b0869b6b7e7835453c097d6900083129a0fe2cf6ac6d7368820d93"
+    },
+    "src/game/world/HarborNavigation.ts": {
+      "before": "b636aa30c45d973d3fc99a1e1176fc23e5569a94a621e80f3205232d40a8d153",
+      "after": "22d2644ec973006789f8a7e40999c9881d7297c17acba829eada55e807f16851"
+    },
+    "src/game/world/TrafficDynamics.ts": {
+      "before": "d25710eea3216fcd7d292ad6eacab1bf640f3f68eba52db26c676f9ef670cabb",
+      "after": "318039efed5e3d089b5c14fffb52c17edd1f173d49d0016e057fafe26a09f471"
+    }
+  },
+  "added": {
+    "STAGE13B_GEMINI_NEON_PROMPT.txt": "2dadc8d6c20d4d2fd4206508719bc16acb5a85b29975b0402e1f115c1d90fa88",
+    "STAGE13B_README_TR.md": "f0a297b4e63cb318ccd3dd8f6dbe0eaeeb559c845b6147da857796a38b7311be",
+    "qa-results/stage13b-local/cpu.log": "b0763c1d8b4e4826d6445ad477d724af97f9458724a1d7ca887fd3cf55162557",
+    "qa-results/stage13b-local/lint.log": "f108b2b79ea9f6c5ea06ffd60231f7e4b441fc22c6b6707b3ca418d4b2e6a148",
+    "qa-results/stage13b-local/mock.log": "6c3bc03773cdafd89419fd17c953b9835e93defb37bb7eaeae5998e363d025e4",
+    "qa-results/stage13b-local/shader.log": "aeb90ee850acbdd89e50ae804ebd12578645a4d1e5cf4e555148271644e9700a",
+    "scripts/browser/stage13b-sloop.mjs": "e2c3ad431b347ceab4a89406a4bf7514f4b8f943463d9013d19305a3d735805b",
+    "scripts/stage13b-check.ts": "3278a709323a3dc5a684a6f84c9d00808fb7898166a1d0434ceed7c7938b5d5d",
+    "scripts/stage13b-mesh-check.ts": "2d63f64cc2257a3313b994c63e5526515f351e3ed3587525d6b64c394a7726d3",
+    "src/engine/SailingYachtProfile.ts": "ccc9382aa90f172e49a007c1989f3427378119bff77e0ad257a9caff539a4183",
+    "src/engine/SailingYachtSystem.ts": "1cb06d73fae116a20f95d80a18754a0452cedd01de9a16e7cb1e59d27f95d3d4"
+  },
+  "manifest_excluded_from_self_hash": true,
+  "deleted": [],
+  "scope": "Source and local CPU/mock/Mesa tests; no full build, browser or hardware validation",
+  "qa": {
+    "pure_and_world_checks": 152,
+    "new_pure": 12,
+    "mock_checks": 38,
+    "new_mock": 5,
+    "isolated_shader": 20,
+    "syntax_files": 101,
+    "full_typecheck": "blocked: vite/client missing",
+    "browser": "not run",
+    "fpsVerified": false
+  },
+  "live_deployment": false
+}

@@ -1,0 +1,13 @@
+import * as assert from 'node:assert/strict';
+import * as THREE from 'three';
+import {MarineEcosystem} from '../src/engine/MarineEcosystem';
+import {habitatAt,whalePose,type AnimalPose} from '../src/engine/EcosystemDynamics';
+const scene=new THREE.Scene(), eco=new MarineEcosystem(scene), habitat={seed:42,heightAt:()=>-100};
+const flat=()=>0;
+eco.update(habitat,true,true,0,0,0,flat,null);const a=eco.getStats();assert.ok(a.fish>0&&a.fish<=24&&a.schools<=2&&a.batches<=5);assert.equal(eco.group.parent,scene);
+const meshes=eco.group.children as THREE.InstancedMesh[];assert.equal(meshes.length,5);assert.ok(meshes.every(m=>m.instanceMatrix.array.every(Number.isFinite)));console.log('PASS bounded real instanced fish and finite matrices');
+const snap=()=>meshes.map(m=>Array.from(m.instanceMatrix.array));const first=snap();eco.update(habitat,true,true,0,0,0,flat,null);assert.deepEqual(snap(),first);eco.update(habitat,true,true,0,0,1,flat,null);assert.notDeepEqual(snap(),first);console.log('PASS deterministic paused pose and animated tail');
+eco.update({...habitat,heightAt:()=>0},true,true,0,0,1,flat,null);assert.equal(eco.getStats().fish,0);eco.update(habitat,true,false,0,0,1,flat,null);assert.equal(eco.getStats().fish,0);console.log('PASS shallow-water and surface-view fish culling');
+let h=null;for(let i=2;i<40&&!h;i++)h=habitatAt(42,i,0,'whale');assert.ok(h);const t=(2*Math.PI-h.phase)*64/(2*Math.PI);const p=whalePose(h,t,{x:0,y:0,z:0,yaw:0,pitch:0,tail:0,size:1} as AnimalPose);eco.update(habitat,true,false,p.x+40,p.z,t,flat,null);assert.equal(eco.getStats().whales,1);eco.update(habitat,true,false,p.x+40,p.z,t,flat,new THREE.Vector3(p.x,0,p.z));assert.equal(eco.getStats().whales,0);console.log('PASS offshore whale and boat exclusion');
+eco.update(habitat,false,true,0,0,1,flat,null);assert.equal(eco.group.visible,false);assert.equal(eco.getStats().fish,0);eco.update(null,true,true,0,0,1,flat,null);assert.equal(eco.getStats().seed,null);console.log('PASS hide, world exit and seed reset');
+let disposed=0;for(const m of meshes)m.geometry.addEventListener('dispose',()=>disposed++);const mats=new Set(meshes.map(m=>m.material as THREE.Material));for(const m of mats)m.addEventListener('dispose',()=>disposed++);eco.dispose();eco.dispose();assert.equal(disposed,5+mats.size);assert.equal(scene.children.length,0);assert.equal(eco.getStats().disposed,true);console.log('PASS idempotent geometry/material disposal');console.log('6/6 Stage 08 mesh checks passed');

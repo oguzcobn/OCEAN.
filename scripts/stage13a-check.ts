@@ -1,0 +1,23 @@
+import * as assert from 'node:assert/strict';
+import { MOTOR_YACHT as p,yachtHullGeometry,yachtHalfBeam,yachtCells,yachtCellFactor,YACHT_SECTIONS } from '../src/engine/MotorYachtProfile';
+import { VESSEL_CATALOG } from '../src/engine/types';
+import { HELM_RESPONSE,HelmActuators } from '../src/engine/MaritimeDynamics';
+import { MOTOR_PROFILES } from '../src/engine/AudioDynamics';
+import { PLAYER_RADIUS,targetTrafficSpeed } from '../src/game/world/TrafficDynamics';
+let n=0;function test(name:string,f:()=>void){f();n++;console.log('PASS',name);}
+const g=yachtHullGeometry(),c=yachtCells();
+const coord=(i:number)=>g.positions.filter((_,j)=>j%3===i);
+test('original four playable IDs and catalog order preserved',()=>assert.deepEqual(VESSEL_CATALOG.slice(0,4).map(v=>v.id),['zodiac','mahogany_launch','cargo_ship','motor_yacht']));
+test('12 m original indexed hull, 3.8 m beam, finite geometry',()=>{assert.equal(Math.max(...coord(2))-Math.min(...coord(2)),12);assert.equal(Math.max(...coord(0))-Math.min(...coord(0)),3.8);assert.ok(g.positions.every(Number.isFinite));assert.ok(g.indices.every(i=>i>=0&&i<g.positions.length/3));});
+test('closed manifold with opposite edge winding',()=>{const edges=new Map<string,{n:number,w:number}>();for(let i=0;i<g.indices.length;i+=3)for(let k=0;k<3;k++){const a=g.indices[i+k],b=g.indices[i+(k+1)%3],key=[Math.min(a,b),Math.max(a,b)].join(':');const e=edges.get(key)??{n:0,w:0};e.n++;e.w+=a<b?1:-1;edges.set(key,e);}assert.ok([...edges.values()].every(e=>e.n===2&&e.w===0));});
+test('all triangles nondegenerate',()=>{for(let i=0;i<g.indices.length;i+=3){const [a,b,c]=g.indices.slice(i,i+3).map(j=>g.positions.slice(j*3,j*3+3));const u=b.map((x,j)=>x-a[j]),v=c.map((x,j)=>x-a[j]);assert.ok(Math.hypot(u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0])>1e-7);}});
+test('station interpolation matches model and tapered bow',()=>{for(const [z,w] of YACHT_SECTIONS)assert.ok(Math.abs(yachtHalfBeam(z)-w)<1e-10);assert.equal(yachtHalfBeam(7),0);assert.ok(yachtHalfBeam(5)<yachtHalfBeam(3));});
+test('12 buoyancy cells within hull and bow-first',()=>{assert.equal(c.length,12);assert.equal(c[0].z,Math.max(...c.map(x=>x.z)));assert.ok(c.every(x=>Math.abs(x.x)<yachtHalfBeam(x.z)*.91&&x.volume>0&&x.radius>0));});
+const displacement=(h:number)=>c.reduce((s,v)=>s+v.volume*yachtCellFactor(-h-v.y,v.radius),0)*1025;
+test('static displacement equals mass at design pose',()=>assert.ok(Math.abs(displacement(.09)-p.mass)<1e-6));
+test('restoring force increases when submerged',()=>assert.ok(displacement(-.1)>p.mass&&displacement(.3)<p.mass));
+test('static longitudinal and transverse moments balanced',()=>{const x=c.reduce((s,v)=>s+v.volume*(v.x-p.centerOfMass[0]),0),z=c.reduce((s,v)=>s+v.volume*(v.z-p.centerOfMass[2]),0);assert.ok(Math.abs(x)<1e-8&&Math.abs(z)<1e-8);});
+test('independent motor, steering and harbor parameters',()=>{assert.ok(p.mass>1180&&p.mass<185000);assert.ok(HELM_RESPONSE.motor_yacht.throttleTau>HELM_RESPONSE.mahogany_launch.throttleTau);assert.ok(MOTOR_PROFILES.motor_yacht.base<MOTOR_PROFILES.mahogany_launch.base&&MOTOR_PROFILES.motor_yacht.base>MOTOR_PROFILES.cargo_ship.base);assert.ok(p.navigation.half>=6.39&&p.navigation.radius>=p.beam/2&&p.navigation.draft>p.draft);});
+test('30/60/120 Hz helm response',()=>{for(const hz of [30,60,120]){const h=new HelmActuators();for(let i=0;i<hz;i++)h.advance('motor_yacht',1,.5,1/hz,false);assert.ok(Math.abs(h.throttle-(1-Math.exp(-1/p.throttleTau)))<1e-9);h.advance('motor_yacht',1,1,0,true);assert.equal(h.throttle,0);assert.equal(h.rudder,0);}});
+test('NPC avoidance radius between small and cargo hulls',()=>{assert.ok(PLAYER_RADIUS.motor_yacht>PLAYER_RADIUS.mahogany_launch&&PLAYER_RADIUS.motor_yacht<PLAYER_RADIUS.cargo_ship);const r={id:'test',kind:0,x:0,z:0,radius:100,phase:0,speed:3};const x=100,z=30;assert.ok(targetTrafficSpeed(r,{x,z,vessel:'motor_yacht'})<targetTrafficSpeed(r,{x,z,vessel:'zodiac'}));});
+console.log(`${n}/12 Stage 13A pure geometry, displacement and integration-parameter checks passed`);

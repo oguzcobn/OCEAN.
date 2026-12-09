@@ -1,0 +1,8 @@
+import * as assert from 'node:assert/strict';
+import * as THREE from 'three';
+import { MotorYachtModel } from '../src/engine/MotorYachtSystem';
+const m=new MotorYachtModel(),root=new THREE.Group();root.add(m.group);
+const stats=m.getStats();assert.ok(stats.meshes>30&&stats.meshes<=85);assert.ok(stats.triangles>100&&stats.triangles<=8000);assert.equal(stats.propellers,2);assert.equal(stats.gauges,2);console.log('PASS mesh budget and original model');
+const props=m.group.children.filter(o=>o instanceof THREE.Group&&o.position.y===-.64),gauges=m.group.children.filter(o=>o instanceof THREE.Group&&o.position.z===-2.438);
+assert.equal(props.length,2);assert.equal(gauges.length,2);const old=props.map(p=>p.rotation.z);m.updateVisuals(.05,5,.7,.4,-10);assert.ok(props[0].rotation.z>old[0]&&props[1].rotation.z<old[1]);assert.ok(gauges.every(p=>Number.isFinite(p.rotation.z)));m.updateVisuals(.05,NaN,NaN,0,10);assert.ok(gauges.every(p=>Number.isFinite(p.rotation.z)));console.log('PASS twin shaft and telemetry needles');
+const geometries=new Set<THREE.BufferGeometry>(),materials=new Set<THREE.Material>();m.group.traverse(o=>{if(o instanceof THREE.Mesh){geometries.add(o.geometry);for(const a of Array.isArray(o.material)?o.material:[o.material])materials.add(a);}});let calls=0;for(const r of [...geometries,...materials])r.addEventListener('dispose',()=>calls++);m.dispose();m.dispose();assert.equal(calls,geometries.size+materials.size);assert.equal(root.children.length,0);assert.equal(m.getStats().disposed,true);console.log('PASS shared resource disposal exactly once');console.log('3/3 Stage 13A mesh checks; actual Three.js when installed');

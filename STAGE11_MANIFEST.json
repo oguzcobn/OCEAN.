@@ -1,0 +1,61 @@
+{
+  "version": "2.11.0-rc.1",
+  "base": "OCEAN_2.10.1-rc.1_STAGE10_SOURCE.zip",
+  "baseSha256": "faddf69d895d9482a2b26e68be784a1d362fbc7c68f31ae8bbd9880fe54d2317",
+  "changed": {
+    "src/App.tsx": {
+      "before": "abc202f1bb39200ef6865589a12a3a949bedeae9e078b468af24f958b53a8bdf",
+      "after": "0ac51bdcb7c2ebf5c6edacf3ec05dec1ec40d272862f6771d952ca669ef5cf1c"
+    },
+    "src/components/VoyageJournal.tsx": {
+      "before": "e33f41cc16d27646d832bda526c9fe61114a3e3da4ca830682f7c3d3dfb57bde",
+      "after": "80e9d1d33a6cc32499b7d993a71f386d61b21662adad50345b6655624d5af53b"
+    },
+    "src/engine/OceanEngine.ts": {
+      "before": "d2a36268097207d7edb8f8330fa4c4df7c68a8eca01da725e3517419443b74e4",
+      "after": "8d904876bf4f9be6728def7e6ff84c6765c679588ba99b020726a72589095653"
+    },
+    "src/engine/CameraController.ts": {
+      "before": "5a5c58393a95fe33704a1b9591b8f914c3c95acce4369c4795a1cd1a00e5df8e",
+      "after": "7c0ac6e28fedcbd3fb4e1c69e557e135b02a7e1ef75f9b7958fa970911c463de"
+    },
+    "package.json": {
+      "before": "01c590b73049fd1bc5d2bbb6cb04fb2b72be15e167c498aad6d09a7ef8927884",
+      "after": "7a28be9b050e0ef4e9887303704f5bb21f2db07e5abd50911bf21428fddaaf85"
+    },
+    "src/game/GameModeManager.ts": {
+      "before": "cd2bad793ce85be981f1a0839bf98626d7dddd21dffc9b804c38120d32be8271",
+      "after": "cba9ab0a4e2f4c36857d459f4a5afe0311da09bd0a6d506ab47201dd6e2f71e1"
+    },
+    "src/game/types.ts": {
+      "before": "d93e978050636c33f60648a73b9c2c0f07aef945cbc365f06114921155a3b13c",
+      "after": "0f251ff35a2972d32ccf366de468f2791bb2b085b37ed7fbc121895f4da87837"
+    },
+    "src/game/SaveValidation.ts": {
+      "before": "1a0e0127f6aec757fae50906b5a3e3c0f45075cdf995d5a7ab148b94424d6c61",
+      "after": "3b4743e0b3e6ecf6dd440bff127d5bbbf75a44fbcc7747884d6d8aa994d7e19d"
+    }
+  },
+  "added": {
+    "scripts/stage11-camera-check.ts": "d6fec8ecf9c7127305037fd1386c8ad08c0e444511fc5559956a9391713cd0d3",
+    "STAGE11_README_TR.md": "ce032f5260f342471087c52fec7d290451870da6d4b2982b5e9621b08e19ae41",
+    "src/components/MarineActivitiesPanel.tsx": "8f4e9d79cb36ec5eb809cb175404498927d270cb564582f0424d8809da0bb1e1",
+    "scripts/stage11-check.ts": "90cad0d22b27192d349f3c70ff1e8ba1a099854543aef2990726bf58fc2c9a16",
+    "STAGE11_GEMINI_NEON_PROMPT.txt": "f9f8e31a306856c28b93c0c71b8380c12b5341e647fb9365d8cbfba92444acbe",
+    "src/game/MarineActivities.ts": "4aadd656f618b3820eef409c55e79cb0bee124e53707aaf1d805f437a00535a2",
+    "src/game/ActivityContext.ts": "d0fcc3cfa3b601775853e27f6e411c13f0a5df7678e36bc85e258fd3e082bf1d",
+    "scripts/browser/stage11-activities.mjs": "65a426e44670fb5165280d41853cc40348d7710fd2cb1763f724a726f995d07e"
+  },
+  "removed": [],
+  "unchanged": 194,
+  "qa": {
+    "new_cpu": "12/12",
+    "new_camera_mock": "3/3",
+    "previous_cpu_seed": "105/105 (stage09 uses Euler stub)",
+    "previous_mesh_mock": "12/12",
+    "isolated_shader": "20/20",
+    "full_build": "not run: missing vite/client",
+    "browser": "not run",
+    "hardware_fps": "not verified"
+  }
+}

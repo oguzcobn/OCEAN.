@@ -1,0 +1,59 @@
+{
+  "version": "2.12.0-rc.1",
+  "baseSha256": "31ba04197f760a3c08404ed4b6f7b75ae96800dc8f2cee7d84e42baa9741890b",
+  "unchanged": 209,
+  "changed": [
+    "package.json",
+    "src/App.tsx",
+    "src/engine/AudioSystem.ts",
+    "src/engine/OceanEngine.ts"
+  ],
+  "added": [
+    "STAGE12_GEMINI_NEON_PROMPT.txt",
+    "STAGE12_README_TR.md",
+    "qa-results/stage11-previous-qa-report.md",
+    "qa-results/stage12-water-shader-regression.json",
+    "qa-results/stage12-weather-shader-regression.json",
+    "scripts/browser/stage12-audio.mjs",
+    "scripts/stage12-audio-check.ts",
+    "scripts/stage12-check.ts",
+    "src/engine/AudioDynamics.ts",
+    "STAGE12_MANIFEST.json"
+  ],
+  "removed": [],
+  "tests": {
+    "newPure": {
+      "passed": 11,
+      "total": 11
+    },
+    "newMockAudio": {
+      "passed": 8,
+      "total": 8
+    },
+    "priorCpuWorld": 117,
+    "priorMockMesh": 12,
+    "priorMockIntegration": 10,
+    "priorMockCamera": 3,
+    "isolatedShaders": 20,
+    "syntaxFiles": 93,
+    "fullBuild": "not run: missing vite/client",
+    "browser": "not run",
+    "physicalAudio": "not verified",
+    "hardwareFPS": "not verified"
+  },
+  "files": {
+    "STAGE12_README_TR.md": "bfa1a796a07dc3adb6a2584aa41e3e8648279dd2cb5f3ffc3a154f9f5a350e47",
+    "STAGE12_GEMINI_NEON_PROMPT.txt": "4bb54072f86dfaea4b44fb2821ad147d2b017baa4dd1079d0b720e09eb93af36",
+    "package.json": "b74d6d428f78cd962e9cde2af0ecf0aea6625b4e59e678ae4e90c821965bdc8e",
+    "src/App.tsx": "bffb7733ac5856985fdeb9997f8a11e8396a59e6b339a4895fe48b2162948d16",
+    "scripts/stage12-audio-check.ts": "5d608d79ff19216176d5d175d21f7137d0805e0a4dba4930b2e3740adce6c2e9",
+    "scripts/stage12-check.ts": "c2f265b332beaaec23c8fd434179613555dc204ce3f4b7af419aab275ee0e20b",
+    "qa-results/stage11-previous-qa-report.md": "03f2ef89d9985d8bb5116ab9b6bad955e31a9da6f952b352e6fc5b3418d78a97",
+    "qa-results/stage12-weather-shader-regression.json": "65c2fe2697dc2e7ac93ee45c0c56ea42d1555af320c9a1815286ab5b6cba31e2",
+    "qa-results/stage12-water-shader-regression.json": "c45ed25957398eb791e8124018b8294558e03e7b7cd8370accf58cf64c097646",
+    "scripts/browser/stage12-audio.mjs": "e995e39927f10971ffddf36c2899de1add857077963523bce45c069b0a4a74eb",
+    "src/engine/OceanEngine.ts": "c95a0e24520d65f2915f13b0934122ba481f1791fb01cbeaa75a37687c674417",
+    "src/engine/AudioDynamics.ts": "27a25b7cf1f729a9e8308e94f074cd0109f1e3ccbf2a6867775d3bce2cc7695c",
+    "src/engine/AudioSystem.ts": "7d425be160973bdce629ebedc91cbd8245c8b69f2ec3c5c6c37d381bb61e187f"
+  }
+}

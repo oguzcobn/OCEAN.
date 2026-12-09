@@ -1,0 +1,11 @@
+import * as assert from 'node:assert/strict';
+import {HarborNavigation} from '../src/game/world/HarborNavigation';
+import type {StructurePlan} from '../src/game/world/structures/types';
+import {PATROL} from '../src/engine/PatrolVesselProfile';
+import {generateWorldLayout} from '../src/game/world/WorldLayout';import {TerrainField} from '../src/game/world/TerrainField';import {planStructures} from '../src/game/world/structures/StructurePlanner';
+const empty=():StructurePlan=>({pads:[],clearings:[],prims:[],rubble:[],warmLights:[],marks:[],berths:[],lighthouse:null,marinaName:null});
+const n=new HarborNavigation(empty(),()=>-10);assert.equal(n.blocked(0,0,0,'patrol_vessel'),false);assert.equal(new HarborNavigation(empty(),()=>-3.1).blocked(0,0,0,'patrol_vessel'),true);assert.equal(new HarborNavigation(empty(),()=>-3.1).blocked(0,0,0,'zodiac'),false);console.log('PASS patrol draft distinct from old boats');
+const tip=new HarborNavigation(empty(),(x,z)=>Math.abs(z-PATROL.navigation.half)<.1?-1:-10);assert.ok(tip.blocked(0,0,0,'patrol_vessel'));console.log('PASS bow-tip depth check');
+const plan=empty();plan.rubble.push({x:32.5,y:0,z:0,scale:.5,yaw:0});const ob=new HarborNavigation(plan,()=>-20);assert.ok(ob.blocked(28,0,0,'patrol_vessel'));assert.equal(ob.blocked(28,0,0,'zodiac'),false);console.log('PASS wide patrol vessel collision across grid cell boundary');
+let r=0;n.trafficAt=(x,z,radius)=>{r=Math.max(r,radius);return true;};assert.ok(n.blocked(0,0,0,'patrol_vessel'));assert.equal(r,PATROL.navigation.radius);console.log('PASS traffic collision receives actual patrol vessel width');
+for(const seed of [1,42,123456,987654321,2026]){const layout=generateWorldLayout(seed),field=new TerrainField(seed,layout.islands,layout.bays),p=planStructures(layout,field,seed);field.pads=p.pads;field.clearings=p.clearings;const nav=new HarborNavigation(p,(x,z)=>field.height(x,z));let clear=false;for(let x=-250;x<=250&&!clear;x+=20)for(let z=-250;z<=250;z+=20){if(-field.height(x,z)>=9&&['patrol_vessel','fishing_vessel','motor_yacht','sloop'].every(id=>!nav.blocked(x,z,0,id as 'patrol_vessel'|'fishing_vessel'|'motor_yacht'|'sloop'))){clear=true;break;}}assert.ok(clear,`seed ${seed} clear patrol vessel water`);}console.log('PASS five actual world seeds offer clear spawn water');console.log('5/5 Stage 13G navigation checks passed');

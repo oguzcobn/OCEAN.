@@ -1,0 +1,14 @@
+import * as assert from 'node:assert/strict';
+import * as THREE from 'three';
+import {BoatTraffic} from '../src/game/world/BoatTraffic';
+import {createHazeUniforms} from '../src/game/world/hazeMaterial';
+import {generateWorldLayout} from '../src/game/world/WorldLayout';
+import {TerrainField} from '../src/game/world/TerrainField';
+import {planStructures} from '../src/game/world/structures/StructurePlanner';
+import {HarborNavigation} from '../src/game/world/HarborNavigation';
+const layout=generateWorldLayout(42),field=new TerrainField(42,layout.islands,layout.bays),plan=planStructures(layout,field,42);field.pads=plan.pads;field.clearings=plan.clearings;const nav=new HarborNavigation(plan,(x,z)=>field.height(x,z));
+const ocean={getWaterHeight:()=>.2,getWaterNormal:(_x:number,_z:number,_time?:number,out?:THREE.Vector3)=>(out??new THREE.Vector3()).set(0,1,0)};
+const traffic=new BoatTraffic(layout,ocean,createHazeUniforms(),()=>null,(x,z,yaw)=>!nav.blocked(x,z,yaw,'cargo_ship'));
+const root=new THREE.Group();root.add(traffic.root);const geos=new Set(traffic.vessels.map(v=>v.mesh.geometry));assert.equal(traffic.vessels.length,5);assert.equal(geos.size,3);assert.ok(traffic.vessels.every(v=>v.mesh.position.y===.2));console.log('PASS real meshes and shared geometries');
+const stats=traffic.getStats();traffic.update(0);assert.deepEqual(traffic.getStats(),stats);traffic.update(.05);assert.notDeepEqual(traffic.getStats(),stats);console.log('PASS paused and moving traffic');
+let disposed=0,materials=0;for(const g of geos)g.addEventListener('dispose',()=>disposed++);const mat=traffic.vessels[0].mesh.material as THREE.Material;mat.addEventListener('dispose',()=>materials++);traffic.dispose();traffic.dispose();assert.equal(disposed,3);assert.equal(materials,1);assert.equal(root.children.length,0);assert.equal(traffic.root.children.length,0);assert.equal(traffic.getStats().count,0);assert.equal(traffic.occupies(0,0,100000),false);console.log('PASS idempotent cleanup, 3/3 Stage 09 real mesh tests');

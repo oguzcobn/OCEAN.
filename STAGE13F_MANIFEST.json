@@ -1,0 +1,82 @@
+{
+  "version": "2.13.10-rc.1",
+  "baseVersion": "2.13.9-rc.1",
+  "baseSha256": "8c9c0725d4a2ff1107318095e5a2b4577678d5ceab72af639ac123f28151cba8",
+  "vesselId": "mega_yacht",
+  "changedOriginalFiles": [
+    "package.json",
+    "scripts/browser/stage12-audio.mjs",
+    "scripts/stage13e-check.ts",
+    "src/App.tsx",
+    "src/components/UserInterface.tsx",
+    "src/engine/AudioDynamics.ts",
+    "src/engine/BuoyancyPhysics.ts",
+    "src/engine/MaritimeDynamics.ts",
+    "src/engine/OceanEngine.ts",
+    "src/engine/WaterMaterial.ts",
+    "src/engine/WindFieldController.ts",
+    "src/engine/types.ts",
+    "src/game/world/HarborNavigation.ts",
+    "src/game/world/TrafficDynamics.ts"
+  ],
+  "addedFiles": [
+    "STAGE13F_GEMINI_NEON_PROMPT.txt",
+    "STAGE13F_README_TR.md",
+    "qa-results/stage13f-local/integrator.json",
+    "qa-results/stage13f-local/stage03-shaders.json",
+    "qa-results/stage13f-local/stage07-shaders.json",
+    "qa-results/stage13f-local/summary.json",
+    "scripts/browser/stage13f-mega-yacht.mjs",
+    "scripts/stage13f-check.ts",
+    "scripts/stage13f-integrator-check.cjs",
+    "scripts/stage13f-mesh-check.ts",
+    "scripts/stage13f-navigation-check.ts",
+    "src/engine/MegaYachtProfile.ts",
+    "src/engine/MegaYachtSystem.ts",
+    "STAGE13F_MANIFEST.json"
+  ],
+  "unchangedOriginalFiles": 297,
+  "removedFiles": [],
+  "validation": {
+    "version": "2.13.10-rc.1",
+    "scope": "CPU and explicit math/scene mocks, isolated Mesa GLES shader checks, no browser/GPU/hardware audio certification",
+    "inputSha256": "8c9c0725d4a2ff1107318095e5a2b4577678d5ceab72af639ac123f28151cba8",
+    "pure": {
+      "passed": 11,
+      "total": 11
+    },
+    "navigation": {
+      "passed": 5,
+      "total": 5,
+      "scope": "actual world/terrain/obstacle data; minimal Euler mock"
+    },
+    "integrator": {
+      "passed": 25,
+      "total": 25,
+      "scope": "production methods with explicit math-only mock; synthetic water"
+    },
+    "mesh": {
+      "passed": 3,
+      "total": 3,
+      "scope": "mock Three.js scene graph, 194 mesh objects; approximate triangle count only"
+    },
+    "regression": {
+      "previousCPUAndNavigation": 195,
+      "previousIntegratorMathMock": 50,
+      "worldCheck": "pass",
+      "shaderChecks": 20
+    },
+    "syntax": {
+      "files": 120,
+      "errors": 0
+    },
+    "fullLint": {
+      "status": "blocked",
+      "reason": "TS2688: vite/client absent"
+    },
+    "browser": "not run",
+    "hardware": "not run"
+  },
+  "releaseStatus": "RC",
+  "sourceOnly": true
+}

@@ -1,0 +1,12 @@
+OCEAN. 2.2.0 — EXTREME PERFORMANCE ENGINE | STAGE 02
+
+ChatGPT tarafından hazırlanmış tam kaynak ZIP'ini kullan. Sıfırdan yazma; mevcut React/TypeScript/Vite mimarisini ve bun.lock dosyasını koru. Önce STAGE02_README_TR.md ve STAGE02_MANIFEST.json oku. Önceki 2.1 raporu tarihsel referanstır, 2.2 için test sonucu değildir.
+
+1) npm run qa:core çalıştır. Tüm eski testleri, 11 yeni CPU testini ve üretim derlemesini doğrula. Tip hatalarını yalnızca gerekli dosyalarda düzelt.
+2) npm run qa:browser ve npm run qa:performance yerel önizlemede çalıştır. İlk kare süresi, 120 gerçek kare aralığı, ortalama FPS, P95/P99, 1% low, render çözünürlüğü, draw calls, CPU simülasyon ve render gönderim süreleri kaydedilsin. Ölçülmeyen GPU süresi null; software GL / emülasyon fiziksel cihaz başarısı sayılmaz.
+3) Dinamik Ölçek açıldığında gerçek framebuffer boyutunun değiştiğini donanım GPU'da kontrol et. Kalite profili değişimleri, manuel ölçeğe geri dönüş, sekme gizleme/açma, WebGL bağlam kaybı/kurtarma ve mount/unmount sırasında tek döngüyü doğrula. Bekleyen RAF/timer/fence sızıntısı olmamalı. Ölçümlerde birikmiş eski örnekleri kullanma.
+4) 2.1.0 ile aynı seed, kamera, hava durumu, kalite ve mümkünse aynı dalga fazında görsel karşılaştırma yap. Deniz, kıyılar, tekne modelleri, görevler, kayıtlar, trafik ve ZEN korunmalı. FFT ve su shader'larını basitleştirme, simülasyon fiziğini değiştirme.
+5) Gerçek cihazda darboğaz bulunursa önce ölç ve yalnızca render döngüsü/tahsis/kaynak yönetimi tarafında kanıtlanabilir küçük düzeltmeler yap. Gereksiz yeni sistem veya bağımlılık ekleme. Hedef masaüstünde 60 FPS, mobilde 30 FPS; ölçülmemiş hedefi başarılı gösterme. Açılış süresini ağ dahil ayrıca ölç; 5 sn hedefi, garanti değil.
+6) Aşama 03'e geçme, Claude kullanma, canlı siteye yayın yapma.
+
+Çıktı: OCEAN. 2.2.1 — PERFORMANCE STABLE (yalnız doğrulamalar geçtiğinde; eksikse RC), tam React/TypeScript kaynak ZIP'i, çalışan önizleme, gerçek QA raporu ve qa-results/stage02-performance.json. Eski ve yeni sürümde aynı cihaz/ayar/seed karşılaştırması; gerçekleştirilemeyen testler açıkça belirtilsin.

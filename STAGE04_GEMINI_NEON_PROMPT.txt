@@ -1,0 +1,7 @@
+OCEAN. 2.4 — MARITIME PHYSICS ENGINE / STAGE 04
+ChatGPT'nin tam 2.4.0-rc.1 kaynak paketini kullan; yeniden yazma. STAGE04_README_TR.md ve manifesti incele. MaritimeDynamics.ts ve BuoyancyPhysics.ts değişikliklerini koru.
+1. bun install --frozen-lockfile; npm run qa:core; npm run qa:stage04:integration; npm run qa:shaders (ortam engelini açıkça bildir).
+2. Yerel Vite preview üzerinde qa:maritime (27 senaryo), qa:browser, qa:performance, qa:visual çalıştır. Üç teknenin gerçek sürüşünü sakin deniz, orta dalga, fırtına, ileri/geri, dönüş, fren, cruise, yanaşma, bağlanma/çözme ve mod değişimiyle doğrula.
+3. 2.3.1-rc.1 ve 2.4'ü aynı seed, hava, kamera, giriş ve zaman aralığında karşılaştır: hız, ivme, dönüş yarıçapı, pitch/roll/heave, durma süresi, frame time. 30/60/120 Hz simülasyon adımlarında sonlu değerler, dönüş işareti, kararlılık; fiziksel cihazda FPS ayrıca ölçülmeli. Yalnızca doğrulanmış hataları düzelt. Oyun katsayılarını gerçek gemi verisi gibi sunma.
+4. FFT, WaterMaterial, WaveCascades, mevcut kütleler ve örnek noktaları, dünya, NPC, görevler, kayıt, liman ve performans sistemleri korunacak. Yeni render geçişi, bağımlılık veya yeni mekanik ekleme. Claude kullanma; canlı BABA'ya dokunma. Aşama 05'e geçme.
+Çıktı: OCEAN. 2.4.1 RC veya doğrulandıysa STABLE, tam kaynak ZIP, gerçek QA raporu, stage04-maritime.json ve önce/sonra ölçümler. Çalıştırılmamış testleri başarılı gösterme.

@@ -1,0 +1,26 @@
+import * as assert from 'node:assert/strict';
+import {MEGAYACHT as p,MEGA_SECTIONS,MEGA_COM,megaYachtHalfBeam,megaYachtHullGeometry,megaYachtCells} from '../src/engine/MegaYachtProfile';
+import {yachtCellFactor} from '../src/engine/MotorYachtProfile';
+import {VESSEL_CATALOG} from '../src/engine/types';
+import {HELM_RESPONSE,HelmActuators} from '../src/engine/MaritimeDynamics';
+import {audioTargets} from '../src/engine/AudioDynamics';
+import {PLAYER_RADIUS} from '../src/game/world/TrafficDynamics';
+import {castFishing,advanceFishing,fishingEligibility,marineLog,type FishingContext} from '../src/game/MarineActivities';
+import {GameModeManager} from '../src/game/GameModeManager';
+import {SAVE_KEY} from '../src/game/SaveValidation';
+import type {SaveGame} from '../src/game/types';
+let n=0;function test(name:string,f:()=>void){f();n++;console.log('PASS',name);}
+const g=megaYachtHullGeometry(),c=megaYachtCells(),coord=(i:number)=>g.positions.filter((_,j)=>j%3===i);
+test('nine playable IDs; original order preserved',()=>assert.deepEqual(VESSEL_CATALOG.slice(0,9).map(v=>v.id),['zodiac','mahogany_launch','cargo_ship','motor_yacht','sloop','fishing_vessel','tugboat','superyacht','mega_yacht']));
+test('80m x 13.8m closed hull; finite coordinates',()=>{assert.equal(Math.max(...coord(2))-Math.min(...coord(2)),80);assert.equal(Math.max(...coord(0))-Math.min(...coord(0)),13.8);assert.ok(g.positions.every(Number.isFinite)&&g.indices.every(i=>i>=0&&i<g.positions.length/3));});
+test('closed consistently oriented, nondegenerate triangles',()=>{const edges=new Map<string,{n:number,w:number}>();let vol=0;for(let i=0;i<g.indices.length;i+=3){const tri=g.indices.slice(i,i+3),[A,B,C]=tri.map(j=>g.positions.slice(j*3,j*3+3));const u=B.map((x,j)=>x-A[j]),v=C.map((x,j)=>x-A[j]);assert.ok(Math.hypot(u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0])>1e-8);vol+=A[0]*(B[1]*C[2]-B[2]*C[1])+A[1]*(B[2]*C[0]-B[0]*C[2])+A[2]*(B[0]*C[1]-B[1]*C[0]);for(let k=0;k<3;k++){const a=tri[k],b=tri[(k+1)%3],key=[Math.min(a,b),Math.max(a,b)].join(':');const e=edges.get(key)??{n:0,w:0};e.n++;e.w+=a<b?1:-1;edges.set(key,e);}}assert.ok([...edges.values()].every(e=>e.n===2&&e.w===0)&&vol>0);});
+test('independent mega yacht hull stations and interpolation',()=>{for(const [z,w] of MEGA_SECTIONS)assert.ok(Math.abs(megaYachtHalfBeam(z)-w)<1e-9);assert.equal(megaYachtHalfBeam(41),0);assert.equal(megaYachtHalfBeam(NaN),0);});
+test('24 buoyancy cells inside hull, bow first',()=>{assert.equal(c.length,24);assert.equal(c[0].z,Math.max(...c.map(v=>v.z)));assert.ok(c.every(v=>v.volume>0&&Math.abs(v.x)<megaYachtHalfBeam(v.z)*.94));});
+const displacement=(y:number)=>c.reduce((sum,v)=>sum+v.volume*yachtCellFactor(-v.y-y,v.radius),0)*1025;
+test('design static displacement 1650000kg and restoring force',()=>{assert.ok(Math.abs(displacement(.09)-p.mass)<1e-6&&displacement(-.1)>p.mass&&displacement(.3)<p.mass);});
+test('balanced static pitch and roll moments',()=>{assert.ok(Math.abs(c.reduce((a,v)=>a+v.volume*(v.z-MEGA_COM[2]),0))<1e-8);assert.ok(Math.abs(c.reduce((a,v)=>a+v.volume*(v.x-MEGA_COM[0]),0))<1e-8);});
+test('navigation footprint and future fuel/hold metadata',()=>{assert.equal(p.navigation.half,PLAYER_RADIUS.mega_yacht);assert.ok(p.navigation.radius>=p.beam/2&&p.navigation.draft>p.draft&&p.navigation.half>p.length/2&&p.fuelCapacityLiters===160000);});
+test('30/60/120Hz helm response and brake',()=>{for(const hz of [30,60,120]){const h=new HelmActuators();for(let i=0;i<hz;i++)h.advance('mega_yacht',1,.5,1/hz,false);assert.ok(Math.abs(h.throttle-(1-Math.exp(-1/HELM_RESPONSE.mega_yacht.throttleTau)))<1e-9);h.advance('mega_yacht',1,1,0,true);assert.equal(h.throttle,0);}});
+test('distinct audio profile',()=>{const f={windSpeed:10,waveHeight:1,period:5,foam:.5,rain:0,altitude:2,underwater:false,throttle:.8,boatDistance:5,vessel:'mega_yacht' as const,boatPan:0,harborDistance:300,harborPan:0,boatActive:true,phase:0};assert.ok(audioTargets(f).motor>0);for(const vessel of ['zodiac','mahogany_launch','cargo_ship','motor_yacht','sloop','fishing_vessel','tugboat','superyacht'] as const)assert.notEqual(audioTargets(f).motorHz,audioTargets({...f,vessel}).motorHz);});
+test('recreational fishing remains restricted',()=>{const ctx:FishingContext={seed:42,x:10,z:30,depth:12,speedKnots:0,throttle:0,vessel:'mega_yacht',visible:true,underwater:false,cruise:false,simulationSpeed:1};assert.ok(fishingEligibility(ctx));assert.equal(fishingEligibility({...ctx,vessel:'fishing_vessel'}),undefined);});
+console.log(`${n}/11 Stage 13F pure checks passed`);

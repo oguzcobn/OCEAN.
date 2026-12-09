@@ -1,0 +1,309 @@
+{
+  "version": "2.13.15-rc.1",
+  "scope": "Real local browser, synthetic gauge input for visual verification; not hardware FPS certification",
+  "startedAt": "2026-12-09T10:58:48.483Z",
+  "results": [
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "id": "zodiac",
+      "ok": true,
+      "before": {
+        "id": "zodiac",
+        "instances": 36,
+        "batches": 7,
+        "triangles": 720,
+        "gauges": 2,
+        "readings": [
+          0.000274799208492661,
+          0
+        ],
+        "disposed": false
+      },
+      "after": {
+        "id": "zodiac",
+        "instances": 36,
+        "batches": 7,
+        "triangles": 720,
+        "gauges": 2,
+        "readings": [
+          0.646697696590608,
+          0.5988417275182634
+        ],
+        "disposed": false
+      },
+      "active": [
+        "zodiac"
+      ],
+      "world": {
+        "chunks": 90,
+        "loaded": 65,
+        "extensionChunks": 25,
+        "extensionLoaded": 0,
+        "lodCounts": [
+          0,
+          6,
+          50,
+          9
+        ],
+        "vegChunks": 0,
+        "vegInstances": 0,
+        "triangles": 108876,
+        "pendingJobs": 0,
+        "initialCoverage": true
+      }
+    },
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "id": "mahogany_launch",
+      "ok": true,
+      "before": {
+        "id": "mahogany_launch",
+        "instances": 41,
+        "batches": 5,
+        "triangles": 636,
+        "gauges": 2,
+        "readings": [
+          0,
+          0
+        ],
+        "disposed": false
+      },
+      "after": {
+        "id": "mahogany_launch",
+        "instances": 41,
+        "batches": 5,
+        "triangles": 636,
+        "gauges": 2,
+        "readings": [
+          0.48502287457750465,
+          0.5988417275182634
+        ],
+        "disposed": false
+      },
+      "active": [
+        "mahogany_launch"
+      ],
+      "world": {
+        "chunks": 90,
+        "loaded": 65,
+        "extensionChunks": 25,
+        "extensionLoaded": 0,
+        "lodCounts": [
+          0,
+          6,
+          50,
+          9
+        ],
+        "vegChunks": 1,
+        "vegInstances": 113,
+        "triangles": 108876,
+        "pendingJobs": 0,
+        "initialCoverage": true
+      }
+    },
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "id": "cargo_ship",
+      "ok": true,
+      "before": {
+        "id": "cargo_ship",
+        "instances": 56,
+        "batches": 2,
+        "triangles": 672,
+        "gauges": 0,
+        "readings": [],
+        "disposed": false
+      },
+      "after": {
+        "id": "cargo_ship",
+        "instances": 56,
+        "batches": 2,
+        "triangles": 672,
+        "gauges": 0,
+        "readings": [],
+        "disposed": false
+      },
+      "active": [
+        "cargo_ship"
+      ],
+      "world": {
+        "chunks": 90,
+        "loaded": 65,
+        "extensionChunks": 25,
+        "extensionLoaded": 0,
+        "lodCounts": [
+          0,
+          6,
+          50,
+          9
+        ],
+        "vegChunks": 1,
+        "vegInstances": 113,
+        "triangles": 108876,
+        "pendingJobs": 0,
+        "initialCoverage": true
+      }
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "id": "zodiac",
+      "ok": true,
+      "before": {
+        "id": "zodiac",
+        "instances": 36,
+        "batches": 7,
+        "triangles": 720,
+        "gauges": 2,
+        "readings": [
+          0.000274799208492661,
+          0
+        ],
+        "disposed": false
+      },
+      "after": {
+        "id": "zodiac",
+        "instances": 36,
+        "batches": 7,
+        "triangles": 720,
+        "gauges": 2,
+        "readings": [
+          0.646697696590608,
+          0.5988417275182634
+        ],
+        "disposed": false
+      },
+      "active": [
+        "zodiac"
+      ],
+      "world": {
+        "chunks": 90,
+        "loaded": 65,
+        "extensionChunks": 25,
+        "extensionLoaded": 0,
+        "lodCounts": [
+          0,
+          6,
+          50,
+          9
+        ],
+        "vegChunks": 0,
+        "vegInstances": 0,
+        "triangles": 108876,
+        "pendingJobs": 0,
+        "initialCoverage": true
+      }
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "id": "mahogany_launch",
+      "ok": true,
+      "before": {
+        "id": "mahogany_launch",
+        "instances": 41,
+        "batches": 5,
+        "triangles": 636,
+        "gauges": 2,
+        "readings": [
+          0,
+          0
+        ],
+        "disposed": false
+      },
+      "after": {
+        "id": "mahogany_launch",
+        "instances": 41,
+        "batches": 5,
+        "triangles": 636,
+        "gauges": 2,
+        "readings": [
+          0.48502287457750465,
+          0.5988417275182634
+        ],
+        "disposed": false
+      },
+      "active": [
+        "mahogany_launch"
+      ],
+      "world": {
+        "chunks": 90,
+        "loaded": 65,
+        "extensionChunks": 25,
+        "extensionLoaded": 0,
+        "lodCounts": [
+          0,
+          6,
+          50,
+          9
+        ],
+        "vegChunks": 1,
+        "vegInstances": 113,
+        "triangles": 108876,
+        "pendingJobs": 0,
+        "initialCoverage": true
+      }
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "id": "cargo_ship",
+      "ok": true,
+      "before": {
+        "id": "cargo_ship",
+        "instances": 56,
+        "batches": 2,
+        "triangles": 672,
+        "gauges": 0,
+        "readings": [],
+        "disposed": false
+      },
+      "after": {
+        "id": "cargo_ship",
+        "instances": 56,
+        "batches": 2,
+        "triangles": 672,
+        "gauges": 0,
+        "readings": [],
+        "disposed": false
+      },
+      "active": [
+        "cargo_ship"
+      ],
+      "world": {
+        "chunks": 90,
+        "loaded": 65,
+        "extensionChunks": 25,
+        "extensionLoaded": 0,
+        "lodCounts": [
+          0,
+          6,
+          50,
+          9
+        ],
+        "vegChunks": 1,
+        "vegInstances": 113,
+        "triangles": 108876,
+        "pendingJobs": 0,
+        "initialCoverage": true
+      }
+    }
+  ],
+  "errors": [],
+  "finishedAt": "2026-12-09T10:59:09.423Z"
+}

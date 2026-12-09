@@ -1,0 +1,44 @@
+{
+  "version": "2.14.0-rc.1",
+  "scope": "Real browser UI and storage; debug placement and bounded telemetry; no long sea trial or hardware FPS certification",
+  "results": [
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "checks": [
+        "legacy opt-in and XP preserved",
+        "ownership and visibility guards",
+        "UI purchase and select",
+        "loaded contract and selected vessel survive menu",
+        "delivery credits/XP awarded once",
+        "live fuel burn and pause",
+        "port refuel and repair transactions",
+        "ZEN free fleet and separate career slot",
+        "reload persistence"
+      ],
+      "ok": true
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "checks": [
+        "legacy opt-in and XP preserved",
+        "ownership and visibility guards",
+        "UI purchase and select",
+        "loaded contract and selected vessel survive menu",
+        "delivery credits/XP awarded once",
+        "live fuel burn and pause",
+        "port refuel and repair transactions",
+        "ZEN free fleet and separate career slot",
+        "reload persistence"
+      ],
+      "ok": true
+    }
+  ],
+  "errors": [],
+  "finishedAt": "2026-12-09T12:09:44.006Z"
+}

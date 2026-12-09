@@ -1,0 +1,519 @@
+{
+  "version": "2.14.0-rc.1",
+  "scope": "Real browser Web Audio graph and synthetic debug controls; no physical speaker/headphone or GPU certification",
+  "startedAt": "2026-12-09T12:10:03.578Z",
+  "results": [
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "ok": true,
+      "checks": [
+        {
+          "name": "no autoplay graph",
+          "ok": true
+        },
+        {
+          "name": "explicit gesture starts actual context",
+          "ok": true
+        },
+        {
+          "name": "actual master signal and mute RMS",
+          "ok": true,
+          "audibleRms": 0.02142348408163174,
+          "mutedRms": 0
+        },
+        {
+          "name": "simulation pause and recovery",
+          "ok": true
+        },
+        {
+          "name": "debug vessel, harbor and underwater targets",
+          "ok": true,
+          "targets": {
+            "motors": [
+              {
+                "wave": 0.4038555813141525,
+                "waveHz": 612.3265472436897,
+                "foam": 0.20097307054849348,
+                "wind": 0.21620324522178735,
+                "windHz": 785.7426260726959,
+                "rain": 0.272,
+                "under": 0,
+                "underHz": 191.92779065707626,
+                "motor": 0.05159999999999999,
+                "motorHz": 87.6,
+                "motorFilter": 248,
+                "motorPan": -0.6,
+                "harbor": 0.09390532544378698,
+                "harborPan": 0.7,
+                "busHz": 18000
+              },
+              {
+                "wave": 0.4049124007918998,
+                "waveHz": 614.4401861991842,
+                "foam": 0.2021580293879176,
+                "wind": 0.21620324522178735,
+                "windHz": 786.3534942686231,
+                "rain": 0.272,
+                "under": 0,
+                "underHz": 192.4562003959499,
+                "motor": 0.0572,
+                "motorHz": 76.6,
+                "motorFilter": 221,
+                "motorPan": -0.6,
+                "harbor": 0.09390532544378698,
+                "harborPan": 0.7,
+                "busHz": 18000
+              },
+              {
+                "wave": 0.40915747259778856,
+                "waveHz": 622.9303298109617,
+                "foam": 0.2069178161502704,
+                "wind": 0.21620324522178735,
+                "windHz": 788.8635212369671,
+                "rain": 0.272,
+                "under": 0,
+                "underHz": 194.57873629889428,
+                "motor": 0.0668,
+                "motorHz": 41.400000000000006,
+                "motorFilter": 150,
+                "motorPan": -0.6,
+                "harbor": 0.09390532544378698,
+                "harborPan": 0.7,
+                "busHz": 18000
+              },
+              {
+                "wave": 0.41320245630577945,
+                "waveHz": 631.0202972269435,
+                "foam": 0.21145325413285515,
+                "wind": 0.21620324522178735,
+                "windHz": 791.3562329956618,
+                "rain": 0.272,
+                "under": 0,
+                "underHz": 196.60122815288972,
+                "motor": 0.06119999999999999,
+                "motorHz": 63.400000000000006,
+                "motorFilter": 198.4,
+                "motorPan": -0.6,
+                "harbor": 0.09390532544378698,
+                "harborPan": 0.7,
+                "busHz": 18000
+              },
+              {
+                "wave": 0.41702668272957244,
+                "waveHz": 638.6687500745295,
+                "foam": 0.21574116801053309,
+                "wind": 0.21620324522178735,
+                "windHz": 793.8295908412287,
+                "rain": 0.272,
+                "under": 0,
+                "underHz": 198.5133413647862,
+                "motor": 0.038,
+                "motorHz": 60.2,
+                "motorFilter": 168,
+                "motorPan": -0.6,
+                "harbor": 0.09390532544378698,
+                "harborPan": 0.7,
+                "busHz": 18000
+              },
+              {
+                "wave": 0.42061061071545397,
+                "waveHz": 645.8366060462926,
+                "foam": 0.21975964726470273,
+                "wind": 0.21620324522178735,
+                "windHz": 796.2815718990911,
+                "rain": 0.272,
+                "under": 0,
+                "underHz": 200.30530535772698,
+                "motor": 0.0556,
+                "motorHz": 56.2,
+                "motorFilter": 170,
+                "motorPan": -0.6,
+                "harbor": 0.09390532544378698,
+                "harborPan": 0.7,
+                "busHz": 18000
+              },
+              {
+                "wave": 0.4214411645730677,
+                "waveHz": 647.4977137615199,
+                "foam": 0.22069090577755207,
+                "wind": 0.21620324522178735,
+                "windHz": 796.8725461349169,
+                "rain": 0.272,
+                "under": 0,
+                "underHz": 200.72058228653384,
+                "motor": 0.066,
+                "motorHz": 50,
+                "motorFilter": 176.4,
+                "motorPan": -0.6,
+                "harbor": 0.09390532544378698,
+                "harborPan": 0.7,
+                "busHz": 18000
+              },
+              {
+                "wave": 0.42470117603360036,
+                "waveHz": 654.0177366825853,
+                "foam": 0.22434619362767433,
+                "wind": 0.21620324522178735,
+                "windHz": 799.2951767190892,
+                "rain": 0.272,
+                "under": 0,
+                "underHz": 202.35058801680017,
+                "motor": 0.0644,
+                "motorHz": 52.6,
+                "motorFilter": 176.8,
+                "motorPan": -0.6,
+                "harbor": 0.09390532544378698,
+                "harborPan": 0.7,
+                "busHz": 18000
+              },
+              {
+                "wave": 0.42768167368644255,
+                "waveHz": 659.9787319882696,
+                "foam": 0.22768807662092366,
+                "wind": 0.21620324522178735,
+                "windHz": 801.6919604002692,
+                "rain": 0.272,
+                "under": 0,
+                "underHz": 203.84083684322127,
+                "motor": 0.07,
+                "motorHz": 39,
+                "motorFilter": 140.8,
+                "motorPan": -0.6,
+                "harbor": 0.09390532544378698,
+                "harborPan": 0.7,
+                "busHz": 18000
+              },
+              {
+                "wave": 0.43036742768996816,
+                "waveHz": 665.3502399953209,
+                "foam": 0.23069947829737675,
+                "wind": 0.21620324522178735,
+                "windHz": 804.0609369312637,
+                "rain": 0.272,
+                "under": 0,
+                "underHz": 205.18371384498408,
+                "motor": 0.0684,
+                "motorHz": 70.4,
+                "motorFilter": 208,
+                "motorPan": -0.6,
+                "harbor": 0.09390532544378698,
+                "harborPan": 0.7,
+                "busHz": 18000
+              },
+              {
+                "wave": 0.4327447142930171,
+                "waveHz": 670.1048132014189,
+                "foam": 0.23336501090104542,
+                "wind": 0.21620324522178735,
+                "windHz": 806.4001688073944,
+                "rain": 0.272,
+                "under": 0,
+                "underHz": 206.37235714650856,
+                "motor": 0.07239999999999999,
+                "motorHz": 30.200000000000003,
+                "motorFilter": 121,
+                "motorPan": -0.6,
+                "harbor": 0.09390532544378698,
+                "harborPan": 0.7,
+                "busHz": 18000
+              }
+            ],
+            "under": {
+              "wave": 0,
+              "waveHz": 674.2181565372955,
+              "foam": 0,
+              "wind": 0,
+              "windHz": 808.7077428511163,
+              "rain": 0,
+              "under": 0.5,
+              "underHz": 207.40069298047771,
+              "motor": 0.0144,
+              "motorHz": 87.6,
+              "motorFilter": 95,
+              "motorPan": 0,
+              "harbor": 0,
+              "harborPan": 0,
+              "busHz": 850
+            }
+          }
+        },
+        {
+          "name": "splash voice bound",
+          "ok": true
+        },
+        {
+          "name": "UI mute and unmute",
+          "ok": true
+        },
+        {
+          "name": "render block gate",
+          "ok": true
+        },
+        {
+          "name": "idempotent graph disposal",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "ok": true,
+      "checks": [
+        {
+          "name": "no autoplay graph",
+          "ok": true
+        },
+        {
+          "name": "explicit gesture starts actual context",
+          "ok": true
+        },
+        {
+          "name": "actual master signal and mute RMS",
+          "ok": true,
+          "audibleRms": 0.02044654006703179,
+          "mutedRms": 0
+        },
+        {
+          "name": "simulation pause and recovery",
+          "ok": true
+        },
+        {
+          "name": "debug vessel, harbor and underwater targets",
+          "ok": true,
+          "targets": {
+            "motors": [
+              {
+                "wave": 0.41332168691315996,
+                "waveHz": 631.2587584417045,
+                "foam": 0.21158694145138057,
+                "wind": 0.21620324522178735,
+                "windHz": 791.431477836583,
+                "rain": 0.272,
+                "under": 0,
+                "underHz": 196.66084345657998,
+                "motor": 0.05159999999999999,
+                "motorHz": 87.6,
+                "motorFilter": 248,
+                "motorPan": -0.6,
+                "harbor": 0.09390532544378698,
+                "harborPan": 0.7,
+                "busHz": 18000
+              },
+              {
+                "wave": 0.4171389127184085,
+                "waveHz": 638.8932100522015,
+                "foam": 0.2158670058855155,
+                "wind": 0.21620324522178735,
+                "windHz": 793.9042175374212,
+                "rain": 0.272,
+                "under": 0,
+                "underHz": 198.56945635920425,
+                "motor": 0.0572,
+                "motorHz": 76.6,
+                "motorFilter": 221,
+                "motorPan": -0.6,
+                "harbor": 0.09390532544378698,
+                "harborPan": 0.7,
+                "busHz": 18000
+              },
+              {
+                "wave": 0.4207152666093821,
+                "waveHz": 646.0459178341487,
+                "foam": 0.2198769926857696,
+                "wind": 0.21620324522178735,
+                "windHz": 796.3555194159389,
+                "rain": 0.272,
+                "under": 0,
+                "underHz": 200.35763330469103,
+                "motor": 0.0668,
+                "motorHz": 41.400000000000006,
+                "motorFilter": 150,
+                "motorPan": -0.6,
+                "harbor": 0.09390532544378698,
+                "harborPan": 0.7,
+                "busHz": 18000
+              },
+              {
+                "wave": 0.42403247401931254,
+                "waveHz": 652.6803326540097,
+                "foam": 0.22359641149415416,
+                "wind": 0.21620324522178735,
+                "windHz": 798.7833786363789,
+                "rain": 0.272,
+                "under": 0,
+                "underHz": 202.01623700965627,
+                "motor": 0.06119999999999999,
+                "motorHz": 63.400000000000006,
+                "motorFilter": 198.4,
+                "motorPan": -0.6,
+                "harbor": 0.09390532544378698,
+                "harborPan": 0.7,
+                "busHz": 18000
+              },
+              {
+                "wave": 0.42707358457635647,
+                "waveHz": 658.7625537680975,
+                "foam": 0.22700625670623964,
+                "wind": 0.21620324522178735,
+                "windHz": 801.1858095359299,
+                "rain": 0.272,
+                "under": 0,
+                "underHz": 203.53679228817822,
+                "motor": 0.038,
+                "motorHz": 60.2,
+                "motorFilter": 168,
+                "motorPan": -0.6,
+                "harbor": 0.09390532544378698,
+                "harborPan": 0.7,
+                "busHz": 18000
+              },
+              {
+                "wave": 0.42982305871714344,
+                "waveHz": 664.2615020496714,
+                "foam": 0.23008910458659704,
+                "wind": 0.21620324522178735,
+                "windHz": 803.5608472487329,
+                "rain": 0.272,
+                "under": 0,
+                "underHz": 204.91152935857173,
+                "motor": 0.0556,
+                "motorHz": 56.2,
+                "motorFilter": 170,
+                "motorPan": -0.6,
+                "harbor": 0.09390532544378698,
+                "harborPan": 0.7,
+                "busHz": 18000
+              },
+              {
+                "wave": 0.4322668470913311,
+                "waveHz": 669.1490787980467,
+                "foam": 0.23282920230115495,
+                "wind": 0.21620324522178735,
+                "windHz": 805.9065493128765,
+                "rain": 0.272,
+                "under": 0,
+                "underHz": 206.13342354566555,
+                "motor": 0.066,
+                "motorHz": 50,
+                "motorFilter": 176.4,
+                "motorPan": -0.6,
+                "harbor": 0.09390532544378698,
+                "harborPan": 0.7,
+                "busHz": 18000
+              },
+              {
+                "wave": 0.4343924623514218,
+                "waveHz": 673.4003093182282,
+                "foam": 0.23521254841153164,
+                "wind": 0.21620324522178735,
+                "windHz": 808.2209972590707,
+                "rain": 0.272,
+                "under": 0,
+                "underHz": 207.1962311757109,
+                "motor": 0.0644,
+                "motorHz": 52.6,
+                "motorFilter": 176.8,
+                "motorPan": -0.6,
+                "harbor": 0.09390532544378698,
+                "harborPan": 0.7,
+                "busHz": 18000
+              },
+              {
+                "wave": 0.4361890429610078,
+                "waveHz": 676.9934705374003,
+                "foam": 0.23722696442003,
+                "wind": 0.21620324522178735,
+                "windHz": 810.5022981796974,
+                "rain": 0.272,
+                "under": 0,
+                "underHz": 208.09452148050391,
+                "motor": 0.07,
+                "motorHz": 39,
+                "motorFilter": 140.8,
+                "motorPan": -0.6,
+                "harbor": 0.09390532544378698,
+                "harborPan": 0.7,
+                "busHz": 18000
+              },
+              {
+                "wave": 0.43764740869539537,
+                "waveHz": 679.9102020061753,
+                "foam": 0.23886215699971203,
+                "wind": 0.21620324522178735,
+                "windHz": 812.7485862769536,
+                "rain": 0.272,
+                "under": 0,
+                "underHz": 208.82370434769769,
+                "motor": 0.0684,
+                "motorHz": 70.4,
+                "motorFilter": 208,
+                "motorPan": -0.6,
+                "harbor": 0.09390532544378698,
+                "harborPan": 0.7,
+                "busHz": 18000
+              },
+              {
+                "wave": 0.4387601075510082,
+                "waveHz": 682.135599717401,
+                "foam": 0.2401097705915679,
+                "wind": 0.21620324522178735,
+                "windHz": 814.9580243888242,
+                "rain": 0.272,
+                "under": 0,
+                "underHz": 209.3800537755041,
+                "motor": 0.07239999999999999,
+                "motorHz": 30.200000000000003,
+                "motorFilter": 121,
+                "motorPan": -0.6,
+                "harbor": 0.09390532544378698,
+                "harborPan": 0.7,
+                "busHz": 18000
+              }
+            ],
+            "under": {
+              "wave": 0,
+              "waveHz": 683.6582922631296,
+              "foam": 0,
+              "wind": 0,
+              "windHz": 817.1288054916338,
+              "rain": 0,
+              "under": 0.5,
+              "underHz": 209.76072691193627,
+              "motor": 0.0144,
+              "motorHz": 87.6,
+              "motorFilter": 95,
+              "motorPan": 0,
+              "harbor": 0,
+              "harborPan": 0,
+              "busHz": 850
+            }
+          }
+        },
+        {
+          "name": "splash voice bound",
+          "ok": true
+        },
+        {
+          "name": "UI mute and unmute",
+          "ok": true
+        },
+        {
+          "name": "render block gate",
+          "ok": true
+        },
+        {
+          "name": "idempotent graph disposal",
+          "ok": true
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "finishedAt": "2026-12-09T12:10:22.546Z"
+}

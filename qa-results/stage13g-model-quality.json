@@ -1,0 +1,79 @@
+{
+  "version": "2.13.13-rc.1",
+  "vesselId": "patrol_vessel",
+  "vesselDisplayName": "OFFSHORE PATROL 50",
+  "dimensions": {
+    "lengthMeters": 50,
+    "beamMeters": 9,
+    "draftMeters": 2.6,
+    "massKg": 320000,
+    "propulsion": "Triple shaft, 3 skewed 4-blade bronze propellers, 3 hydrofoil rudders (common throttle/helm)",
+    "targetTopSpeedKnots": 30,
+    "measuredNaturalEquilibriumKnots": 29.81,
+    "measuredNaturalEquilibriumMs": 15.334
+  },
+  "referenceDesignPrinciplesAdopted": [
+    "High-freeboard forward sheer with vertical wave-piercing bow stem and downward-sloping bow forefoot keel",
+    "Smooth S-curve bulwark transition from elevated forecastle down to a low-freeboard aft working deck",
+    "Compact forward-placed superstructure with reverse-raked 360-degree panoramic wheelhouse glazing and overhanging brow visor",
+    "Elevated swept radar/communications mast gantry above the wheelhouse roof",
+    "Submerged flat-run high-speed transom geometry providing clean clearance for triple shafts and rudders"
+  ],
+  "originalizationsAndIPCompliance": {
+    "brandAndLogosRemoved": true,
+    "referenceImagesExcludedFromSourcePackage": true,
+    "referencePhotosUsedAsTextures": false,
+    "thirdPartyCadCopied": false,
+    "originalColorPalette": "Naval anthracite (#28323c), crisp maritime white (#e6ebef), high-visibility rescue orange (#e85a1b), dark antifouling (#1b1f25)",
+    "originalDesignChanges": [
+      "Replaced bare wooden cargo deck with non-slip dark steel/composite patrol working deck featuring procedural diamond-grit and salt-wear canvas texture",
+      "Added original sculpted rescue RIB (anthracite rigid V-hull, orange inflatable sponson collar, helm console, windscreen, outboard) on port-aft cradle",
+      "Added original articulated hydraulic slewing davit crane with hydraulic luffing ram, knuckle jib and hoist wire on starboard-aft deck",
+      "Added diagonal orange-and-white maritime patrol chevron stripes and crisp white waterline boot-top band",
+      "Added recessed chamfered forward hull portholes with stainless frames, twin louvered exhaust stacks with orange caps, twin foredeck liferafts, anchor flukes, companionway stairs, watertight bulkhead doors, and bridge/aft LED floodlights"
+    ],
+    "scopeClarifications": [
+      "No walkable interior (recessed dark interior bridge cabin + 2 animated helm gauges provide visual glazing depth)",
+      "Triple shafts share unified throttle/helm physics; no independent 3-engine throttles",
+      "Rescue RIB and davit crane are visual deck equipment; no active rescue operation gameplay",
+      "44,000 L fuel capacity is metadata only; no active fuel consumption or economy system"
+    ]
+  },
+  "meshAndMaterialStatistics": {
+    "previous_2_13_12_meshes": 138,
+    "previous_2_13_12_triangles": 4364,
+    "upgraded_2_13_13_meshes": 102,
+    "upgraded_2_13_13_triangles": 7362,
+    "meshDrawCallReductionPct": -26.1,
+    "materialsCount": 19,
+    "proceduralCanvasTexturesInBrowser": 2,
+    "hullStations": 19,
+    "hullRingPointsPerStation": 11,
+    "closedManifoldVerified": true,
+    "propellers": 3,
+    "rudders": 3,
+    "gauges": 2
+  },
+  "performanceOptimizations": [
+    "Merged hundreds of static architectural primitives (railings, stanchions, stairs, window frames, mullions, louvers, bollards, fenders, crane arms, mast structure) into 6 shared-material BufferGeometries, cutting model mesh count from 138 down to 102 (-26.1%)",
+    "Shared PBR MeshStandardMaterial instances across hull, superstructure, glass, steel, rubber, and bronze parts",
+    "Lightweight 256x256 procedural CanvasTextures for non-slip working deck grit/seams and hull salt-spray roughness variation (zero external image downloads, idempotent disposal)",
+    "Preserved mobile performance: patrol_vessel-active mobile drawCalls = 136 (below 207 standard scene) and jsHeapMB = 26.32 MB"
+  ],
+  "visualQaScreenshotsVerified": [
+    "01-side-profile.png",
+    "02-front-view.png",
+    "03-rear-view.png",
+    "04-top-down.png",
+    "05-front-cinematic.png",
+    "06-rear-cinematic.png",
+    "07-bridge-closeup.png",
+    "08-workdeck-closeup.png",
+    "09-underwater-props-rudders.png",
+    "10-full-speed-underway.png",
+    "11-stormy-sea.png",
+    "12-sunset.png",
+    "13-night-navigation.png",
+    "14-mobile-view.png"
+  ]
+}

@@ -1,0 +1,8 @@
+OCEAN. 2.5 — PROCEDURAL OPEN WORLD / STAGE 05
+ChatGPT tarafından hazırlanan tam React/TypeScript kaynak ZIP'ini kullan. STAGE05_README_TR.md ve STAGE05_MANIFEST.json'u incele. Oyunu sıfırdan oluşturma.
+1. Mevcut bun.lock ile bağımlılıkları kur; qa:core, qa:stage04:integration, qa:shaders, qa:maritime, qa:browser, qa:world:browser, qa:visual, qa:performance çalıştır. Atlanan/başarısız testleri dürüstçe ayır.
+2. 27 seed testinde eski adalar, POI, yapı planı, kariyer, görev ve save anahtarı değişmemeli. Yeni bölgeler: Sedir Adası, Kızıl Burun, İnci Adası. Her birinin koyu ve günlük kaydı çalışmalı. Yeni koyların su yaklaşımı, gerçek tekne sürüşü, kıyı çarpışması, sığ su, LOD/bitki geçişleri, kamera, kıyı köpüğü ve gece görünümünü kontrol et.
+3. Seed 42'de 14→17 ada, 5→8 koy, 12→18 POI, başlangıçta yeni chunk yükü 0. Yeni chunk yükleme/boşaltma, menüye dönüş ve yeniden giriş; kayıtlar korunmalı. Uzaktan belirme, zemin dikişi, görünürlük sorunlarını test et; yalnız doğrulanmış sorunları düzelt. Her yeni koy için 1280×720 ve 390×844 ekran görüntüsü al.
+4. 2.4.1 RC1 ile aynı seed/kamera/hava/kalitede açılış, frame time, FPS, draw call, bellek ve streaming yükü karşılaştır. Yazılım SwiftShader'ı donanım performansı olarak raporlama. FFT, fizik, su shader'ları ve mevcut dünya/görev/kayıt sistemini koru. Yeni doku, render geçişi veya bağımlılık ekleme; gerçek mağara ya da yeni mekanik ekleme.
+5. Claude kullanma. Canlı BABA. sitesini değiştirme. Aşama 06'ya geçme.
+Çıktı: OCEAN. 2.5.1 (kritik kapılar eksikse RC), tam kaynak ZIP, QA raporu, qa-results/stage05-world.json, yeni bölge ekran görüntüleri ve performans raporu.

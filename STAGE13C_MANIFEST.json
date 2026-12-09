@@ -1,0 +1,62 @@
+{
+  "version": "2.13.4-rc.1",
+  "stage": "13C",
+  "baseArchive": "OCEAN_2.13.3-rc.1_STAGE13B_SOURCE.zip",
+  "baseSHA256": "1a7c27407559377df33f15be850ba505738c0d884a195d94d8c01fceaf37d422",
+  "changed": {
+    "package.json": "9de1298c42dbc3f074e83fdc97b5911836d84c3a10b5a43934d0bded9035ed59",
+    "scripts/stage13b-check.ts": "2f046a98c0a452e6ae2d52f12174432035bb81ba4b2487e18cfe8e3a7663e6dc",
+    "src/App.tsx": "de9c59020ea446663557920ea25ffb5d295b5c83e2831a83e00a89f82affab7e",
+    "src/components/UserInterface.tsx": "06c78f49d8339e84d4a3aa6cff74a66322ea037717d4a8df52eaa2f53d0a451b",
+    "src/engine/AudioDynamics.ts": "51c4488609d88cb661b83e17c5c2cc453014a890828edca4d7625558de9cdf78",
+    "src/engine/BuoyancyPhysics.ts": "e6fd9e5e4f36dc4b9432936e0c5ec877ea51daa1a554101c0e867406ba2b3dd3",
+    "src/engine/MaritimeDynamics.ts": "0b38de23153158af7fb2b511412d7b2beb43a9eeb8fa1e7cf7c8be003aafe022",
+    "src/engine/OceanEngine.ts": "342f93f92856bcf284397760a01c9cbe0afbb3bc27ef31f8cf7a9e7cb9c93e01",
+    "src/engine/WaterMaterial.ts": "35bc46e1872ccb7c3aaddc07515d1e604cecae0af45c14a0250be691a533d519",
+    "src/engine/WindFieldController.ts": "3e08f8c6a92d3945f315bb5189d9ea551071a6ae1ccf69f65af9a313513e4db6",
+    "src/engine/types.ts": "7f17fc9fac777a4118b90a8732298d7f670e0fbde2f131c3c50c68c6a16ee6b4",
+    "src/game/MarineActivities.ts": "865ac4913a18424e4c1e8a27cf4e6e295cf04357c2640720684d2aad3e6bfd87",
+    "src/game/world/HarborNavigation.ts": "016193acbf6a480a69c325a60f0102116edc2f6eeb6a851786d2adffe5411c48",
+    "src/game/world/TrafficDynamics.ts": "19670bd11db2f069533ca5dfc065385bd8b6e69771f8935ce7fd4de02b4e915a"
+  },
+  "added": {
+    "STAGE13C_GEMINI_NEON_PROMPT.txt": "67f74f7d144de40525f8d21a4f1b82a1bf6ebebdf006fa57c14a96ff3b1eb05b",
+    "STAGE13C_README_TR.md": "e247a50c4299c5c6e7685fc8ee20d7f94efe049058b8f622d3a9e28798a564fe",
+    "qa-results/stage13c-local-cpu.log": "c9324fde93934ddbf171f81c964607befa89a51dcf046b12114712e6c261460d",
+    "qa-results/stage13c-local-full-tsc.log": "3b32d54f4d9599847feaf337ca33f29c4bdb31243163f2a82ddd08dc4cfeebc9",
+    "qa-results/stage13c-local-mesh-mock.log": "3ec362728d152805ad146ee48117dfd8215836f4853d1bc0e4052ee282f13c1c",
+    "qa-results/stage13c-local-shader03.log": "c45ed25957398eb791e8124018b8294558e03e7b7cd8370accf58cf64c097646",
+    "qa-results/stage13c-local-shader07.log": "65c2fe2697dc2e7ac93ee45c0c56ea42d1555af320c9a1815286ab5b6cba31e2",
+    "qa-results/stage13c-local-typecheck.log": "53cd51b879e945c9d7c04fdeac148c352e4b7e66094cea23aa86627d511b2af4",
+    "scripts/browser/stage13c-fishing-vessel.mjs": "f051b79f8e299b57771c65d81ec3cac192738395efeaa77858e57980aa30ec52",
+    "scripts/stage13c-check.ts": "28b433dac2f512ed60122a806f19f3b6b7bd9da7924a9c025d33fef07e3d1a9d",
+    "scripts/stage13c-mesh-check.ts": "da1091fa5ac18fd79f3a75c2fb2d19582c06d751e318ce82843e171e43ded3c7",
+    "src/engine/FishingVesselProfile.ts": "cc870eb4eef17c3f48b368bfafd3c8c8912574122ce4bc75d177842ad7181387",
+    "src/engine/FishingVesselSystem.ts": "f63e965d702fe4acd8cf0d74291ccff5726ce1ca1655512554e06cd3c6a9183d"
+  },
+  "unchanged": 238,
+  "deleted": [],
+  "localQA": {
+    "cpuAndWorld": {
+      "passed": 164,
+      "total": 164,
+      "scope": "includes Stage09 Euler mock and fake storage"
+    },
+    "meshWindMock": {
+      "passed": 11,
+      "total": 11,
+      "new": 3
+    },
+    "isolatedShaders": {
+      "passed": 20,
+      "total": 20
+    },
+    "syntaxFiles": 105,
+    "profileStrict": "pass",
+    "fullTsc": "blocked missing vite/client",
+    "realThreeAndBrowser": "not run",
+    "hardwareFPS": "unverified"
+  },
+  "screenshots": "historical QA PNG excluded by incoming lightweight package; no new screenshot included",
+  "deployment": false
+}

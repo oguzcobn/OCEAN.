@@ -1,0 +1,19 @@
+{
+  "version": "2.7.0-rc.1",
+  "renderer": "llvmpipe (LLVM 19.1.7, 256 bits)",
+  "glVersion": "OpenGL ES 3.2 Mesa 25.0.7-2",
+  "scope": "isolated ES3 weather shader compile/link, not Three.js integration or GPU performance",
+  "results": [
+    {
+      "test": "RAIN ES3 compile/link",
+      "ok": true
+    },
+    {
+      "test": "FOG ES3 compile/link",
+      "ok": true
+    }
+  ],
+  "passed": 2,
+  "total": 2,
+  "fpsVerified": false
+}

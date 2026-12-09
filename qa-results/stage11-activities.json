@@ -1,0 +1,61 @@
+{
+  "version": "2.13.15-rc.1",
+  "scope": "Browser UI + actual simulation ticks; debug positioning; not real-time long voyage or hardware FPS certification",
+  "startedAt": "2026-12-09T10:53:12.396Z",
+  "results": [
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "mode": "career",
+      "ok": true,
+      "checks": [
+        {
+          "name": "explicit cast and paused timer",
+          "ok": true
+        },
+        {
+          "name": "simulation-timed catch, one record, no XP",
+          "ok": true
+        },
+        {
+          "name": "underwater survey via actual camera + no duplicate",
+          "ok": true
+        },
+        {
+          "name": "marine log, previous mission and expedition persisted",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "mode": "zen",
+      "ok": true,
+      "checks": [
+        {
+          "name": "explicit cast and paused timer",
+          "ok": true
+        },
+        {
+          "name": "simulation-timed catch, one record, no XP",
+          "ok": true
+        },
+        {
+          "name": "underwater survey via actual camera + no duplicate",
+          "ok": true
+        },
+        {
+          "name": "marine log, previous mission and expedition persisted",
+          "ok": true
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "finishedAt": "2026-12-09T10:55:15.092Z"
+}

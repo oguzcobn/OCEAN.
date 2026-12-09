@@ -1,0 +1,195 @@
+{
+  "version": "2.13.15-rc.1",
+  "scope": "Local browser traffic and lifecycle, debug positions; not hardware FPS or real navigation validation",
+  "results": [
+    {
+      "viewport": {
+        "width": 1280,
+        "height": 720
+      },
+      "ok": true,
+      "checks": [
+        {
+          "name": "five planned circuits, shared geometry",
+          "stats": {
+            "count": 5,
+            "geometryCount": 3,
+            "disposed": false,
+            "vessels": [
+              {
+                "id": "primary-0",
+                "kind": 0,
+                "x": 42.319242823491166,
+                "z": -49.340308061528575,
+                "phase": 2.2924137769672193,
+                "yaw": -2.2924137769672193,
+                "speed": 2.8,
+                "cruiseSpeed": 2.8,
+                "radius": 85
+              },
+              {
+                "id": "primary-1",
+                "kind": 1,
+                "x": -529.7086581291508,
+                "z": -1488.986606891137,
+                "phase": 1.9742137081038216,
+                "yaw": -1.9742137081038216,
+                "speed": 1.8998460724671569,
+                "cruiseSpeed": 1.9,
+                "radius": 125.83502966095693
+              },
+              {
+                "id": "primary-2",
+                "kind": 2,
+                "x": 1996.641297552027,
+                "z": -2670.898473629525,
+                "phase": 0.5543356796431338,
+                "yaw": -0.5543356796431338,
+                "speed": 3.457383151524503,
+                "cruiseSpeed": 3.5,
+                "radius": 135.60018795076758
+              },
+              {
+                "id": "aux-1",
+                "kind": 0,
+                "x": -100.37859662611099,
+                "z": -1417.225580903589,
+                "phase": 0.6387985393593807,
+                "yaw": -0.6387985393593807,
+                "speed": 2.2,
+                "cruiseSpeed": 2.2,
+                "radius": 81.3225701614283
+              },
+              {
+                "id": "aux-2",
+                "kind": 2,
+                "x": 1693.801991365782,
+                "z": -2400.4248681608274,
+                "phase": 2.865049314684029,
+                "yaw": -2.865049314684029,
+                "speed": 2.6999965120741383,
+                "cruiseSpeed": 2.7,
+                "radius": 70.69983292836696
+              }
+            ]
+          }
+        },
+        {
+          "name": "paused traffic positions and speed",
+          "ok": true
+        },
+        {
+          "name": "cargo yielding and recovery, debug stepping",
+          "stopped": 2.620134431275261e-13,
+          "gap": 29.089823366304973,
+          "recovered": 2.799997671719586,
+          "cruise": 2.8
+        },
+        {
+          "name": "menu cleanup and career retained",
+          "ok": true
+        },
+        {
+          "name": "re-entry traffic recreated",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "viewport": {
+        "width": 390,
+        "height": 844
+      },
+      "ok": true,
+      "checks": [
+        {
+          "name": "five planned circuits, shared geometry",
+          "stats": {
+            "count": 5,
+            "geometryCount": 3,
+            "disposed": false,
+            "vessels": [
+              {
+                "id": "primary-0",
+                "kind": 0,
+                "x": 42.21421568286039,
+                "z": -49.43287854980648,
+                "phase": 2.2940608357907486,
+                "yaw": -2.2940608357907486,
+                "speed": 2.8,
+                "cruiseSpeed": 2.8,
+                "radius": 85
+              },
+              {
+                "id": "primary-1",
+                "kind": 1,
+                "x": -529.7960092687665,
+                "z": -1489.023929726247,
+                "phase": 1.9749685901945693,
+                "yaw": -1.9749685901945693,
+                "speed": 1.8998122055933822,
+                "cruiseSpeed": 1.9,
+                "radius": 125.83502966095693
+              },
+              {
+                "id": "primary-2",
+                "kind": 2,
+                "x": 1996.5504458945886,
+                "z": -2670.7519307536077,
+                "phase": 0.5556072157763161,
+                "yaw": -0.5556072157763161,
+                "speed": 3.448410772915251,
+                "cruiseSpeed": 3.5,
+                "radius": 135.60018795076758
+              },
+              {
+                "id": "aux-1",
+                "kind": 0,
+                "x": -100.44424177707421,
+                "z": -1417.1373158917772,
+                "phase": 0.6401511773758823,
+                "yaw": -0.6401511773758823,
+                "speed": 2.2,
+                "cruiseSpeed": 2.2,
+                "radius": 81.3225701614283
+              },
+              {
+                "id": "aux-2",
+                "kind": 2,
+                "x": 1693.7652561246196,
+                "z": -2400.554773735517,
+                "phase": 2.8669587928102462,
+                "yaw": -2.8669587928102462,
+                "speed": 2.6999956900779916,
+                "cruiseSpeed": 2.7,
+                "radius": 70.69983292836696
+              }
+            ]
+          }
+        },
+        {
+          "name": "paused traffic positions and speed",
+          "ok": true
+        },
+        {
+          "name": "cargo yielding and recovery, debug stepping",
+          "stopped": 2.620134431275261e-13,
+          "gap": 29.089823366304977,
+          "recovered": 2.799997671719586,
+          "cruise": 2.8
+        },
+        {
+          "name": "menu cleanup and career retained",
+          "ok": true
+        },
+        {
+          "name": "re-entry traffic recreated",
+          "ok": true
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "startedAt": "2026-12-09T10:56:20.886Z",
+  "finishedAt": "2026-12-09T10:56:38.349Z"
+}

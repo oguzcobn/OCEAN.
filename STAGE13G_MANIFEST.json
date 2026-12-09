@@ -1,0 +1,38 @@
+{
+  "version": "2.13.12-rc.1",
+  "inputSha256": "c841ff877bd1ba88c59ceea54c3c0aee615294000de7fd7a81b88c86ab02339a",
+  "localTests": {
+    "pure": "11/11",
+    "navigation": "5/5 (math mock, real terrain/obstacles)",
+    "integrator": "26/26 (production method, math mock, synthetic water)",
+    "mesh": "3/3 (scene mock, no rendering)",
+    "shader": "20/20 (isolated Mesa ES3)",
+    "priorPureSuites": 16,
+    "priorNavigation": "15/15",
+    "priorIntegratorMathMock": "75/75",
+    "world": "pass",
+    "syntax": "125 TS/TSX, 0 errors"
+  },
+  "fullLint": "blocked: vite/client, Three.js missing",
+  "browser": "not run",
+  "hardware": "not run",
+  "fullThrottleSyntheticMs": 15.334083498518984,
+  "assetPolicy": "Original procedural geometry; no imported reference imagery, manufacturer names or logos.",
+  "removedFiles": [],
+  "changedFiles": [
+    "package.json",
+    "scripts/browser/stage12-audio.mjs",
+    "scripts/stage13f-check.ts",
+    "src/App.tsx",
+    "src/components/UserInterface.tsx",
+    "src/engine/AudioDynamics.ts",
+    "src/engine/BuoyancyPhysics.ts",
+    "src/engine/MaritimeDynamics.ts",
+    "src/engine/OceanEngine.ts",
+    "src/engine/WaterMaterial.ts",
+    "src/engine/WindFieldController.ts",
+    "src/engine/types.ts",
+    "src/game/world/HarborNavigation.ts",
+    "src/game/world/TrafficDynamics.ts"
+  ]
+}
