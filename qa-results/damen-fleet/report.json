@@ -1,0 +1,317 @@
+{
+  "scope": "Actual local Three.js scene (software WebGL), live engine physics; gameplay check, not naval certification or hardware FPS",
+  "results": [
+    {
+      "id": "damen_hwb1003",
+      "ok": true,
+      "sel": "damen_hwb1003",
+      "name": "Damen HWB 1003",
+      "mass": 5200,
+      "points": 20,
+      "model": true,
+      "settle": {
+        "y": -0.0783687614066776,
+        "vy": 0.1513279958738391
+      },
+      "run": {
+        "speedKn": 32,
+        "y": 0.47222038224704405,
+        "finite": true,
+        "maxP": 3.3724923704203245,
+        "maxR": 0,
+        "yawRate": 0,
+        "target": 32
+      },
+      "turn": {
+        "speedKn": 16.056112634508136,
+        "y": 0.31136068295080305,
+        "finite": true,
+        "maxP": 3.329403351656886,
+        "maxR": 2.3774568543042087,
+        "yawRate": -15.6681952060402,
+        "target": 32
+      }
+    },
+    {
+      "id": "damen_sar1605",
+      "ok": true,
+      "sel": "damen_sar1605",
+      "name": "Damen SAR 1605 FRP",
+      "mass": 19000,
+      "points": 20,
+      "model": true,
+      "settle": {
+        "y": 0.11835642804382439,
+        "vy": 0.42415071324523607
+      },
+      "run": {
+        "speedKn": 30,
+        "y": 0.17518782536409547,
+        "finite": true,
+        "maxP": 4.1571657578324315,
+        "maxR": 0,
+        "yawRate": 0,
+        "target": 30
+      },
+      "turn": {
+        "speedKn": 16.93457934404886,
+        "y": -0.24819267831612743,
+        "finite": true,
+        "maxP": 4.920676503489339,
+        "maxR": 2.463069470519476,
+        "yawRate": -9.160926542731225,
+        "target": 30
+      }
+    },
+    {
+      "id": "damen_fcs2710",
+      "ok": true,
+      "sel": "damen_fcs2710",
+      "name": "Damen FCS 2710 SAR",
+      "mass": 110000,
+      "points": 20,
+      "model": true,
+      "settle": {
+        "y": 0.24241817066661117,
+        "vy": -0.29040845608751964
+      },
+      "run": {
+        "speedKn": 25.999999999999996,
+        "y": 0.23244046400180185,
+        "finite": true,
+        "maxP": 5.017188398515524,
+        "maxR": 0,
+        "yawRate": 0,
+        "target": 26
+      },
+      "turn": {
+        "speedKn": 14.847705767938656,
+        "y": 0.012243114676593057,
+        "finite": true,
+        "maxP": 5.643534558732751,
+        "maxR": 2.265649910150801,
+        "yawRate": -6.386119004465683,
+        "target": 26
+      }
+    },
+    {
+      "id": "damen_csd450",
+      "ok": true,
+      "sel": "damen_csd450",
+      "name": "Damen CSD450",
+      "mass": 190000,
+      "points": 20,
+      "model": true,
+      "settle": {
+        "y": 0.15509910134690388,
+        "vy": -0.0372723151995557
+      },
+      "run": {
+        "speedKn": 4.000000000000001,
+        "y": -0.06061302884126815,
+        "finite": true,
+        "maxP": 2.2333839121021635,
+        "maxR": 0,
+        "yawRate": 0,
+        "target": 4
+      },
+      "turn": {
+        "speedKn": 3.586530763491064,
+        "y": -0.022025808053517927,
+        "finite": true,
+        "maxP": 2.4160406420214926,
+        "maxR": 2.576510801054781,
+        "yawRate": -6.567409349398159,
+        "target": 4
+      }
+    },
+    {
+      "id": "damen_asd3313",
+      "ok": true,
+      "sel": "damen_asd3313",
+      "name": "Damen ASD Tug 3313 FF",
+      "mass": 650000,
+      "points": 20,
+      "model": true,
+      "settle": {
+        "y": -0.01686368420070438,
+        "vy": 0.21762954507457982
+      },
+      "run": {
+        "speedKn": 13,
+        "y": 0.7499540398982766,
+        "finite": true,
+        "maxP": 9.738755620389616,
+        "maxR": 0,
+        "yawRate": 0,
+        "target": 13
+      },
+      "turn": {
+        "speedKn": 7.963221348136711,
+        "y": 0.7126678190540573,
+        "finite": true,
+        "maxP": 5.315300559693979,
+        "maxR": 1.8245662446187505,
+        "yawRate": -7.419726139818599,
+        "target": 13
+      }
+    },
+    {
+      "id": "damen_ll5814",
+      "ok": true,
+      "sel": "damen_ll5814",
+      "name": "Damen LL 5814",
+      "mass": 1200000,
+      "points": 20,
+      "model": true,
+      "settle": {
+        "y": -0.18471237468719007,
+        "vy": 0.36603429365911233
+      },
+      "run": {
+        "speedKn": 16.000000000000004,
+        "y": 0.5320951738551102,
+        "finite": true,
+        "maxP": 5.223853998872988,
+        "maxR": 0,
+        "yawRate": 0,
+        "target": 16
+      },
+      "turn": {
+        "speedKn": 15.26152216778573,
+        "y": 0.5716648737330556,
+        "finite": true,
+        "maxP": 5.388305041771286,
+        "maxR": 1.8715158618083176,
+        "yawRate": -6.078614512564566,
+        "target": 16
+      }
+    },
+    {
+      "id": "damen_ost120",
+      "ok": true,
+      "sel": "damen_ost120",
+      "name": "Damen OST 120",
+      "mass": 2200000,
+      "points": 20,
+      "model": true,
+      "settle": {
+        "y": 0.24110292975776806,
+        "vy": 0.06403228908820008
+      },
+      "run": {
+        "speedKn": 15,
+        "y": 0.9858618871390369,
+        "finite": true,
+        "maxP": 6.663718042555503,
+        "maxR": 0,
+        "yawRate": 0,
+        "target": 15
+      },
+      "turn": {
+        "speedKn": 11.806686592506637,
+        "y": 0.8969648568842891,
+        "finite": true,
+        "maxP": 6.648404038323589,
+        "maxR": 1.564544462567824,
+        "yawRate": -5.946287210452853,
+        "target": 15
+      }
+    },
+    {
+      "id": "damen_psv5000",
+      "ok": true,
+      "sel": "damen_psv5000",
+      "name": "Damen PSV 5000",
+      "mass": 7000000,
+      "points": 28,
+      "model": true,
+      "settle": {
+        "y": 0.3267781343069716,
+        "vy": 0.04962720622322123
+      },
+      "run": {
+        "speedKn": 14,
+        "y": 0.9212241999367218,
+        "finite": true,
+        "maxP": 4.564915333169103,
+        "maxR": 0,
+        "yawRate": 0,
+        "target": 14
+      },
+      "turn": {
+        "speedKn": 13.735198745611456,
+        "y": 0.8972601089346198,
+        "finite": true,
+        "maxP": 4.887094600197201,
+        "maxR": 1.7653359798717903,
+        "yawRate": -1.357669294654935,
+        "target": 14
+      }
+    },
+    {
+      "id": "damen_ct5800",
+      "ok": true,
+      "sel": "damen_ct5800",
+      "name": "Damen Combi Tanker 5800",
+      "mass": 8200000,
+      "points": 28,
+      "model": true,
+      "settle": {
+        "y": 0.019212304512808746,
+        "vy": 0.04433356701529142
+      },
+      "run": {
+        "speedKn": 13.000000000000002,
+        "y": 0.3802767835227183,
+        "finite": true,
+        "maxP": 3.424263236297673,
+        "maxR": 0,
+        "yawRate": 0,
+        "target": 13
+      },
+      "turn": {
+        "speedKn": 12.227225461315225,
+        "y": 0.557537153708294,
+        "finite": true,
+        "maxP": 3.724357166082267,
+        "maxR": 1.82499701933305,
+        "yawRate": -2.8787379710793712,
+        "target": 13
+      }
+    },
+    {
+      "id": "damen_cf8200",
+      "ok": true,
+      "sel": "damen_cf8200",
+      "name": "Damen Combi Freighter 8200",
+      "mass": 11000000,
+      "points": 28,
+      "model": true,
+      "settle": {
+        "y": 0.11760409424300675,
+        "vy": -0.22662839501240287
+      },
+      "run": {
+        "speedKn": 13,
+        "y": 0.3446252841954499,
+        "finite": true,
+        "maxP": 3.2369711067009868,
+        "maxR": 0,
+        "yawRate": 0,
+        "target": 13
+      },
+      "turn": {
+        "speedKn": 12.999999999999998,
+        "y": 0.5348334215931392,
+        "finite": true,
+        "maxP": 3.3807892967708537,
+        "maxR": 1.9584657492002941,
+        "yawRate": -2.5054816399031297,
+        "target": 13
+      }
+    }
+  ],
+  "errors": [],
+  "fails": []
+}

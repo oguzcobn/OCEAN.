@@ -1,3 +1,4 @@
+import { damenRecord } from './DamenFleet';
 import type { VesselId } from './types';
 
 /** Tunable gameplay response constants, not measured vessel hydrodynamic coefficients. */
@@ -9,6 +10,7 @@ export const HELM_RESPONSE = {
   fishing_vessel: { throttleTau: .78, rudderTau: .48 },
   container_feeder: { throttleTau: 3.4, rudderTau: 1.9 },
   patrol_vessel: { throttleTau: 1.15, rudderTau: .65 },
+  ...damenRecord(d=>({throttleTau:d.throttleTau,rudderTau:d.rudderTau})),
   mega_yacht: { throttleTau: 1.8, rudderTau: 1.1 },
   superyacht: { throttleTau: 1.0, rudderTau: .62 },
   tugboat: { throttleTau: .66, rudderTau: .40 },
@@ -58,3 +60,5 @@ export class HelmActuators {
     this.rudder = brake ? 0 : response(this.rudder, finiteClamp(targetRudder, -1, 1), p.rudderTau, dt);
   }
 }
+/** Re-exported for the extracted-integrator QA harness, which injects MaritimeDynamics exports by name. */
+export { damenProfile } from './DamenFleet';

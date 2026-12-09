@@ -1,3 +1,4 @@
+import type { DamenVesselId } from './DamenFleet';
 import * as THREE from 'three';
 
 export type WaterOpticalType =
@@ -115,7 +116,7 @@ export interface CameraSettings {
 }
 
 /** Extensible Zen fleet vessel identifier */
-export type VesselId = 'zodiac' | 'mahogany_launch' | 'cargo_ship' | 'motor_yacht' | 'sloop' | 'fishing_vessel' | 'tugboat' | 'superyacht' | 'mega_yacht' | 'patrol_vessel' | 'container_feeder';
+export type VesselId = 'zodiac' | 'mahogany_launch' | 'cargo_ship' | 'motor_yacht' | 'sloop' | 'fishing_vessel' | 'tugboat' | 'superyacht' | 'mega_yacht' | 'patrol_vessel' | 'container_feeder' | DamenVesselId;
 
 export interface VesselCatalogItem {
   id: VesselId;
@@ -155,6 +156,16 @@ export const VESSEL_CATALOG: VesselCatalogItem[] = [
   { id: 'mega_yacht', name: 'Mega Yat', subtitle: '80 m Mega Yat · Çift şaft', lengthMeters: 80, maxSpeedKnots: 18 },
   { id: 'patrol_vessel', name: 'Offshore Patrol 50', subtitle: '50 m Açık Deniz Devriye · Üç şaft', lengthMeters: 50, maxSpeedKnots: 30 },
   { id: 'container_feeder', name: 'Container Feeder 150', subtitle: '150 m Konteyner Gemisi · Tek şaft', lengthMeters: 150, maxSpeedKnots: 20 },
+  { id: 'damen_hwb1003', name: 'Damen HWB 1003', subtitle: '10 m HDPE İş Botu · Çift dıştan takma', lengthMeters: 10, maxSpeedKnots: 32 },
+  { id: 'damen_sar1605', name: 'Damen SAR 1605 FRP', subtitle: '16 m Arama Kurtarma · Su jeti', lengthMeters: 16, maxSpeedKnots: 30 },
+  { id: 'damen_fcs2710', name: 'Damen FCS 2710 SAR', subtitle: '27 m Twin-Axe Katamaran · Arama kurtarma', lengthMeters: 27, maxSpeedKnots: 26 },
+  { id: 'damen_csd450', name: 'Damen CSD450', subtitle: '30 m Kesici Emişli Tarak · Yardımcı itici (oyun)', lengthMeters: 30, maxSpeedKnots: 4 },
+  { id: 'damen_asd3313', name: 'Damen ASD Tug 3313 FF', subtitle: '33 m ASD Römorkör · Yangın söndürme', lengthMeters: 33, maxSpeedKnots: 13 },
+  { id: 'damen_ll5814', name: 'Damen LL 5814', subtitle: '58 m Destek ve Lojistik Gemisi · Çift şaft', lengthMeters: 58, maxSpeedKnots: 16 },
+  { id: 'damen_ost120', name: 'Damen OST 120', subtitle: '60 m Açık Deniz Destek Römorkörü · Vinçli', lengthMeters: 60, maxSpeedKnots: 15 },
+  { id: 'damen_psv5000', name: 'Damen PSV 5000', subtitle: '89 m Platform İkmal Gemisi · Dizel-elektrik', lengthMeters: 89, maxSpeedKnots: 14 },
+  { id: 'damen_ct5800', name: 'Damen Combi Tanker 5800', subtitle: '~105 m Ürün Tankeri · Tek şaft', lengthMeters: 105, maxSpeedKnots: 13 },
+  { id: 'damen_cf8200', name: 'Damen Combi Freighter 8200', subtitle: '~120 m Genel Kargo · Güverte vinçleri', lengthMeters: 120, maxSpeedKnots: 13 },
 ];
 
 export interface VesselControlsState {

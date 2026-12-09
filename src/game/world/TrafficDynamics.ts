@@ -1,3 +1,4 @@
+import { damenRecord } from '../../engine/DamenFleet';
 import { deriveSeed, mulberry32 } from './rng';
 import type { WorldLayout } from './types';
 import type { VesselId } from '../../engine/types';
@@ -7,7 +8,7 @@ export const TAU = Math.PI * 2;
 export interface TrafficRoute { id: string; kind: number; x: number; z: number; radius: number; phase: number; speed: number; harborPhase?: number }
 export interface TrafficPlayer { x: number; z: number; vessel?: VesselId }
 export type RouteClear = (x: number,z: number,yaw: number) => boolean;
-export const PLAYER_RADIUS: Record<VesselId, number> = {zodiac: 2.4, mahogany_launch: 3.1, cargo_ship: 18, motor_yacht: 6.4, sloop: 7.8, fishing_vessel: 9.4, tugboat: 14.4, superyacht: 18.4, mega_yacht: 41.5, patrol_vessel: 26, container_feeder:76.5};
+export const PLAYER_RADIUS: Record<VesselId, number> = {zodiac: 2.4, mahogany_launch: 3.1, cargo_ship: 18, motor_yacht: 6.4, sloop: 7.8, fishing_vessel: 9.4, tugboat: 14.4, superyacht: 18.4, mega_yacht: 41.5, patrol_vessel: 26, container_feeder:76.5,...damenRecord(d=>d.length/2+1.5)};
 const clamp = (n:number,a:number,b:number) => Math.max(a,Math.min(b,n));
 export function routeClear(route: TrafficRoute, clear: RouteClear) {
   const n = Math.ceil(TAU * route.radius / 4);

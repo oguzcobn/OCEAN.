@@ -1,3 +1,4 @@
+import { DAMEN_BY_ID, damenProfile, isDamenId } from './engine/DamenFleet';
 import { CareerEconomyPanel, type CareerAction } from './components/CareerEconomyPanel';
 import { economyContext } from './game/EconomyContext';
 import { maySelect, enginePower, serviceSite } from './game/CareerEconomy';
@@ -230,6 +231,7 @@ export default function App() {
       setSeaConditionHistory(engine.getSeaConditionHistory().slice());
 
       (window as unknown as { __OCEAN_ENGINE__?: OceanEngine }).__OCEAN_ENGINE__ = engine;
+      (window as unknown as { __DAMEN_PROFILE__?: typeof damenProfile }).__DAMEN_PROFILE__ = damenProfile;
 
       return () => {
         flushCareer();window.removeEventListener('pagehide',flushCareer);document.removeEventListener('visibilitychange',flushCareer);
@@ -426,7 +428,7 @@ export default function App() {
       const next = engineRef.current?.getVesselControls();
       if (next) setVesselControls(next);
       showToast(
-        id === 'container_feeder' ? 'Container Feeder 150 hazır · Derin su gerekli' : id === 'patrol_vessel' ? 'Offshore Patrol 50 hazır · Derin su gerekli' : id === 'mega_yacht' ? 'Mega Yat hazır · Derin su gerekli' : id === 'superyacht' ? 'Süper Yat hazır' : id === 'tugboat' ? 'ASD Römorkör hazır · Azimut kumandaları Tekneler panelinde' : id === 'fishing_vessel' ? 'Balıkçı Teknesi hazır · Balıkçılık ve dalış' : id === 'sloop' ? 'Yelkenli hazır · Yelken ayarı için Dalga & Hava' : id === 'motor_yacht' ? 'Motor Yat hazır' : id === 'cargo_ship'
+        isDamenId(id) ? DAMEN_BY_ID[id].name + ' hazır' + (DAMEN_BY_ID[id].length > 40 ? ' · Derin su gerekli' : '') : id === 'container_feeder' ? 'Container Feeder 150 hazır · Derin su gerekli' : id === 'patrol_vessel' ? 'Offshore Patrol 50 hazır · Derin su gerekli' : id === 'mega_yacht' ? 'Mega Yat hazır · Derin su gerekli' : id === 'superyacht' ? 'Süper Yat hazır' : id === 'tugboat' ? 'ASD Römorkör hazır · Azimut kumandaları Tekneler panelinde' : id === 'fishing_vessel' ? 'Balıkçı Teknesi hazır · Balıkçılık ve dalış' : id === 'sloop' ? 'Yelkenli hazır · Yelken ayarı için Dalga & Hava' : id === 'motor_yacht' ? 'Motor Yat hazır' : id === 'cargo_ship'
           ? 'Konteyner Yük Gemisi hazır'
           : id === 'mahogany_launch'
             ? 'Ahşap Gezi Teknesi hazır'

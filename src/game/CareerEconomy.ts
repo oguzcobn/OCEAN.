@@ -1,3 +1,4 @@
+import { damenRecord } from '../engine/DamenFleet';
 import type { VesselId } from '../engine/types';
 import type { SaveGame } from './types';
 import type { WorldLayout } from './world/types';
@@ -19,6 +20,7 @@ export const FLEET_ECONOMY:Record<VesselId,ReturnType<typeof spec>>={
  tugboat:profile(240000,5,TUGBOAT,52000),superyacht:profile(380000,6,SUPERYACHT,85000),
  mega_yacht:profile(1000000,8,MEGAYACHT,210000),patrol_vessel:profile(600000,7,PATROL,130000),
  container_feeder:profile(1800000,10,FEEDER,350000),
+ ...damenRecord(({spec:d})=>spec(d.price,d.level,d.fuel,d.burn,d.maintenanceClass,d.reward)),
 };
 export const MAX_CREDITS=1_000_000_000;
 export const FUEL_PRICE=3;

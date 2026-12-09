@@ -1,3 +1,4 @@
+import type { DamenSpec } from './DamenFleet';
 import * as THREE from 'three';
 import { WATER_OPTICS_GLSL } from './WaterOpticsGLSL';
 import { SKY_EVALUATION_GLSL } from './AtmosphereSystem';
@@ -376,6 +377,9 @@ const WATER_FRAG = /* glsl */ `
   // Analytical 3D floating Zodiac RIB cockpit interior water cutout (keeps floorboards completely dry)
   uniform mat4 uZodiacInvMatrix;
   uniform float uZodiacActive;
+  uniform vec4 uDamenHull;
+  uniform vec4 uDamenHull2;
+  uniform vec4 uDamenHull3;
 
   // Dynamic GPU fluid wake-turbulence PDE field
   uniform sampler2D uWakeFieldTex;
@@ -614,7 +618,7 @@ const WATER_FRAG = /* glsl */ `
           else w=mix(1.150,0.080,(lp.z-(22.000))/3.000);
           if(abs(lp.x)<w*.89) discard;
         }
-      } else {
+      } else if (uZodiacActive < 11.5) {
         // 150 m feeder: conservative inboard water mask from independent stations.
         if(lp.z > -74.95 && lp.z < 74.95 && lp.y > .02 && lp.y < 6.49) {
           float w;
@@ -633,6 +637,16 @@ const WATER_FRAG = /* glsl */ `
           else if (lp.z < 75.000) w=mix(2.700,0.140,(lp.z-(70.000))/5.000);
           else w=.14;
           if(abs(lp.x)<w*.94) discard;
+        }
+      } else {
+        // Damen fleet: same parametric half-beam law as DamenFleet.damenHalfBeam.
+        float hl = uDamenHull.x, hb = uDamenHull.y;
+        if(lp.z > -hl + .05 && lp.z < hl - .05 && lp.y > .02 && lp.y < uDamenHull.z) {
+          float u = lp.z / hl, w = hb;
+          if (u > uDamenHull2.x) { float t = (u - uDamenHull2.x) / (1.0 - uDamenHull2.x); w = max(.02 * hb, hb * (1.0 - pow(t, uDamenHull2.y))); }
+          else if (u < -uDamenHull2.z) { float t = (-u - uDamenHull2.z) / (1.0 - uDamenHull2.z); w = hb * (1.0 - (1.0 - uDamenHull.w) * t * t); }
+          if (uDamenHull3.y > .5) { if (abs(abs(lp.x) - uDamenHull2.w) < uDamenHull3.x * w / hb * .85) discard; }
+          else if (abs(lp.x) < w * .9) discard;
         }
       }
     }
@@ -1020,6 +1034,9 @@ export class WaterMaterial {
         uRainIntensity: { value: 0.0 },
         uSignificantWaveHeight: { value: 0.58 },
         uZodiacInvMatrix: { value: new THREE.Matrix4() },
+        uDamenHull: { value: new THREE.Vector4() },
+        uDamenHull2: { value: new THREE.Vector4() },
+        uDamenHull3: { value: new THREE.Vector4() },
         uZodiacActive: { value: 0.0 },
         uWakeFieldTex: { value: null },
         uWakeFieldOrigin: { value: new THREE.Vector4(0, 0, 64.0, 1 / 64.0) },
@@ -1131,9 +1148,15 @@ export class WaterMaterial {
   public setHullCutouts(
     vesselActive: boolean,
     vesselMesh: THREE.Object3D,
-    vesselMode: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 = 1
+    vesselMode: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 = 1,
+    damen?: DamenSpec
   ): void {
     const u = this.material.uniforms;
+    if (damen) {
+      (u.uDamenHull.value as THREE.Vector4).set(damen.length / 2, damen.beam / 2, damen.freeboard - .05, damen.stern);
+      (u.uDamenHull2.value as THREE.Vector4).set(damen.bowStart, damen.bowPow, damen.sternStart ?? .6, damen.cat?.offset ?? 0);
+      (u.uDamenHull3.value as THREE.Vector4).set(damen.cat?.demi ?? 0, damen.cat ? 1 : 0, 0, 0);
+    }
     u.uZodiacActive.value = vesselActive ? vesselMode : 0.0;
     if (vesselActive) {
       vesselMesh.updateMatrixWorld(true);

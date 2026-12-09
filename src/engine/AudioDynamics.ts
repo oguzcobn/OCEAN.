@@ -1,3 +1,4 @@
+import { damenRecord } from './DamenFleet';
 /** Pure bounded sound-design parameters, not measured hydrophone/engine recordings. */
 import type { VesselId } from './types';
 export type AudioVessel = VesselId;
@@ -11,6 +12,7 @@ export const MOTOR_PROFILES = {
   fishing_vessel:{base:29,range:34,filter:86,filterRange:105,gain:.065},
   container_feeder:{base:15,range:19,filter:65,filterRange:70,gain:.086},
   patrol_vessel:{base:32,range:48,filter:100,filterRange:135,gain:.081},
+  ...damenRecord(({spec:d})=>({base:Math.max(14,60-d.length*.4),range:Math.max(18,70-d.length*.4),filter:Math.max(65,180-d.length),filterRange:Math.max(70,220-d.length),gain:.08})),
   mega_yacht:{base:19,range:25,filter:68,filterRange:91,gain:.083},
   superyacht:{base:27,range:32,filter:88,filterRange:111,gain:.076},
   tugboat:{base:26,range:30,filter:82,filterRange:118,gain:.078},

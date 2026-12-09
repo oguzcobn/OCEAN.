@@ -466,7 +466,7 @@ export const UserInterface: React.FC<UserInterfaceProps> = ({
                           <div className="mt-2.5 flex items-center gap-3 text-[10px] font-mono tabular-nums text-[#C4D1DE]">
                             <span>Boy {vessel.lengthMeters.toFixed(1)} m</span>
                             <span className="opacity-40">·</span>
-                            <span>{(vessel.id === 'motor_yacht' || vessel.id === 'sloop' || vessel.id === 'fishing_vessel' || vessel.id === 'tugboat' || vessel.id === 'superyacht' || vessel.id === 'mega_yacht' || vessel.id === 'patrol_vessel' || vessel.id === 'container_feeder') ? 'Hedef sınır' : 'Azami'} {vessel.maxSpeedKnots} kt</span>
+                            <span>{(vessel.id === 'motor_yacht' || vessel.id === 'sloop' || vessel.id === 'fishing_vessel' || vessel.id === 'tugboat' || vessel.id === 'superyacht' || vessel.id === 'mega_yacht' || vessel.id === 'patrol_vessel' || vessel.id === 'container_feeder' || vessel.id.startsWith('damen_')) ? 'Hedef sınır' : 'Azami'} {vessel.maxSpeedKnots} kt</span>
                           </div>
                         </button>
                       );

@@ -1,0 +1,136 @@
+{
+  "scope": "Actual local Three.js scene (software WebGL), live engine physics; gameplay check, not naval certification or hardware FPS",
+  "results": [
+    {
+      "id": "damen_hwb1003",
+      "ok": true,
+      "sel": "damen_hwb1003",
+      "name": "Damen HWB 1003",
+      "mass": 5200,
+      "points": 20,
+      "model": true,
+      "settle": {
+        "y": 0.05138748752042086,
+        "vy": 0.4855140939003084
+      }
+    },
+    {
+      "id": "damen_sar1605",
+      "ok": true,
+      "sel": "damen_sar1605",
+      "name": "Damen SAR 1605 FRP",
+      "mass": 19000,
+      "points": 20,
+      "model": true,
+      "settle": {
+        "y": 0.18129942410657246,
+        "vy": 0.06404936326396449
+      }
+    },
+    {
+      "id": "damen_fcs2710",
+      "ok": true,
+      "sel": "damen_fcs2710",
+      "name": "Damen FCS 2710 SAR",
+      "mass": 110000,
+      "points": 20,
+      "model": true,
+      "settle": {
+        "y": 0.21258353424313392,
+        "vy": 0.05994988708967341
+      }
+    },
+    {
+      "id": "damen_csd450",
+      "ok": true,
+      "sel": "damen_csd450",
+      "name": "Damen CSD450",
+      "mass": 190000,
+      "points": 20,
+      "model": true,
+      "settle": {
+        "y": -0.14452580335798038,
+        "vy": 0.8490736948526729
+      }
+    },
+    {
+      "id": "damen_asd3313",
+      "ok": true,
+      "sel": "damen_asd3313",
+      "name": "Damen ASD Tug 3313 FF",
+      "mass": 650000,
+      "points": 20,
+      "model": true,
+      "settle": {
+        "y": -0.0013051403089972824,
+        "vy": 0.047984425266510325
+      }
+    },
+    {
+      "id": "damen_ll5814",
+      "ok": true,
+      "sel": "damen_ll5814",
+      "name": "Damen LL 5814",
+      "mass": 1200000,
+      "points": 20,
+      "model": true,
+      "settle": {
+        "y": 0.3918116483253834,
+        "vy": 0.15422212671565744
+      }
+    },
+    {
+      "id": "damen_ost120",
+      "ok": true,
+      "sel": "damen_ost120",
+      "name": "Damen OST 120",
+      "mass": 2200000,
+      "points": 20,
+      "model": true,
+      "settle": {
+        "y": -0.021774474241357672,
+        "vy": -0.1871277457451803
+      }
+    },
+    {
+      "id": "damen_psv5000",
+      "ok": true,
+      "sel": "damen_psv5000",
+      "name": "Damen PSV 5000",
+      "mass": 7000000,
+      "points": 28,
+      "model": true,
+      "settle": {
+        "y": 0.378294245583221,
+        "vy": 0.27721870396388015
+      }
+    },
+    {
+      "id": "damen_ct5800",
+      "ok": true,
+      "sel": "damen_ct5800",
+      "name": "Damen Combi Tanker 5800",
+      "mass": 8200000,
+      "points": 28,
+      "model": true,
+      "settle": {
+        "y": -0.14284603630562376,
+        "vy": 0.36030640374682316
+      }
+    },
+    {
+      "id": "damen_cf8200",
+      "ok": true,
+      "sel": "damen_cf8200",
+      "name": "Damen Combi Freighter 8200",
+      "mass": 11000000,
+      "points": 28,
+      "model": true,
+      "settle": {
+        "y": 0.3169116687032078,
+        "vy": -0.08281659932111966
+      }
+    }
+  ],
+  "errors": []
+}

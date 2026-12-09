@@ -1,3 +1,4 @@
+import { damenProfile, isDamenId } from './DamenFleet';
 import {FEEDER} from './ContainerFeederProfile';
 import { PATROL } from './PatrolVesselProfile';
 import type { HarborNavigation } from '../game/world/HarborNavigation';
@@ -570,7 +571,7 @@ export class OceanEngine {
     const startYaw = navigation ? this.harborAngles.setFromQuaternion(boat.quaternion,'YXZ').y : 0;
     const powerLimit=this.careerPolicy?.power(activeControls.selectedVesselId)??1;
     const effectiveThrottle = this.buoyancy.step(
-      (this.careerPolicy?.active() || activeControls.selectedVesselId === 'sloop' || activeControls.selectedVesselId === 'fishing_vessel' || activeControls.selectedVesselId === 'tugboat' || activeControls.selectedVesselId === 'superyacht' || activeControls.selectedVesselId === 'mega_yacht' || activeControls.selectedVesselId === 'patrol_vessel' || activeControls.selectedVesselId === 'container_feeder') ? simDt : realDt,
+      (this.careerPolicy?.active() || activeControls.selectedVesselId === 'sloop' || activeControls.selectedVesselId === 'fishing_vessel' || activeControls.selectedVesselId === 'tugboat' || activeControls.selectedVesselId === 'superyacht' || activeControls.selectedVesselId === 'mega_yacht' || activeControls.selectedVesselId === 'patrol_vessel' || activeControls.selectedVesselId === 'container_feeder' || isDamenId(activeControls.selectedVesselId)) ? simDt : realDt,
       waveSampler,
       activeControls,
       this.currentSeaState,
@@ -617,7 +618,7 @@ export class OceanEngine {
       const isCargo = this.vesselControls.selectedVesselId === 'cargo_ship';
       const isLaunch = this.vesselControls.selectedVesselId === 'mahogany_launch';
       // Exact local transom waterline position (-2.06 m Zodiac, -3.05 m Launch, -17.85 m Cargo Ship)
-      const transomZ = this.vesselControls.selectedVesselId === 'container_feeder' ? FEEDER.transom : this.vesselControls.selectedVesselId === 'patrol_vessel' ? PATROL.transom : this.vesselControls.selectedVesselId === 'mega_yacht' ? MEGAYACHT.transom : this.vesselControls.selectedVesselId === 'superyacht' ? SUPERYACHT.transom : this.vesselControls.selectedVesselId === 'tugboat' ? TUGBOAT.transom : this.vesselControls.selectedVesselId === 'fishing_vessel' ? FISHING_VESSEL.transom : this.vesselControls.selectedVesselId === 'sloop' ? SAILING_YACHT.transom : this.vesselControls.selectedVesselId === 'motor_yacht' ? MOTOR_YACHT.transom : isCargo ? -17.85 : isLaunch ? -3.05 : -2.06;
+      const transomZ = damenProfile(this.vesselControls.selectedVesselId) ? damenProfile(this.vesselControls.selectedVesselId)!.transom : this.vesselControls.selectedVesselId === 'container_feeder' ? FEEDER.transom : this.vesselControls.selectedVesselId === 'patrol_vessel' ? PATROL.transom : this.vesselControls.selectedVesselId === 'mega_yacht' ? MEGAYACHT.transom : this.vesselControls.selectedVesselId === 'superyacht' ? SUPERYACHT.transom : this.vesselControls.selectedVesselId === 'tugboat' ? TUGBOAT.transom : this.vesselControls.selectedVesselId === 'fishing_vessel' ? FISHING_VESSEL.transom : this.vesselControls.selectedVesselId === 'sloop' ? SAILING_YACHT.transom : this.vesselControls.selectedVesselId === 'motor_yacht' ? MOTOR_YACHT.transom : isCargo ? -17.85 : isLaunch ? -3.05 : -2.06;
       _transomOffset.set(0, -0.02, transomZ).applyQuaternion(this.buoyancy.zodiac.quaternion);
       _sternPos.copy(this.buoyancy.zodiac.position).add(_transomOffset);
 
@@ -653,8 +654,8 @@ export class OceanEngine {
         this.buoyancy.zodiac.position,
         _boatFwd,
         this.buoyancy.zodiac.linearVelocity,
-        this.vesselControls.selectedVesselId === 'container_feeder' ? 74.9 : this.vesselControls.selectedVesselId === 'patrol_vessel' ? 24.9 : this.vesselControls.selectedVesselId === 'mega_yacht' ? 39.9 : this.vesselControls.selectedVesselId === 'superyacht' ? 17.45 : this.vesselControls.selectedVesselId === 'tugboat' ? 13.9 : this.vesselControls.selectedVesselId === 'fishing_vessel' ? 8.9 : isCargo ? 17.5 : isLaunch ? 3.1 : 2.4,
-        this.vesselControls.selectedVesselId === 'container_feeder' ? 12 : this.vesselControls.selectedVesselId === 'patrol_vessel' ? 4.5 : this.vesselControls.selectedVesselId === 'mega_yacht' ? 6.9 : this.vesselControls.selectedVesselId === 'superyacht' ? 3.8 : this.vesselControls.selectedVesselId === 'tugboat' ? 6.5 : this.vesselControls.selectedVesselId === 'fishing_vessel' ? 2.7 : isCargo ? 4.2 : isLaunch ? 1.05 : 0.96,
+        damenProfile(this.vesselControls.selectedVesselId) ? damenProfile(this.vesselControls.selectedVesselId)!.length/2 - .1 : this.vesselControls.selectedVesselId === 'container_feeder' ? 74.9 : this.vesselControls.selectedVesselId === 'patrol_vessel' ? 24.9 : this.vesselControls.selectedVesselId === 'mega_yacht' ? 39.9 : this.vesselControls.selectedVesselId === 'superyacht' ? 17.45 : this.vesselControls.selectedVesselId === 'tugboat' ? 13.9 : this.vesselControls.selectedVesselId === 'fishing_vessel' ? 8.9 : isCargo ? 17.5 : isLaunch ? 3.1 : 2.4,
+        damenProfile(this.vesselControls.selectedVesselId) ? damenProfile(this.vesselControls.selectedVesselId)!.beam/2 : this.vesselControls.selectedVesselId === 'container_feeder' ? 12 : this.vesselControls.selectedVesselId === 'patrol_vessel' ? 4.5 : this.vesselControls.selectedVesselId === 'mega_yacht' ? 6.9 : this.vesselControls.selectedVesselId === 'superyacht' ? 3.8 : this.vesselControls.selectedVesselId === 'tugboat' ? 6.5 : this.vesselControls.selectedVesselId === 'fishing_vessel' ? 2.7 : isCargo ? 4.2 : isLaunch ? 1.05 : 0.96,
         effectiveThrottle,
         activeControls.drivingVessel ? activeControls.rudder : 0,
         this.buoyancy.getRelativeHeaveVelocity(),
@@ -743,7 +744,7 @@ export class OceanEngine {
       this.vesselControls.vesselVisible &&
       this.vesselControls.chaseCamera;
 
-    const activeChaseConfig = this.vesselControls.selectedVesselId === 'container_feeder' ? FEEDER.chase : this.vesselControls.selectedVesselId === 'patrol_vessel' ? PATROL.chase : this.vesselControls.selectedVesselId === 'mega_yacht' ? MEGAYACHT.chase : this.vesselControls.selectedVesselId === 'superyacht' ? SUPERYACHT.chase : this.vesselControls.selectedVesselId === 'tugboat' ? TUGBOAT.chase : this.vesselControls.selectedVesselId === 'fishing_vessel' ? FISHING_VESSEL.chase : this.vesselControls.selectedVesselId === 'sloop' ? SAILING_YACHT.chase : this.vesselControls.selectedVesselId === 'motor_yacht' ? MOTOR_YACHT.chase :
+    const activeChaseConfig = damenProfile(this.vesselControls.selectedVesselId) ? damenProfile(this.vesselControls.selectedVesselId)!.chase : this.vesselControls.selectedVesselId === 'container_feeder' ? FEEDER.chase : this.vesselControls.selectedVesselId === 'patrol_vessel' ? PATROL.chase : this.vesselControls.selectedVesselId === 'mega_yacht' ? MEGAYACHT.chase : this.vesselControls.selectedVesselId === 'superyacht' ? SUPERYACHT.chase : this.vesselControls.selectedVesselId === 'tugboat' ? TUGBOAT.chase : this.vesselControls.selectedVesselId === 'fishing_vessel' ? FISHING_VESSEL.chase : this.vesselControls.selectedVesselId === 'sloop' ? SAILING_YACHT.chase : this.vesselControls.selectedVesselId === 'motor_yacht' ? MOTOR_YACHT.chase :
       this.vesselControls.selectedVesselId === 'cargo_ship'
         ? CARGO_CHASE_CONFIG
         : this.vesselControls.selectedVesselId === 'mahogany_launch'
@@ -830,7 +831,7 @@ export class OceanEngine {
       true
     );
     this.waterMaterial.setCausticsSync(this.underwater.getCausticsSync());
-    const hullCutoutMode: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 = this.vesselControls.selectedVesselId === 'container_feeder' ? 11 : this.vesselControls.selectedVesselId === 'patrol_vessel' ? 10 : this.vesselControls.selectedVesselId === 'mega_yacht' ? 9 : this.vesselControls.selectedVesselId === 'superyacht' ? 8 : this.vesselControls.selectedVesselId === 'tugboat' ? 7 : this.vesselControls.selectedVesselId === 'fishing_vessel' ? 6 : this.vesselControls.selectedVesselId === 'sloop' ? 5 : this.vesselControls.selectedVesselId === 'motor_yacht' ? 4 :
+    const hullCutoutMode: 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 = isDamenId(this.vesselControls.selectedVesselId) ? 12 : this.vesselControls.selectedVesselId === 'container_feeder' ? 11 : this.vesselControls.selectedVesselId === 'patrol_vessel' ? 10 : this.vesselControls.selectedVesselId === 'mega_yacht' ? 9 : this.vesselControls.selectedVesselId === 'superyacht' ? 8 : this.vesselControls.selectedVesselId === 'tugboat' ? 7 : this.vesselControls.selectedVesselId === 'fishing_vessel' ? 6 : this.vesselControls.selectedVesselId === 'sloop' ? 5 : this.vesselControls.selectedVesselId === 'motor_yacht' ? 4 :
       this.vesselControls.selectedVesselId === 'cargo_ship'
         ? 3
         : this.vesselControls.selectedVesselId === 'mahogany_launch'
@@ -839,7 +840,8 @@ export class OceanEngine {
     this.waterMaterial.setHullCutouts(
       this.buoyancy.zodiac.active,
       this.buoyancy.zodiac.mesh,
-      hullCutoutMode
+      hullCutoutMode,
+      damenProfile(this.vesselControls.selectedVesselId)?.spec
     );
 
     // 11. Procedural Ocean & Gentle Outboard Soundscape
@@ -1318,13 +1320,13 @@ export class OceanEngine {
 
   public selectVessel(id: VesselId): boolean {
     if(this.careerPolicy?.active() && (!this.careerPolicy.allowVessel(id) || (id!==this.vesselControls.selectedVesselId && (this.getVesselTelemetry().speedKnots>1 || !this.yachtSelectionClear(id)))))return false;
-    if ((id==='motor_yacht'||id==='sloop'||id==='fishing_vessel'||id==='tugboat'||id==='superyacht'||id==='mega_yacht'||id==='patrol_vessel'||id==='container_feeder') && !this.yachtSelectionClear(id)) return false;
+    if ((id==='motor_yacht'||id==='sloop'||id==='fishing_vessel'||id==='tugboat'||id==='superyacht'||id==='mega_yacht'||id==='patrol_vessel'||id==='container_feeder'||isDamenId(id)) && !this.yachtSelectionClear(id)) return false;
     this.buoyancy.setSelectedVessel(id);
     this.vesselControls = {
       ...this.vesselControls,
       selectedVesselId: id,
       tugManual:false,tugPortPower:0,tugStarboardPower:0,tugPortAngle:0,tugStarboardAngle:0,
-      ...((id==='motor_yacht'||id==='sloop'||id==='fishing_vessel'||id==='tugboat'||id==='superyacht'||id==='mega_yacht'||id==='patrol_vessel'||id==='container_feeder') ? {throttle:0,rudder:0,cruiseEnabled:false} : {}),
+      ...((id==='motor_yacht'||id==='sloop'||id==='fishing_vessel'||id==='tugboat'||id==='superyacht'||id==='mega_yacht'||id==='patrol_vessel'||id==='container_feeder'||isDamenId(id)) ? {throttle:0,rudder:0,cruiseEnabled:false} : {}),
       vesselVisible: true,
       drivingVessel: true,
       chaseCamera: true,
@@ -1341,7 +1343,7 @@ export class OceanEngine {
   public updateVesselControls(patch: Partial<VesselControlsState>): void {
     const target = patch.selectedVesselId ?? this.vesselControls.selectedVesselId;
     if(this.careerPolicy?.active() && (!this.careerPolicy.allowVessel(target) || patch.vesselVisible===false || (target!==this.vesselControls.selectedVesselId && (this.getVesselTelemetry().speedKnots>1 || !this.yachtSelectionClear(target)))))return;
-    if ((target==='motor_yacht'||target==='sloop'||target==='fishing_vessel'||target==='tugboat'||target==='superyacht'||target==='mega_yacht'||target==='patrol_vessel'||target==='container_feeder') && (patch.selectedVesselId!==undefined || (patch.vesselVisible===true && !this.vesselControls.vesselVisible)) && !this.yachtSelectionClear(target)) return;
+    if ((target==='motor_yacht'||target==='sloop'||target==='fishing_vessel'||target==='tugboat'||target==='superyacht'||target==='mega_yacht'||target==='patrol_vessel'||target==='container_feeder'||isDamenId(target)) && (patch.selectedVesselId!==undefined || (patch.vesselVisible===true && !this.vesselControls.vesselVisible)) && !this.yachtSelectionClear(target)) return;
     if (patch.selectedVesselId && patch.selectedVesselId !== this.vesselControls.selectedVesselId) {
       this.buoyancy.setSelectedVessel(patch.selectedVesselId);
     }

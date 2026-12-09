@@ -1,3 +1,4 @@
+import { DAMEN_PROFILES, damenRecord, isDamenId } from '../../engine/DamenFleet';
 import { FEEDER } from '../../engine/ContainerFeederProfile';
 import { PATROL } from '../../engine/PatrolVesselProfile';
 import { MEGAYACHT } from '../../engine/MegaYachtProfile';
@@ -24,6 +25,7 @@ const hulls = {
   mega_yacht: MEGAYACHT.navigation,
   patrol_vessel: PATROL.navigation,
   container_feeder:FEEDER.navigation,
+  ...damenRecord(d=>d.navigation),
 };
 const angles = new Euler(0, 0, 0, 'YXZ');
 const cell = (n: number) => Math.floor(n / 32);
@@ -39,7 +41,7 @@ export class HarborNavigation {
   constructor(private plan: StructurePlan, private height: (x: number, z: number) => number) {
     const add = (x: number, z: number, a: number, b: number, yaw: number) => {
       const ob = { x, z, a, b, cos: Math.cos(yaw), sin: Math.sin(yaw) };
-      const bound = Math.hypot(a, b) + Math.max(TUGBOAT.navigation.radius,MEGAYACHT.navigation.radius,FEEDER.navigation.radius);
+      const bound = Math.hypot(a, b) + Math.max(TUGBOAT.navigation.radius,MEGAYACHT.navigation.radius,FEEDER.navigation.radius,...Object.values(DAMEN_PROFILES).map(d=>d.navigation.radius));
       for (let i = cell(x-bound); i <= cell(x+bound); i++)
         for (let j = cell(z-bound); j <= cell(z+bound); j++) {
           const key = i + ',' + j;
@@ -56,8 +58,8 @@ export class HarborNavigation {
     const { half, radius, draft } = hulls[id];
     const dx = Math.sin(yaw), dz = Math.cos(yaw);
     const extent = half-radius;
-    const count = Math.ceil(2*extent/((id==='mega_yacht'||id==='patrol_vessel'||id==='container_feeder') ? radius*.5 : radius));
-    if((id==='tugboat'||id==='superyacht'||id==='mega_yacht'||id==='patrol_vessel'||id==='container_feeder') && (this.height(x+dx*half,z+dz*half)>=-draft || this.height(x-dx*half,z-dz*half)>=-draft))return true;
+    const count = Math.ceil(2*extent/((id==='mega_yacht'||id==='patrol_vessel'||id==='container_feeder'||(isDamenId(id)&&DAMEN_PROFILES[id].length>40)) ? radius*.5 : radius));
+    if((id==='tugboat'||id==='superyacht'||id==='mega_yacht'||id==='patrol_vessel'||id==='container_feeder'||(isDamenId(id)&&DAMEN_PROFILES[id].length>20)) && (this.height(x+dx*half,z+dz*half)>=-draft || this.height(x-dx*half,z-dz*half)>=-draft))return true;
     for (let i=0; i<=count; i++) {
       const along = extent*(2*i/count-1);
       const px = x+along*dx, pz = z+along*dz;
@@ -115,7 +117,7 @@ export class HarborNavigation {
       for (const berth of this.plan.berths) {
         const d = Math.hypot(pos.x-berth.x,pos.z-berth.z);
         if (d < nearest && Math.abs(Math.cos(angles.y-berth.headingDeg*Math.PI/180)) >= Math.cos(Math.PI/6) &&
-            ((id !== 'motor_yacht' && id !== 'sloop' && id !== 'fishing_vessel' && id !== 'tugboat' && id !== 'superyacht' && id !== 'mega_yacht' && id !== 'patrol_vessel' && id !== 'container_feeder') || !this.blocked(pos.x,pos.z,angles.y,id))) {
+            ((id !== 'motor_yacht' && id !== 'sloop' && id !== 'fishing_vessel' && id !== 'tugboat' && id !== 'superyacht' && id !== 'mega_yacht' && id !== 'patrol_vessel' && id !== 'container_feeder' && !isDamenId(id)) || !this.blocked(pos.x,pos.z,angles.y,id))) {
           this.candidate = berth;
           nearest = d;
         }

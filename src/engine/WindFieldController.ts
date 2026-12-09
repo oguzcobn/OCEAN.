@@ -1,3 +1,4 @@
+import { DAMEN_BY_ID, damenRecord, isDamenId } from './DamenFleet';
 import * as THREE from 'three';
 import { SAILING_YACHT, sloopDriveFactor } from './SailingYachtProfile';
 import {
@@ -76,6 +77,7 @@ const HULL_WINDAGE_PROFILES: Record<VesselId | 'sloop', HullWindageProfile> = {
   },
   container_feeder: { frontalArea: 440, lateralArea: 1850, cdFront: .83, cdSide: 1.1, ceHeight: 15, ceLongitudinal: -4 },
   patrol_vessel: { frontalArea: 69, lateralArea: 220, cdFront: .75, cdSide: 1.05, ceHeight: 5.1, ceLongitudinal: 1.6 },
+  ...damenRecord(({spec:d})=>({frontalArea:d.beam*(d.freeboard+d.tiers.reduce((a,t)=>a+t.h,0))*.7,lateralArea:d.length*(d.freeboard+3)*.8,cdFront:.8,cdSide:1.05,ceHeight:d.freeboard+2,ceLongitudinal:0})),
   mega_yacht: { frontalArea: 190, lateralArea: 810, cdFront: .83, cdSide: 1.12, ceHeight: 10.2, ceLongitudinal: -1.2 },
   superyacht: { frontalArea: 48, lateralArea: 170, cdFront: .78, cdSide: 1.10, ceHeight: 4.8, ceLongitudinal: -.2 },
   tugboat: { frontalArea: 77, lateralArea: 135, cdFront: .83, cdSide: 1.15, ceHeight: 4.1, ceLongitudinal: .3 },
@@ -396,7 +398,7 @@ export class WindFieldController {
 
     // Clamp hull windage force for storm stability
     const maxHullWindForce =
-      vesselId === 'container_feeder' ? 1500000 : vesselId === 'patrol_vessel' ? 90000 : vesselId === 'mega_yacht' ? 220000 : vesselId === 'superyacht' ? 52000 : vesselId === 'tugboat' ? 48000 : vesselId === 'fishing_vessel' ? 22000 : vesselId === 'cargo_ship' ? 62000 : vesselId === 'motor_yacht' ? 9000 : vesselId === 'zodiac' ? 1400 : 2600;
+      isDamenId(vesselId) ? Math.max(2000,DAMEN_BY_ID[vesselId].mass*.09) : vesselId === 'container_feeder' ? 1500000 : vesselId === 'patrol_vessel' ? 90000 : vesselId === 'mega_yacht' ? 220000 : vesselId === 'superyacht' ? 52000 : vesselId === 'tugboat' ? 48000 : vesselId === 'fishing_vessel' ? 22000 : vesselId === 'cargo_ship' ? 62000 : vesselId === 'motor_yacht' ? 9000 : vesselId === 'zodiac' ? 1400 : 2600;
     if (_tmpForce.lengthSq() > maxHullWindForce * maxHullWindForce) {
       _tmpForce.setLength(maxHullWindForce);
     }
@@ -554,7 +556,7 @@ export class WindFieldController {
     const heelingMomentNm = _tmpTorque.dot(_fwd);
     const weatherHelmTorqueNm = _tmpTorque.y;
 
-    const sailPhysicsActive = (vesselId === 'fishing_vessel' || vesselId === 'tugboat' || vesselId === 'superyacht' || vesselId === 'mega_yacht' || vesselId === 'patrol_vessel' || vesselId === 'container_feeder') ? false : vesselId === 'sloop' ? this.config.sloopSailsDeployed !== false : this.config.sailPhysicsEnabled;
+    const sailPhysicsActive = (vesselId === 'fishing_vessel' || vesselId === 'tugboat' || vesselId === 'superyacht' || vesselId === 'mega_yacht' || vesselId === 'patrol_vessel' || vesselId === 'container_feeder' || isDamenId(vesselId)) ? false : vesselId === 'sloop' ? this.config.sloopSailsDeployed !== false : this.config.sailPhysicsEnabled;
     if (sailPhysicsActive) {
       // Scale sail drive/heel gently if previewed on lighter motor hulls (Zodiac/Launch)
       // so the hull heels dramatically yet stays controllable & capsize-safe.

@@ -1,7 +1,7 @@
 {
   "name": "react-example",
   "private": true,
-  "version": "2.14.0-rc.1",
+  "version": "2.14.0-rc.1+damen.1",
   "type": "module",
   "scripts": {
     "dev": "vite --port=3000 --host=0.0.0.0",
@@ -80,7 +80,8 @@
     "qa:stage14": "tsx scripts/stage14-check.ts",
     "qa:stage14:navigation": "tsx scripts/stage14-navigation-check.ts",
     "qa:stage14:propulsion": "node scripts/stage14-propulsion-check.cjs",
-    "qa:career": "node scripts/browser/stage14-career.mjs"
+    "qa:career": "node scripts/browser/stage14-career.mjs",
+    "qa:damen": "node scripts/browser/damen-fleet.mjs"
   },
   "dependencies": {
     "@google/genai": "^2.4.0",
